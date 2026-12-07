@@ -1157,3 +1157,134 @@ adminStyle.textContent = `
 `;
 
 document.head.appendChild(adminStyle);
+
+/* YENROWS - KATEGORİ PENCERESİ GÖRÜNÜM DÜZELTMESİ */
+
+const categoryFixStyle = document.createElement("style");
+
+categoryFixStyle.textContent = `
+#categoryManagerDialog {
+  width: min(480px, 92vw);
+  max-width: 92vw;
+  max-height: 85vh;
+  padding: 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: none;
+  border-radius: 16px;
+}
+
+#categoryManagerDialog .dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#categoryManagerDialog .dialog-head h2 {
+  font-size: 19px !important;
+  line-height: 1.3;
+  margin: 0;
+}
+
+#categoryManagerDialog .admin-dialog-content {
+  max-height: calc(85vh - 90px);
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#categoryManagerDialog #adminCategoryForm {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#categoryManagerDialog #adminCategoryForm label {
+  display: block;
+  font-size: 13px !important;
+  margin-bottom: 7px;
+}
+
+#categoryManagerDialog #adminCategoryForm .row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  width: 100%;
+}
+
+#categoryManagerDialog #adminCategoryName {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  box-sizing: border-box;
+  font-size: 14px !important;
+}
+
+#categoryManagerDialog #adminCategoryForm button {
+  height: 42px;
+  padding: 0 17px;
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+
+#categoryManagerDialog #adminCategoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#categoryManagerDialog #adminCategoryList > div {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box;
+  background: #f5f7fa;
+  border: 1px solid #e5eaf0 !important;
+  border-radius: 9px;
+}
+
+#categoryManagerDialog #adminCategoryList span {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px !important;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+#categoryManagerDialog #adminCategoryList button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  font-size: 12px !important;
+  border-radius: 7px;
+}
+
+#categoryManagerDialog .message {
+  font-size: 12px;
+}
+
+@media(max-width:480px) {
+  #categoryManagerDialog {
+    width: 94vw;
+    padding: 15px;
+  }
+
+  #categoryManagerDialog #adminCategoryForm .row {
+    grid-template-columns: 1fr;
+  }
+
+  #categoryManagerDialog #adminCategoryForm button {
+    width: 100%;
+  }
+}
+`;
+
+document.head.appendChild(categoryFixStyle);
