@@ -50,7 +50,7 @@ function initYears(){
   if(filter) yearOptions(filter);
   if(report) yearOptions(report);
 }
-}
+
 function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=({dashboard:"Genel Bakış",transactions:"Gelir / Gider",customers:"Cari Hesaplar",reports:"Yıllık Rapor",settings:"Ayarlar"})[page];if(page==="customers")renderCustomers();if(page==="reports")renderReports();if(page==="transactions")renderTransactions()}
 function yearTransactions(y){return transactions.filter(t=>Number(t.date.slice(0,4))===Number(y))}
 function sums(y){const list=yearTransactions(y);const income=list.filter(t=>t.type==="income").reduce((a,t)=>a+Number(t.amount),0);const expense=list.filter(t=>t.type==="expense").reduce((a,t)=>a+Number(t.amount),0);return {income,expense,net:income-expense,list}}
