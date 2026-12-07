@@ -5,18 +5,26 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 const MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-const CATEGORIES = {
-  income: ["Cari","Nakit","Kredi Kartı","Diğer Gelirler"],
-  expense: [
-    "Personel Giderleri Maaş","Personel SGK Ödemesi","Ofis Kira Giderleri","Muhasebe Ödemesi",
-    "Otopark ve Zaruri Giderler","Elektrik / Su / Doğalgaz","Telefon / İnternet","Sürücü %2 ödeme",
-    "Huzur Hakkı Ödemesi","Yakıt Ödemesi","HGS Otoyol Geçiş Ödemesi","Araç Bakım Onarım Giderleri",
-    "Arabacı Ödemesi Partner","Erdal Aslan %50 Kar Payı","Şirket Kredi Ödemesi Toplamı",
-    "Ofis Mobilya Ödemesi 3. Taksit","Tevkifat Fatura Farkı","Araç Kasko Ödemesi 8. Taksit 379",
-    "Araç Kredi Ödemesi 622","Araç Kredi Ödemesi 625","Araç Kredi Ödemesi 379",
-    "Kurum Geçici Vergi Ödemesi","KDV %20","Gelir Vergisi %25","Diğer Giderler"
-  ]
+
+let CATEGORIES = {
+  income: [],
+  expense: []
 };
+
+async function loadCategories() {
+  const { data, error } = await supabase
+    .from("categories")
+    .select("*")
+    .order("name");
+
+  if (error) throw error;
+
+  CATEGORIES = {
+    income: data.filter(item => item.type === "income").map(item => item.name),
+    expense: data.filter(item => item.type === "expense").map(item => item.name)
+  };
+}
+
 const fmt = (n) => new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(Number(n||0));
 const yearNow = new Date().getFullYear();
 let supabase = null, currentUser = null, transactions = [], customers = [], settings = null;
