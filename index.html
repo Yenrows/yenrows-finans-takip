@@ -219,6 +219,78 @@
   </form>
 </dialog>
 
+<!-- KATEGORİ YÖNETİM PENCERESİ -->
+<dialog id="categoryDialog">
+  <form id="categoryForm" class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">KATEGORİ YÖNETİMİ</p>
+        <h3 id="categoryDialogTitle">Kategoriler</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close="categoryDialog">×</button>
+    </div>
+
+    <input type="hidden" id="categoryType">
+
+    <label>Yeni kategori adı
+      <input id="categoryName" maxlength="100" required placeholder="Kategori adı">
+    </label>
+
+    <button type="submit" class="primary">Kategori Ekle</button>
+    <div id="categoryList"></div>
+    <p id="categoryMessage" class="message"></p>
+  </form>
+</dialog>
+
+<!-- KULLANICI YÖNETİM PENCERESİ -->
+<dialog id="userDialog">
+  <div class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">KULLANICI YÖNETİMİ</p>
+        <h3>Kullanıcılar</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close="userDialog">×</button>
+    </div>
+
+    <p class="muted">
+      Yeni çalışan hesabını Supabase üzerinden oluşturduktan sonra burada yetkilerini düzenleyebilirsin.
+    </p>
+
+    <div id="userList"></div>
+    <p id="userMessage" class="message"></p>
+  </div>
+</dialog>
+
+<!-- YETKİ DÜZENLEME PENCERESİ -->
+<dialog id="permissionDialog">
+  <form id="permissionForm" class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">KULLANICI YETKİLERİ</p>
+        <h3 id="permissionUserTitle">Yetkileri Düzenle</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close="permissionDialog">×</button>
+    </div>
+
+    <input type="hidden" id="permissionUserId">
+
+    <label class="permission-active">
+      <input type="checkbox" id="permissionActive" checked>
+      Kullanıcı aktif
+    </label>
+
+    <div id="permissionOptions"></div>
+
+    <p id="permissionMessage" class="message"></p>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" data-close="permissionDialog">Vazgeç</button>
+      <button type="submit" class="primary">Yetkileri Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
   <div id="toast" class="toast" role="status"></div>
   <script type="module" src="app.js"></script>
   <script>
