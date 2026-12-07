@@ -92,20 +92,60 @@
         <div class="panel"><div class="panel-head"><h3>Aylık özet</h3><div class="export-actions"><button class="secondary" id="csvBtn">Excel için CSV</button><button class="secondary" id="printBtn">PDF / Yazdır</button></div></div><div class="table-wrap"><table><thead><tr><th>Ay</th><th class="right">Gelir</th><th class="right">Gider</th><th class="right">Kalan</th></tr></thead><tbody id="reportRows"></tbody><tfoot id="reportFoot"></tfoot></table></div></div>
       </section>
 
-      <section id="settingsPage" class="page hidden">
-        <div class="toolbar"><div><h3>Yıl ve bilanço ayarları</h3><p class="muted">Seçili yılın açılış bakiyesi, varlık ve borç bilgileri.</p></div></div>
-        <div class="panel settings-panel">
-          <form id="settingsForm" class="settings-grid">
-            <label>Yıl<input id="settingsYear" type="number" min="2000" max="2100" required></label>
-            <label>Yıl başı kasa / banka (₺)<input id="openingBalance" type="number" step="0.01"></label>
-            <label>Toplam varlıklar (₺)<input id="assetsInput" type="number" step="0.01"></label>
-            <label>Toplam borçlar (₺)<input id="liabilitiesInput" type="number" step="0.01"></label>
-            <div class="form-actions"><button class="primary" type="submit">Ayarları kaydet</button></div>
-          </form>
-          <hr><div class="export-actions"><button class="secondary" id="exportJsonBtn">Verileri yedekle (JSON)</button><label class="secondary file-label">Yedek geri yükle<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
-          <p class="tiny muted">Yedek dosyasını güvenli bir yerde saklayın. Bu ilk sürümde yedeklemeyi yönetici düzenli olarak indirmelidir.</p>
-        </div>
-      </section>
+     
+<section id="settingsPage" class="page hidden">
+  <div class="toolbar">
+    <div>
+      <h3>Uygulama Ayarları</h3>
+      <p class="muted">Şirketini, kategorilerini ve kullanıcılarını yönet.</p>
+    </div>
+  </div>
+
+  <div class="settings-menu">
+    <div class="panel">
+      <h3>Şirket Bilgileri</h3>
+      <p class="muted">Şirket adı, telefon ve adres bilgileri.</p>
+      <button class="secondary" type="button" id="companySettingsBtn">Düzenle</button>
+    </div>
+
+    <div class="panel">
+      <h3>Gelir Kategorileri</h3>
+      <p class="muted">Gelir türlerini yönet.</p>
+      <button class="secondary" type="button" id="incomeCategoriesBtn">Kategorileri Yönet</button>
+    </div>
+
+    <div class="panel">
+      <h3>Gider Kategorileri</h3>
+      <p class="muted">Gider kalemlerini yönet.</p>
+      <button class="secondary" type="button" id="expenseCategoriesBtn">Kategorileri Yönet</button>
+    </div>
+
+    <div class="panel">
+      <h3>Kullanıcı Yönetimi</h3>
+      <p class="muted">Çalışan hesaplarını yönet.</p>
+      <button class="secondary" type="button" id="userManagementBtn">Kullanıcıları Yönet</button>
+    </div>
+
+    <div class="panel">
+      <h3>Yetkilendirme</h3>
+      <p class="muted">Kullanıcıların erişim ve işlem izinlerini belirle.</p>
+      <button class="secondary" type="button" id="permissionsBtn">Yetkileri Yönet</button>
+    </div>
+
+    <div class="panel">
+      <h3>Veri Yedekleme</h3>
+      <p class="muted">Finans kayıtlarını yedekle veya geri yükle.</p>
+      <div class="export-actions">
+        <button class="secondary" id="exportJsonBtn" type="button">Verileri Yedekle</button>
+        <label class="secondary file-label">
+          Yedek Geri Yükle
+          <input type="file" id="importJson" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
       <footer>Yenrows Finans Takip <span>•</span> Güvenli finans yönetimi</footer>
     </main>
   </div>
