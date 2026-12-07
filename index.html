@@ -176,6 +176,49 @@
     </form>
   </dialog>
 
+<dialog id="companyDialog">
+  <form id="companyForm" class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">ŞİRKET AYARLARI</p>
+        <h3>Şirket Bilgileri</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close="companyDialog">×</button>
+    </div>
+
+    <label>Şirket Adı
+      <input id="companyName" type="text" maxlength="150" required>
+    </label>
+
+    <label>Telefon
+      <input id="companyPhone" type="tel" maxlength="30">
+    </label>
+
+    <label>E-posta
+      <input id="companyEmail" type="email" maxlength="150">
+    </label>
+
+    <label>Şirket Adresi
+      <textarea id="companyAddress" rows="3" maxlength="500"></textarea>
+    </label>
+
+    <label>Vergi Dairesi
+      <input id="companyTaxOffice" type="text" maxlength="100">
+    </label>
+
+    <label>Vergi Numarası
+      <input id="companyTaxNumber" type="text" maxlength="30">
+    </label>
+
+    <p id="companyMessage" class="message"></p>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" data-close="companyDialog">Vazgeç</button>
+      <button type="submit" class="primary">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
   <div id="toast" class="toast" role="status"></div>
   <script type="module" src="app.js"></script>
   <script>
