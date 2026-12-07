@@ -748,3 +748,253 @@ showApp = function() {
   originalShowApp();
   initYenrowsAdmin();
 };
+
+/* =====================================================
+   YENROWS - KULLANICI İZİNLERİ VE EKRAN KONTROLÜ
+===================================================== */
+
+let MY_PERMISSIONS = {};
+
+async function loadMyPermissions() {
+  MY_PERMISSIONS = {};
+
+  const owner = await checkOwner();
+
+  if (owner) return;
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("permissions,is_active")
+    .eq("id", currentUser.id)
+    .single();
+
+  if (error) throw error;
+
+  if (!data.is_active) {
+    await supabase.auth.signOut();
+    currentUser = null;
+    showLogin("Hesabınız pasif durumda. Ana yöneticiyle görüşün.");
+    throw new Error("Hesap pasif.");
+  }
+
+  MY_PERMISSIONS = data.permissions || {};
+}
+
+function allowed(key) {
+  return yenrowsIsOwner || MY_PERMISSIONS[key] === true;
+}
+
+/* Kullanıcının erişebileceği verileri yükle */
+loadAll = async function() {
+  await loadMyPermissions();
+
+  transactions = [];
+  customers = [];
+  settings = {
+    year: activeYear(),
+    opening_balance: 0,
+    assets: 0,
+    liabilities: 0
+  };
+
+  if (allowed("transactions_view")) {
+    const { data, error } = await supabase
+      .from("transactions")
+      .select("*")
+      .order("date", { ascending: false });
+
+    if (error) throw error;
+    transactions = data || [];
+  }
+
+  if (allowed("customers_view")) {
+    const { data, error } = await supabase
+      .from("customers")
+      .select("*")
+      .order("name");
+
+    if (error) throw error;
+    customers = data || [];
+  }
+
+  if (allowed("reports_annual_view") || allowed("year_settings_edit")) {
+    const { data, error } = await supabase
+      .from("year_settings")
+      .select("*")
+      .eq("year", activeYear())
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (data) settings = data;
+  }
+
+  renderDashboard();
+  renderTransactions();
+  renderCustomers();
+  renderReports();
+  fillCustomerOptions();
+
+  applyPermissionVisibility();
+};
+
+/* Ekran ve buton yetkileri */
+function applyPermissionVisibility() {
+  const rules = [
+    ["transactionsPage", "transactions_view"],
+    ["customersPage", "customers_view"],
+    ["reportsPage", "reports_annual_view"]
+  ];
+
+  rules.forEach(([pageId, permission]) => {
+    const page = $(pageId);
+    if (page) {
+      page.dataset.denied = allowed(permission) ? "false" : "true";
+    }
+  });
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    const page = button.dataset.page;
+
+    const permission = {
+      transactions: "transactions_view",
+      customers: "customers_view",
+      reports: "reports_annual_view"
+    }[page];
+
+    if (permission) {
+      button.style.display = allowed(permission) ? "" : "none";
+    }
+  });
+
+  const buttonRules = [
+    ["addTransactionBtn", "transactions_add"],
+    ["quickAddBtn", "transactions_add"],
+    ["addCustomerBtn", "customers_add"],
+    ["csvBtn", "reports_export"],
+    ["exportJsonBtn", "reports_export"],
+    ["settingsForm", "year_settings_edit"]
+  ];
+
+  buttonRules.forEach(([id, permission]) => {
+    const element = $(id);
+    if (element) {
+      element.style.display = allowed(permission) ? "" : "none";
+    }
+  });
+
+  if (!allowed("users_view")) {
+    ["userManagementBtn", "permissionsBtn"].forEach(id => {
+      if ($(id)) $(id).style.display = "none";
+    });
+  }
+
+  if (!allowed("transactions_view") &&
+      $("dashboardPage")) {
+    $("dashboardPage").dataset.denied = "false";
+  }
+}
+
+/* Yetkisi olmayan sayfaya geçişi engelle */
+const originalGo = go;
+
+go = function(page) {
+  const permission = {
+    transactions: "transactions_view",
+    customers: "customers_view",
+    reports: "reports_annual_view"
+  }[page];
+
+  if (permission && !allowed(permission)) {
+    toast("Bu ekran için yetkiniz bulunmuyor.");
+    return;
+  }
+
+  originalGo(page);
+};
+
+/* Finans tablosunda düzenle ve sil butonları */
+const originalRenderTransactions = renderTransactions;
+
+renderTransactions = function() {
+  originalRenderTransactions();
+
+  document.querySelectorAll("[data-edit]").forEach(button => {
+    if (!allowed("transactions_edit")) {
+      button.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll("[data-delete]").forEach(button => {
+    if (!allowed("transactions_delete")) {
+      button.style.display = "none";
+    }
+  });
+};
+
+/* Cari tablosunda sil butonu */
+const originalRenderCustomers = renderCustomers;
+
+renderCustomers = function() {
+  originalRenderCustomers();
+
+  document.querySelectorAll("[data-customer-delete]").forEach(button => {
+    if (!allowed("customers_delete")) {
+      button.style.display = "none";
+    }
+  });
+};
+
+/* Yeni kayıt ve silme işlemlerinde ek kontrol */
+const originalOpenNewTransaction = openNewTransaction;
+
+openNewTransaction = function() {
+  if (!allowed("transactions_add")) {
+    toast("Kayıt ekleme yetkiniz yok.");
+    return;
+  }
+
+  originalOpenNewTransaction();
+};
+
+const originalEditTransaction = editTransaction;
+
+editTransaction = function(id) {
+  if (!allowed("transactions_edit")) {
+    toast("Düzenleme yetkiniz yok.");
+    return;
+  }
+
+  originalEditTransaction(id);
+};
+
+const originalDeleteTransaction = deleteTransaction;
+
+deleteTransaction = function(id) {
+  if (!allowed("transactions_delete")) {
+    toast("Silme yetkiniz yok.");
+    return;
+  }
+
+  originalDeleteTransaction(id);
+};
+
+const originalAddCustomer = addCustomer;
+
+addCustomer = async function(e) {
+  if (!allowed("customers_add")) {
+    e.preventDefault();
+    toast("Cari ekleme yetkiniz yok.");
+    return;
+  }
+
+  return originalAddCustomer(e);
+};
+
+/* Ana yönetici ve çalışan için açılış */
+const previousShowApp = showApp;
+
+showApp = function() {
+  previousShowApp();
+  applyPermissionVisibility();
+};
