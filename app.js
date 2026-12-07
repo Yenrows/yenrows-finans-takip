@@ -60,8 +60,9 @@ async function importBackup(file){try{const data=JSON.parse(await file.text());i
 function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
   
 
-$("forgotPassword").addEventListener("click",async(e)=>{
+$("forgotPassword").onclick=async(e)=>{
  e.preventDefault();
+
  const email=$("email").value.trim();
 
  if(!email){
@@ -69,9 +70,8 @@ $("forgotPassword").addEventListener("click",async(e)=>{
   return;
  }
 
- setMessage("loginMessage","Şifre sıfırlama isteği gönderiliyor...");
-
  try {
+  setMessage("loginMessage","İstek gönderiliyor...");
   const {error}=await supabase.auth.resetPasswordForEmail(email,{
    redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
   });
@@ -82,21 +82,9 @@ $("forgotPassword").addEventListener("click",async(e)=>{
  } catch(error) {
   setMessage("loginMessage","Hata: "+error.message,"error");
  }
-});
-
- if(!email){
-  setMessage("loginMessage","Önce e-posta adresini yaz.","error");
-  return;
- }
- const {error}=await supabase.auth.resetPasswordForEmail(email,{
-  redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
- });
- if(error){
-  setMessage("loginMessage",error.message,"error");
- }else{
-  setMessage("loginMessage","Şifre yenileme bağlantısı e-posta adresine gönderildi.","success");
- }
 };
+
+
 
   $("dashboardYear").onchange=async()=>{const {data}=await supabase.from("year_settings").select("*").eq("year",activeYear()).maybeSingle();settings=data||{year:activeYear(),opening_balance:0,assets:0,liabilities:0};renderDashboard()};$("reportYear").onchange=renderReports;$("filterYear").onchange=renderTransactions;$("filterType").onchange=renderTransactions;$("filterSearch").oninput=renderTransactions;
   $("addTransactionBtn").onclick=openNewTransaction;$("quickAddBtn").onclick=()=>{go("transactions");openNewTransaction()};$("transactionForm").onsubmit=saveTransaction;$("txType").onchange=()=>fillCategories($("txType").value);$("addCustomerBtn").onclick=()=>$("customerDialog").showModal();$("customerForm").onsubmit=addCustomer;$("settingsForm").onsubmit=saveSettings;
