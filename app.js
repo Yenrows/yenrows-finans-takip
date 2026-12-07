@@ -59,8 +59,31 @@ async function exportBackup(){const payload={exported_at:new Date().toISOString(
 async function importBackup(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.customers))throw Error("Yedek dosyası biçimi geçersiz.");if(!confirm("Yedekteki kayıtlar mevcut kayıtlarla birleştirilecek. Devam edilsin mi?"))return;for(const c of data.customers){const {error}=await supabase.from("customers").upsert({name:c.name,balance:c.balance||0,created_by:currentUser.id},{onConflict:"name"});if(error)throw error}for(const t of data.transactions){const {error}=await supabase.from("transactions").insert({type:t.type,date:t.date,category:t.category,payment_method:t.payment_method,amount:t.amount,description:t.description,created_by:currentUser.id});if(error)throw error}await loadAll();toast("Yedek içe aktarıldı")}catch(e){toast("Yedek yüklenemedi: "+e.message)}$("importJson").value=""}
 function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
   
-$("forgotPassword").onclick=async()=>{
+
+$("forgotPassword").addEventListener("click",async(e)=>{
+ e.preventDefault();
  const email=$("email").value.trim();
+
+ if(!email){
+  setMessage("loginMessage","Önce e-posta adresini yaz.","error");
+  return;
+ }
+
+ setMessage("loginMessage","Şifre sıfırlama isteği gönderiliyor...");
+
+ try {
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{
+   redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
+  });
+
+  if(error) throw error;
+
+  setMessage("loginMessage","Şifre sıfırlama e-postası gönderildi.","success");
+ } catch(error) {
+  setMessage("loginMessage","Hata: "+error.message,"error");
+ }
+});
+
  if(!email){
   setMessage("loginMessage","Önce e-posta adresini yaz.","error");
   return;
