@@ -998,3 +998,162 @@ showApp = function() {
   previousShowApp();
   applyPermissionVisibility();
 };
+
+/* YENROWS - KULLANICI YÖNETİMİ TASARIM DÜZELTMESİ */
+
+const adminStyle = document.createElement("style");
+
+adminStyle.textContent = `
+#userManagerDialog,
+#categoryManagerDialog {
+  width: min(760px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+  padding: 22px;
+  border: 0;
+  border-radius: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--card, #fff);
+  color: var(--text, #17283b);
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+#userManagerDialog::backdrop,
+#categoryManagerDialog::backdrop {
+  background: rgba(10,20,35,.65);
+  backdrop-filter: blur(3px);
+}
+
+#userManagerDialog .dialog-head,
+#categoryManagerDialog .dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+#userManagerDialog .dialog-head h2,
+#categoryManagerDialog .dialog-head h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+#userManagerDialog .admin-dialog-content,
+#categoryManagerDialog .admin-dialog-content {
+  max-height: calc(88vh - 100px);
+  overflow-y: auto;
+  padding: 2px 5px 12px 2px;
+}
+
+#adminUserList > div {
+  background: #f6f8fb;
+  border: 1px solid #e7ebf0;
+  border-radius: 10px;
+  margin-bottom: 9px;
+  padding: 13px !important;
+}
+
+#adminUserList strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#adminPermissionEditor {
+  background: #f7f9fc;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+#adminPermissionEditor h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+#adminPermissionEditor h4 {
+  margin: 15px 0;
+}
+
+#adminPermissionEditor > div {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px !important;
+}
+
+#adminPermissionEditor label {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#adminPermissionEditor input {
+  flex-shrink: 0;
+  accent-color: #2563eb;
+}
+
+#adminPermissionEditor button,
+#adminUserList button {
+  cursor: pointer;
+}
+
+#adminPermissionEditor #saveAdminPermissions {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 9px;
+}
+
+#adminCategoryForm .row {
+  display: flex;
+  gap: 8px;
+}
+
+#adminCategoryName {
+  min-width: 0;
+  flex: 1;
+}
+
+@media(max-width:600px) {
+  #userManagerDialog,
+  #categoryManagerDialog {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 92vh;
+    padding: 15px;
+  }
+
+  #userManagerDialog .admin-dialog-content,
+  #categoryManagerDialog .admin-dialog-content {
+    max-height: calc(92vh - 85px);
+  }
+
+  #adminPermissionEditor > div {
+    grid-template-columns: 1fr !important;
+  }
+
+  #adminUserList .row {
+    align-items: flex-start !important;
+    flex-wrap: wrap;
+  }
+
+  #adminUserList button {
+    width: 100%;
+  }
+
+  #adminCategoryForm .row {
+    flex-wrap: wrap;
+  }
+}
+`;
+
+document.head.appendChild(adminStyle);
