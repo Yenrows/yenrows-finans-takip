@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Yenrows Finans Takip - Aylık gelir gider ve yıllık finans yönetimi">
+  <title>Yenrows Finans Takip</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">Y</div>
+      <p class="eyebrow">YENROWS</p>
+      <h1>Finans Takip</h1>
+      <p class="muted">Şirketinizin finansal kontrol merkezi</p>
+      <form id="loginForm">
+        <label>E-posta<input id="email" type="email" autocomplete="username" required placeholder="ornek@sirket.com"></label>
+        <label>Şifre<input id="password" type="password" autocomplete="current-password" required placeholder="Şifreniz"></label>
+        <button class="primary full" type="submit">Giriş yap</button>
+      </form>
+      <p id="loginMessage" class="message" aria-live="polite">Giriş için şirket yöneticinizin oluşturduğu hesabı kullanın.</p>
+      <p class="tiny muted">Hesap oluşturma işlemi yönetici tarafından yapılır.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">Y</div><div><strong>Yenrows</strong><span>Finans Takip</span></div></div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">▦ <span>Genel Bakış</span></button>
+        <button class="nav-item" data-page="transactions">⇄ <span>Gelir / Gider</span></button>
+        <button class="nav-item" data-page="customers">♙ <span>Cari Hesaplar</span></button>
+        <button class="nav-item" data-page="reports">▤ <span>Yıllık Rapor</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Ayarlar</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="secure-dot"></span> Güvenli şirket alanı</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">FİNANS YÖNETİMİ</p><h2 id="pageTitle">Genel Bakış</h2></div>
+        <div class="top-actions"><span id="userEmail" class="user-email"></span><button id="logoutBtn" class="ghost">Çıkış</button></div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome-row"><div><h3>Finansal durum</h3><p class="muted">Seçili yılın gelir, gider ve nakit görünümü.</p></div><label class="year-picker">Yıl<select id="dashboardYear"></select></label></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Toplam gelir</span><strong id="totalIncome">₺0,00</strong><small>Seçili yıl</small></article>
+          <article class="stat-card"><span>Toplam gider</span><strong id="totalExpense">₺0,00</strong><small>Seçili yıl</small></article>
+          <article class="stat-card"><span>Net sonuç</span><strong id="netResult">₺0,00</strong><small>Gelir − gider</small></article>
+          <article class="stat-card"><span>Yıl sonu kasa / banka</span><strong id="closingBalance">₺0,00</strong><small>Açılış bakiyesi + net sonuç</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Aylık performans</h3><p class="muted">Ay bazında gelir ve gider toplamları</p></div><button class="secondary" id="quickAddBtn">+ Yeni kayıt</button></div>
+          <div class="chart" id="monthlyChart"></div>
+          <div class="legend"><span><i class="income-dot"></i> Gelir</span><span><i class="expense-dot"></i> Gider</span></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Son işlemler</h3><p class="muted">En son eklenen finans hareketleri</p></div><button class="text-btn" data-goto="transactions">Tümünü gör →</button></div><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Açıklama</th><th class="right">Tutar</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+      </section>
+
+      <section id="transactionsPage" class="page hidden">
+        <div class="toolbar"><div><h3>Gelir ve gider kayıtları</h3><p class="muted">Yeni hareket ekleyin, kayıtları düzenleyin veya silin.</p></div><button class="primary" id="addTransactionBtn">+ Kayıt ekle</button></div>
+        <div class="filters"><select id="filterYear"></select><select id="filterType"><option value="all">Tüm hareketler</option><option value="income">Gelir</option><option value="expense">Gider</option></select><input id="filterSearch" placeholder="Kategori veya açıklama ara"></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Ödeme / Tahsilat</th><th>Açıklama</th><th class="right">Tutar</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+      </section>
+
+      <section id="customersPage" class="page hidden">
+        <div class="toolbar"><div><h3>Cari hesaplar</h3><p class="muted">Müşteri ve iş ortaklarının cari bakiyelerini takip edin.</p></div><button class="primary" id="addCustomerBtn">+ Cari ekle</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Cari adı</th><th class="right">Bakiye (₺)</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="toolbar"><div><h3>Yıllık bilanço özeti</h3><p class="muted">Aylık gelir-gider, varlık, borç ve özkaynak görünümü.</p></div><label class="year-picker">Yıl<select id="reportYear"></select></label></div>
+        <div class="stats-grid compact"><article class="stat-card"><span>Toplam varlıklar</span><strong id="assetsValue">₺0,00</strong></article><article class="stat-card"><span>Toplam borçlar</span><strong id="liabilitiesValue">₺0,00</strong></article><article class="stat-card"><span>Özkaynaklar</span><strong id="equityValue">₺0,00</strong></article></div>
+        <div class="panel"><div class="panel-head"><h3>Aylık özet</h3><div class="export-actions"><button class="secondary" id="csvBtn">Excel için CSV</button><button class="secondary" id="printBtn">PDF / Yazdır</button></div></div><div class="table-wrap"><table><thead><tr><th>Ay</th><th class="right">Gelir</th><th class="right">Gider</th><th class="right">Kalan</th></tr></thead><tbody id="reportRows"></tbody><tfoot id="reportFoot"></tfoot></table></div></div>
+      </section>
+
+      <section id="settingsPage" class="page hidden">
+        <div class="toolbar"><div><h3>Yıl ve bilanço ayarları</h3><p class="muted">Seçili yılın açılış bakiyesi, varlık ve borç bilgileri.</p></div></div>
+        <div class="panel settings-panel">
+          <form id="settingsForm" class="settings-grid">
+            <label>Yıl<input id="settingsYear" type="number" min="2000" max="2100" required></label>
+            <label>Yıl başı kasa / banka (₺)<input id="openingBalance" type="number" step="0.01"></label>
+            <label>Toplam varlıklar (₺)<input id="assetsInput" type="number" step="0.01"></label>
+            <label>Toplam borçlar (₺)<input id="liabilitiesInput" type="number" step="0.01"></label>
+            <div class="form-actions"><button class="primary" type="submit">Ayarları kaydet</button></div>
+          </form>
+          <hr><div class="export-actions"><button class="secondary" id="exportJsonBtn">Verileri yedekle (JSON)</button><label class="secondary file-label">Yedek geri yükle<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
+          <p class="tiny muted">Yedek dosyasını güvenli bir yerde saklayın. Bu ilk sürümde yedeklemeyi yönetici düzenli olarak indirmelidir.</p>
+        </div>
+      </section>
+      <footer>Yenrows Finans Takip <span>•</span> Güvenli finans yönetimi</footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm" method="dialog" class="dialog-form">
+      <div class="dialog-head"><div><p class="eyebrow">FİNANS HAREKETİ</p><h3 id="transactionDialogTitle">Yeni kayıt</h3></div><button type="button" class="icon-btn" data-close="transactionDialog">×</button></div>
+      <input type="hidden" id="transactionId">
+      <div class="form-grid">
+        <label>İşlem türü<select id="txType"><option value="income">Gelir</option><option value="expense">Gider</option></select></label>
+        <label>Tarih<input id="txDate" type="date" required></label>
+        <label class="span2">Kategori<select id="txCategory" required></select></label>
+        <label>Ödeme / Tahsilat<select id="txMethod"><option>Cari</option><option>Nakit</option><option>Kredi Kartı</option><option>Banka</option><option>Diğer</option></select></label>
+        <label>Tutar (₺)<input id="txAmount" type="number" min="0.01" step="0.01" required></label>
+        <label class="span2">İlgili cari<select id="txCustomer"><option value="">Cari seçilmedi</option></select></label>
+        <label class="span2">Açıklama<input id="txDescription" maxlength="250" placeholder="İşlem açıklaması"></label>
+      </div>
+      <p id="transactionMessage" class="message"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="transactionDialog">Vazgeç</button><button type="submit" class="primary">Kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="customerDialog">
+    <form id="customerForm" method="dialog" class="dialog-form">
+      <div class="dialog-head"><div><p class="eyebrow">CARİ HESAP</p><h3>Yeni cari ekle</h3></div><button type="button" class="icon-btn" data-close="customerDialog">×</button></div>
+      <label>Cari adı<input id="customerName" required maxlength="120" placeholder="Firma / müşteri adı"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="customerDialog">Vazgeç</button><button class="primary" type="submit">Kaydet</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>
