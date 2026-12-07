@@ -357,3 +357,394 @@ async function start(){
 }
 
 start();
+/* =====================================================
+   YENROWS - KATEGORİ VE KULLANICI YÖNETİMİ
+   Bu kodu mevcut app.js dosyasının en altına ekleyin.
+===================================================== */
+
+const ADMIN_PERMISSIONS = [
+  ["transactions_view", "Gelir / gider kayıtlarını görüntüleme"],
+  ["transactions_add", "Gelir / gider kaydı ekleme"],
+  ["transactions_edit", "Gelir / gider kaydı düzenleme"],
+  ["transactions_delete", "Gelir / gider kaydı silme"],
+  ["customers_view", "Cari hesapları görüntüleme"],
+  ["customers_add", "Cari hesap ekleme"],
+  ["customers_edit", "Cari hesap düzenleme"],
+  ["customers_delete", "Cari hesap silme"],
+  ["reports_monthly_view", "Aylık raporları görüntüleme"],
+  ["reports_annual_view", "Yıllık raporları görüntüleme"],
+  ["reports_export", "Raporları dışa aktarma"],
+  ["year_settings_edit", "Yıl ve bilanço ayarlarını düzenleme"],
+  ["users_view", "Kullanıcıları görüntüleme"],
+  ["users_create", "Kullanıcı oluşturma yetkisi"],
+  ["users_permissions_edit", "Kullanıcı izinlerini düzenleme"]
+];
+
+let yenrowsIsOwner = false;
+let adminUsers = [];
+let selectedAdminUser = null;
+let categoryType = "income";
+
+function adminDialog(id, title, content) {
+  let dialog = $(id);
+
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = id;
+    dialog.className = "app-dialog";
+    document.body.appendChild(dialog);
+  }
+
+  dialog.innerHTML = `
+    <div class="dialog-head">
+      <h2>${title}</h2>
+      <button type="button" class="mini-btn" data-close="${id}">Kapat</button>
+    </div>
+    <div class="admin-dialog-content">${content}</div>
+  `;
+
+  dialog.querySelector("[data-close]").onclick = () => dialog.close();
+
+  return dialog;
+}
+
+async function checkOwner() {
+  const { data, error } = await supabase.rpc("is_owner");
+
+  if (error) {
+    yenrowsIsOwner = false;
+    throw error;
+  }
+
+  yenrowsIsOwner = data === true;
+  return yenrowsIsOwner;
+}
+
+/* KATEGORİ YÖNETİMİ */
+
+async function openCategoryManager(type) {
+  if (!yenrowsIsOwner) {
+    toast("Bu işlem yalnızca ana yönetici tarafından yapılabilir.");
+    return;
+  }
+
+  categoryType = type;
+
+  const title = type === "income"
+    ? "Gelir Kategorileri"
+    : "Gider Kategorileri";
+
+  const dialog = adminDialog(
+    "categoryManagerDialog",
+    title,
+    `
+      <form id="adminCategoryForm">
+        <label>Yeni kategori adı</label>
+        <div class="row">
+          <input id="adminCategoryName" required maxlength="80"
+            placeholder="Kategori adı">
+          <button class="primary" type="submit">Ekle</button>
+        </div>
+      </form>
+      <div id="adminCategoryList" style="margin-top:18px">
+        Yükleniyor...
+      </div>
+      <p id="adminCategoryMessage" class="message"></p>
+    `
+  );
+
+  dialog.showModal();
+
+  $("adminCategoryForm").onsubmit = saveAdminCategory;
+
+  await renderAdminCategories();
+}
+
+async function renderAdminCategories() {
+  const list = $("adminCategoryList");
+
+  const { data, error } = await supabase
+    .from("categories")
+    .select("*")
+    .eq("type", categoryType)
+    .order("name");
+
+  if (error) {
+    list.textContent = "Kategoriler yüklenemedi: " + error.message;
+    return;
+  }
+
+  list.innerHTML = data.map(item => `
+    <div class="row" style="justify-content:space-between;margin:8px 0;padding:8px;border-bottom:1px solid #ddd">
+      <span>${esc(item.name)}</span>
+      <button type="button" class="mini-btn"
+        data-category-delete="${esc(item.id)}">Sil</button>
+    </div>
+  `).join("") || '<p class="muted">Henüz kategori yok.</p>';
+
+  list.querySelectorAll("[data-category-delete]").forEach(button => {
+    button.onclick = () => deleteAdminCategory(button.dataset.categoryDelete);
+  });
+}
+
+async function saveAdminCategory(e) {
+  e.preventDefault();
+
+  const name = $("adminCategoryName").value.trim();
+
+  if (!name) return;
+
+  const { error } = await supabase
+    .from("categories")
+    .insert({
+      type: categoryType,
+      name
+    });
+
+  if (error) {
+    $("adminCategoryMessage").textContent = "Hata: " + error.message;
+    return;
+  }
+
+  $("adminCategoryName").value = "";
+
+  await loadCategories();
+  fillCategories($("txType").value);
+
+  await renderAdminCategories();
+
+  toast("Kategori eklendi.");
+}
+
+async function deleteAdminCategory(id) {
+  if (!confirm("Bu kategori silinsin mi?")) return;
+
+  const { error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    toast("Kategori silinemedi: " + error.message);
+    return;
+  }
+
+  await loadCategories();
+  fillCategories($("txType").value);
+  await renderAdminCategories();
+
+  toast("Kategori silindi.");
+}
+
+/* KULLANICI YÖNETİMİ */
+
+async function openUserManager() {
+  if (!yenrowsIsOwner) {
+    toast("Bu bölüm yalnızca ana yöneticiye açıktır.");
+    return;
+  }
+
+  const dialog = adminDialog(
+    "userManagerDialog",
+    "Kullanıcı Yönetimi",
+    `
+      <p class="muted">
+        Kullanıcı hesapları Supabase üzerinden oluşturulur.
+        Buradan mevcut kullanıcıların izinlerini yönetebilirsiniz.
+      </p>
+
+      <div style="margin:12px 0">
+        <button type="button" class="primary" id="reloadAdminUsers">
+          Kullanıcıları Yenile
+        </button>
+      </div>
+
+      <div id="adminUserList">Yükleniyor...</div>
+
+      <hr style="margin:18px 0">
+
+      <div id="adminPermissionEditor">
+        <p class="muted">İzinlerini düzenlemek için bir kullanıcı seçin.</p>
+      </div>
+    `
+  );
+
+  dialog.showModal();
+
+  $("reloadAdminUsers").onclick = loadAdminUsers;
+
+  await loadAdminUsers();
+}
+
+async function loadAdminUsers() {
+  const list = $("adminUserList");
+
+  list.textContent = "Kullanıcılar yükleniyor...";
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id,email,is_active,permissions")
+    .order("email");
+
+  if (error) {
+    list.textContent = "Kullanıcılar yüklenemedi: " + error.message;
+    return;
+  }
+
+  adminUsers = data || [];
+
+  list.innerHTML = adminUsers.map(user => `
+    <div style="padding:10px;border-bottom:1px solid #ddd">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div>
+          <strong>${esc(user.email)}</strong>
+          <div class="muted">
+            ${user.is_active ? "Aktif" : "Pasif"}
+            ${user.id === currentUser.id ? " · Ana yönetici hesabı" : ""}
+          </div>
+        </div>
+        <button type="button" class="mini-btn"
+          data-user-edit="${esc(user.id)}">
+          İzinleri Yönet
+        </button>
+      </div>
+    </div>
+  `).join("") || "<p>Kullanıcı bulunamadı.</p>";
+
+  list.querySelectorAll("[data-user-edit]").forEach(button => {
+    button.onclick = () => {
+      const user = adminUsers.find(x => x.id === button.dataset.userEdit);
+      if (user) renderPermissionEditor(user);
+    };
+  });
+}
+
+function renderPermissionEditor(user) {
+  selectedAdminUser = user;
+
+  const isSelf = user.id === currentUser.id;
+  const permissions = user.permissions || {};
+
+  $("adminPermissionEditor").innerHTML = `
+    <h3>${esc(user.email)}</h3>
+
+    ${isSelf ? `
+      <p class="muted">
+        Ana yönetici hesabının izinleri bu ekrandan değiştirilemez.
+      </p>
+    ` : `
+      <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
+        <input type="checkbox" id="adminUserActive"
+          ${user.is_active ? "checked" : ""}>
+        Kullanıcı aktif
+      </label>
+
+      <h4>Kullanıcı İzinleri</h4>
+
+      <div style="display:grid;gap:10px">
+        ${ADMIN_PERMISSIONS.map(([key, label]) => `
+          <label style="display:flex;gap:8px;align-items:center">
+            <input type="checkbox" class="admin-permission"
+              data-permission="${key}"
+              ${permissions[key] === true ? "checked" : ""}>
+            ${label}
+          </label>
+        `).join("")}
+      </div>
+
+      <button type="button" class="primary" id="saveAdminPermissions"
+        style="margin-top:18px">
+        İzinleri Kaydet
+      </button>
+
+      <p id="adminPermissionMessage" class="message"></p>
+    `}
+  `;
+
+  if (isSelf) return;
+
+  $("saveAdminPermissions").onclick = saveAdminPermissions;
+}
+
+async function saveAdminPermissions() {
+  if (!selectedAdminUser) return;
+
+  const permissions = {};
+
+  document.querySelectorAll(".admin-permission").forEach(input => {
+    permissions[input.dataset.permission] = input.checked;
+  });
+
+  const isActive = $("adminUserActive").checked;
+
+  const { error } = await supabase.rpc("owner_set_user_access", {
+    target_user_id: selectedAdminUser.id,
+    new_permissions: permissions,
+    new_is_active: isActive
+  });
+
+  if (error) {
+    $("adminPermissionMessage").textContent =
+      "Kaydedilemedi: " + error.message;
+    return;
+  }
+
+  $("adminPermissionMessage").textContent =
+    "Kullanıcı izinleri başarıyla kaydedildi.";
+
+  await loadAdminUsers();
+
+  toast("Kullanıcı izinleri güncellendi.");
+}
+
+/* YÖNETİM BUTONLARINI BAĞLA */
+
+async function initYenrowsAdmin() {
+  try {
+    await checkOwner();
+  } catch (error) {
+    console.error("Yönetici kontrolü:", error.message);
+    yenrowsIsOwner = false;
+  }
+
+  const incomeButton = $("incomeCategoriesBtn");
+  const expenseButton = $("expenseCategoriesBtn");
+  const userButton = $("userManagementBtn");
+  const permissionsButton = $("permissionsBtn");
+
+  if (incomeButton) {
+    incomeButton.onclick = () => openCategoryManager("income");
+  }
+
+  if (expenseButton) {
+    expenseButton.onclick = () => openCategoryManager("expense");
+  }
+
+  if (userButton) {
+    userButton.onclick = openUserManager;
+  }
+
+  if (permissionsButton) {
+    permissionsButton.onclick = openUserManager;
+  }
+
+  if (!yenrowsIsOwner) {
+    [
+      incomeButton,
+      expenseButton,
+      userButton,
+      permissionsButton
+    ].forEach(button => {
+      if (button) button.style.display = "none";
+    });
+  }
+}
+
+/* GİRİŞ SONRASI YÖNETİM KONTROLÜ */
+
+const originalShowApp = showApp;
+
+showApp = function() {
+  originalShowApp();
+  initYenrowsAdmin();
+};
