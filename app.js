@@ -120,7 +120,17 @@ async function saveCompanySettings(e){
 }
 
 function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
- 
+ $("companySettingsBtn").onclick=async()=>{
+  try{
+    await loadCompanySettings();
+    $("companyMessage").textContent="";
+    $("companyDialog").showModal();
+  }catch(error){
+    toast("Şirket bilgileri yüklenemedi: "+error.message);
+  }
+};
+
+$("companyForm").onsubmit=saveCompanySettings;
 
 $("forgotPassword").onclick=async(e)=>{
  e.preventDefault();
