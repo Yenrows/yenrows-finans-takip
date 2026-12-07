@@ -58,6 +58,23 @@ function download(blob,name){const a=document.createElement("a");a.href=URL.crea
 async function exportBackup(){const payload={exported_at:new Date().toISOString(),transactions,customers,settings};download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),`yenrows-yedek-${new Date().toISOString().slice(0,10)}.json`)}
 async function importBackup(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.customers))throw Error("Yedek dosyası biçimi geçersiz.");if(!confirm("Yedekteki kayıtlar mevcut kayıtlarla birleştirilecek. Devam edilsin mi?"))return;for(const c of data.customers){const {error}=await supabase.from("customers").upsert({name:c.name,balance:c.balance||0,created_by:currentUser.id},{onConflict:"name"});if(error)throw error}for(const t of data.transactions){const {error}=await supabase.from("transactions").insert({type:t.type,date:t.date,category:t.category,payment_method:t.payment_method,amount:t.amount,description:t.description,created_by:currentUser.id});if(error)throw error}await loadAll();toast("Yedek içe aktarıldı")}catch(e){toast("Yedek yüklenemedi: "+e.message)}$("importJson").value=""}
 function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
+  
+$("forgotPassword").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){
+  setMessage("loginMessage","Önce e-posta adresini yaz.","error");
+  return;
+ }
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{
+  redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
+ });
+ if(error){
+  setMessage("loginMessage",error.message,"error");
+ }else{
+  setMessage("loginMessage","Şifre yenileme bağlantısı e-posta adresine gönderildi.","success");
+ }
+};
+
   $("dashboardYear").onchange=async()=>{const {data}=await supabase.from("year_settings").select("*").eq("year",activeYear()).maybeSingle();settings=data||{year:activeYear(),opening_balance:0,assets:0,liabilities:0};renderDashboard()};$("reportYear").onchange=renderReports;$("filterYear").onchange=renderTransactions;$("filterType").onchange=renderTransactions;$("filterSearch").oninput=renderTransactions;
   $("addTransactionBtn").onclick=openNewTransaction;$("quickAddBtn").onclick=()=>{go("transactions");openNewTransaction()};$("transactionForm").onsubmit=saveTransaction;$("txType").onchange=()=>fillCategories($("txType").value);$("addCustomerBtn").onclick=()=>$("customerDialog").showModal();$("customerForm").onsubmit=addCustomer;$("settingsForm").onsubmit=saveSettings;
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());$("csvBtn").onclick=exportCSV;$("printBtn").onclick=()=>window.print();$("exportJsonBtn").onclick=exportBackup;$("importJson").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
