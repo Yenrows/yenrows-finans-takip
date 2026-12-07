@@ -71,7 +71,7 @@ function download(blob,name){const a=document.createElement("a");a.href=URL.crea
 async function exportBackup(){const payload={exported_at:new Date().toISOString(),transactions,customers,settings};download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),`yenrows-yedek-${new Date().toISOString().slice(0,10)}.json`)}
 async function importBackup(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.customers))throw Error("Yedek dosyası biçimi geçersiz.");if(!confirm("Yedekteki kayıtlar mevcut kayıtlarla birleştirilecek. Devam edilsin mi?"))return;for(const c of data.customers){const {error}=await supabase.from("customers").upsert({name:c.name,balance:c.balance||0,created_by:currentUser.id},{onConflict:"name"});if(error)throw error}for(const t of data.transactions){const {error}=await supabase.from("transactions").insert({type:t.type,date:t.date,category:t.category,payment_method:t.payment_method,amount:t.amount,description:t.description,created_by:currentUser.id});if(error)throw error}await loadAll();toast("Yedek içe aktarıldı")}catch(e){toast("Yedek yüklenemedi: "+e.message)}$("importJson").value=""}
 function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
-  
+ 
 
 $("forgotPassword").onclick=async(e)=>{
  e.preventDefault();
@@ -104,5 +104,37 @@ $("forgotPassword").onclick=async(e)=>{
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());$("csvBtn").onclick=exportCSV;$("printBtn").onclick=()=>window.print();$("exportJsonBtn").onclick=exportBackup;$("importJson").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
   document.addEventListener("click",e=>{const edit=e.target.closest("[data-edit]");if(edit)editTransaction(edit.dataset.edit);const del=e.target.closest("[data-delete]");if(del)deleteTransaction(del.dataset.delete);const cd=e.target.closest("[data-customer-delete]");if(cd&&confirm("Cari hesap silinsin mi?"))supabase.from("customers").delete().eq("id",cd.dataset.customerDelete).then(async r=>{if(r.error)toast(r.error.message);else{await loadAll();toast("Cari silindi")}})});
 }
-async function start(){if(!validConfig()){showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");return}supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);initYears();bind();const {data:{session}}=await supabase.auth.getSession();if(session){currentUser=session.user;try{await loadAll();showApp()}catch(e){showLogin("Veriler yüklenemedi. Veri tabanı kurulumunu kontrol edin.")}}}
+async function start(){
+  if(!validConfig()){
+    showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
+    return;
+  }
+
+  supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  initYears();
+  bind();
+
+  let recoveryMode=false;
+
+  supabase.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      recoveryMode=true;
+      showResetPassword();
+    }
+  });
+
+  const {data:{session}}=await supabase.auth.getSession();
+
+  if(session && !recoveryMode){
+    currentUser=session.user;
+    try{
+      await loadAll();
+      showApp();
+    }catch(e){
+      showLogin("Veriler yüklenemedi. Veri tabanı kurulumunu kontrol edin.");
+    }
+  }
+}
+
+start();
 start();
