@@ -124,50 +124,205 @@ async function saveCompanySettings(e){
   $("companyMessage").textContent="Şirket bilgileri kaydedildi.";
 }
 
-function bind(){document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();currentUser=null;showLogin()};$("loginForm").onsubmit=async e=>{e.preventDefault();setMessage("loginMessage","Giriş yapılıyor…");const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");currentUser=data.user;try{await loadAll();showApp()}catch(err){setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error")}};
- $("companySettingsBtn").onclick=async()=>{
-  try{
-    await loadCompanySettings();
-    $("companyMessage").textContent="";
-    $("companyDialog").showModal();
-  }catch(error){
-    toast("Şirket bilgileri yüklenemedi: "+error.message);
-  }
-};
 
-$("companyForm").onsubmit=saveCompanySettings;
+function bind(){
 
-$("forgotPassword").onclick=async(e)=>{
- e.preventDefault();
-
- const email=$("email").value.trim();
-
- if(!email){
-  setMessage("loginMessage","Önce e-posta adresini yaz.","error");
-  return;
- }
-
- try {
-  setMessage("loginMessage","İstek gönderiliyor...");
-  const {error}=await supabase.auth.resetPasswordForEmail(email,{
-   redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.onclick=()=>go(b.dataset.page);
   });
 
-  if(error) throw error;
+  document.querySelectorAll("[data-goto]").forEach(b=>{
+    b.onclick=()=>go(b.dataset.goto);
+  });
 
-  setMessage("loginMessage","Şifre sıfırlama e-postası gönderildi.","success");
- } catch(error) {
-  setMessage("loginMessage","Hata: "+error.message,"error");
- }
-};
+  $("logoutBtn").onclick=async()=>{
+    await supabase.auth.signOut();
+    currentUser=null;
+    showLogin();
+  };
 
+  $("loginForm").onsubmit=async e=>{
+    e.preventDefault();
+    setMessage("loginMessage","Giriş yapılıyor…");
 
+    const {data,error}=await supabase.auth.signInWithPassword({
+      email:$("email").value,
+      password:$("password").value
+    });
 
-  $("dashboardYear").onchange=async()=>{const {data}=await supabase.from("year_settings").select("*").eq("year",activeYear()).maybeSingle();settings=data||{year:activeYear(),opening_balance:0,assets:0,liabilities:0};renderDashboard()};$("reportYear").onchange=renderReports;$("filterYear").onchange=renderTransactions;$("filterType").onchange=renderTransactions;$("filterSearch").oninput=renderTransactions;
-                
-  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());$("csvBtn").onclick=exportCSV;$("printBtn").onclick=()=>window.print();$("exportJsonBtn").onclick=exportBackup;$("importJson").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
-  document.addEventListener("click",e=>{const edit=e.target.closest("[data-edit]");if(edit)editTransaction(edit.dataset.edit);const del=e.target.closest("[data-delete]");if(del)deleteTransaction(del.dataset.delete);const cd=e.target.closest("[data-customer-delete]");if(cd&&confirm("Cari hesap silinsin mi?"))supabase.from("customers").delete().eq("id",cd.dataset.customerDelete).then(async r=>{if(r.error)toast(r.error.message);else{await loadAll();toast("Cari silindi")}})});
+    if(error){
+      return setMessage("loginMessage","Giriş başarısız. Bilgileri kontrol edin.","error");
+    }
+
+    currentUser=data.user;
+
+    try{
+      await loadCategories();
+      await loadAll();
+      showApp();
+    }catch(err){
+      setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error");
+    }
+  };
+
+  $("companySettingsBtn").onclick=async()=>{
+    try{
+      await loadCompanySettings();
+      $("companyMessage").textContent="";
+      $("companyDialog").showModal();
+    }catch(error){
+      toast("Şirket bilgileri yüklenemedi: "+error.message);
+    }
+  };
+
+  $("companyForm").onsubmit=saveCompanySettings;
+
+  $("forgotPassword").onclick=async e=>{
+    e.preventDefault();
+
+    const email=$("email").value.trim();
+
+    if(!email){
+      setMessage("loginMessage","Önce e-posta adresini yaz.","error");
+      return;
+    }
+
+    try{
+      setMessage("loginMessage","İstek gönderiliyor...");
+
+      const {error}=await supabase.auth.resetPasswordForEmail(email,{
+        redirectTo:"https://yenrows.github.io/yenrows-finans-takip/"
+      });
+
+      if(error) throw error;
+
+      setMessage("loginMessage","Şifre sıfırlama e-postası gönderildi.","success");
+    }catch(error){
+      setMessage("loginMessage","Hata: "+error.message,"error");
+    }
+  };
+
+  $("saveNewPassword").onclick=async()=>{
+    const password=$("newPassword").value;
+
+    if(password.length<8){
+      $("resetMessage").textContent="Şifre en az 8 karakter olmalı.";
+      return;
+    }
+
+    const {error}=await supabase.auth.updateUser({
+      password:password
+    });
+
+    if(error){
+      $("resetMessage").textContent="Hata: "+error.message;
+      return;
+    }
+
+    $("resetMessage").textContent="Şifreniz güncellendi.";
+    showLogin();
+  };
+
+  // Yeni finans kaydı
+  $("addTransactionBtn").onclick=openNewTransaction;
+  $("quickAddBtn").onclick=openNewTransaction;
+
+  // Finans kaydını kaydet
+  $("transactionForm").onsubmit=saveTransaction;
+
+  // Gelir / gider türü değişince kategorileri yenile
+  $("txType").onchange=()=>{
+    fillCategories($("txType").value);
+  };
+
+  // Yeni cari ekleme
+  $("addCustomerBtn").onclick=()=>{
+    $("customerForm").reset();
+    $("customerDialog").showModal();
+  };
+
+  $("customerForm").onsubmit=addCustomer;
+
+  // Yıl ve filtreler
+  $("dashboardYear").onchange=async()=>{
+    const {data,error}=await supabase
+      .from("year_settings")
+      .select("*")
+      .eq("year",activeYear())
+      .maybeSingle();
+
+    if(error){
+      toast(error.message);
+      return;
+    }
+
+    settings=data||{
+      year:activeYear(),
+      opening_balance:0,
+      assets:0,
+      liabilities:0
+    };
+
+    renderDashboard();
+  };
+
+  $("reportYear").onchange=renderReports;
+  $("filterYear").onchange=renderTransactions;
+  $("filterType").onchange=renderTransactions;
+  $("filterSearch").oninput=renderTransactions;
+
+  // Pencereleri kapat
+  document.querySelectorAll("[data-close]").forEach(b=>{
+    b.onclick=()=>{
+      const dialog=$(b.dataset.close);
+      if(dialog) dialog.close();
+    };
+  });
+
+  // Rapor ve yedekleme
+  $("csvBtn").onclick=exportCSV;
+  $("printBtn").onclick=()=>window.print();
+  $("exportJsonBtn").onclick=exportBackup;
+
+  $("importJson").onchange=e=>{
+    if(e.target.files[0]){
+      importBackup(e.target.files[0]);
+    }
+  };
+
+  // Düzenleme ve silme işlemleri
+  document.addEventListener("click",e=>{
+
+    const edit=e.target.closest("[data-edit]");
+    if(edit){
+      editTransaction(edit.dataset.edit);
+    }
+
+    const del=e.target.closest("[data-delete]");
+    if(del){
+      deleteTransaction(del.dataset.delete);
+    }
+
+    const cd=e.target.closest("[data-customer-delete]");
+    if(cd && confirm("Cari hesap silinsin mi?")){
+      supabase
+        .from("customers")
+        .delete()
+        .eq("id",cd.dataset.customerDelete)
+        .then(async r=>{
+          if(r.error){
+            toast(r.error.message);
+          }else{
+            await loadAll();
+            toast("Cari silindi");
+          }
+        });
+    }
+
+  });
+
 }
+
 async function start(){
   if(!validConfig()){
     showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
