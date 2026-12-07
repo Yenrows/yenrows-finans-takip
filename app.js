@@ -42,9 +42,14 @@ function showApp(){ $("loginView").classList.add("hidden");$("appView").classLis
 function yearOptions(select, selected=yearNow){select.innerHTML="";for(let y=yearNow-2;y<=yearNow+3;y++){const o=document.createElement("option");o.value=y;o.textContent=y;if(y===Number(selected))o.selected=true;select.append(o)}}
 function activeYear(){return Number($("dashboardYear").value||yearNow)}
 function initYears(){
-  yearOptions($("dashboardYear"));
-  yearOptions($("filterYear"));
-  yearOptions($("reportYear"));
+  const dashboard = $("dashboardYear");
+  const filter = $("filterYear");
+  const report = $("reportYear");
+
+  if(dashboard) yearOptions(dashboard);
+  if(filter) yearOptions(filter);
+  if(report) yearOptions(report);
+}
 }
 function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=({dashboard:"Genel Bakış",transactions:"Gelir / Gider",customers:"Cari Hesaplar",reports:"Yıllık Rapor",settings:"Ayarlar"})[page];if(page==="customers")renderCustomers();if(page==="reports")renderReports();if(page==="transactions")renderTransactions()}
 function yearTransactions(y){return transactions.filter(t=>Number(t.date.slice(0,4))===Number(y))}
