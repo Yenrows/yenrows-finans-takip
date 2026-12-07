@@ -192,6 +192,7 @@ async function start(){
   if(session && !recoveryMode){
     currentUser=session.user;
     try{
+      await loadCategories();
       await loadAll();
       showApp();
     }catch(e){
