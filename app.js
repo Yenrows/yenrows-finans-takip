@@ -24,7 +24,20 @@ let supabase = null, currentUser = null, transactions = [], customers = [], sett
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
 function setMessage(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="message "+type}
 function validConfig(){return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length>30}
-function showLogin(msg=""){ $("loginView").classList.remove("hidden");$("appView").classList.add("hidden");if(msg)setMessage("loginMessage",msg,"error");}
+function showLogin(msg=""){
+  $("loginView").classList.remove("hidden");
+  $("appView").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  $("resetPasswordView").classList.add("hidden");
+  if(msg) setMessage("loginMessage",msg,"error");
+}
+
+function showResetPassword(){
+  $("loginView").classList.remove("hidden");
+  $("appView").classList.add("hidden");
+  $("loginForm").classList.add("hidden");
+  $("resetPasswordView").classList.remove("hidden");
+}
 function showApp(){ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("userEmail").textContent=currentUser?.email||""; }
 function yearOptions(select, selected=yearNow){select.innerHTML="";for(let y=yearNow-2;y<=yearNow+3;y++){const o=document.createElement("option");o.value=y;o.textContent=y;if(y===Number(selected))o.selected=true;select.append(o)}}
 function activeYear(){return Number($("dashboardYear").value||yearNow)}
