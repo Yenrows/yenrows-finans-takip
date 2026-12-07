@@ -109,7 +109,7 @@ $("forgotPassword").onclick=async(e)=>{
 
 
   $("dashboardYear").onchange=async()=>{const {data}=await supabase.from("year_settings").select("*").eq("year",activeYear()).maybeSingle();settings=data||{year:activeYear(),opening_balance:0,assets:0,liabilities:0};renderDashboard()};$("reportYear").onchange=renderReports;$("filterYear").onchange=renderTransactions;$("filterType").onchange=renderTransactions;$("filterSearch").oninput=renderTransactions;
-  $("addTransactionBtn").onclick=openNewTransaction;$("quickAddBtn").onclick=()=>{go("transactions");openNewTransaction()};$("transactionForm").onsubmit=saveTransaction;$("txType").onchange=()=>fillCategories($("txType").value);$("addCustomerBtn").onclick=()=>$("customerDialog").showModal();$("customerForm").onsubmit=addCustomer;$("settingsForm").onsubmit=saveSettings;
+                
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());$("csvBtn").onclick=exportCSV;$("printBtn").onclick=()=>window.print();$("exportJsonBtn").onclick=exportBackup;$("importJson").onchange=e=>e.target.files[0]&&importBackup(e.target.files[0]);
   document.addEventListener("click",e=>{const edit=e.target.closest("[data-edit]");if(edit)editTransaction(edit.dataset.edit);const del=e.target.closest("[data-delete]");if(del)deleteTransaction(del.dataset.delete);const cd=e.target.closest("[data-customer-delete]");if(cd&&confirm("Cari hesap silinsin mi?"))supabase.from("customers").delete().eq("id",cd.dataset.customerDelete).then(async r=>{if(r.error)toast(r.error.message);else{await loadAll();toast("Cari silindi")}})});
 }
@@ -145,5 +145,4 @@ async function start(){
   }
 }
 
-start();
 start();
