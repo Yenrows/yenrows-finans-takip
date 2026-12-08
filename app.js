@@ -192,7 +192,61 @@ async function saveTransaction(e){e.preventDefault();const id=$("transactionId")
 async function deleteTransaction(id){if(!confirm("Bu finans kaydı silinsin mi?"))return;const {error}=await supabase.from("transactions").delete().eq("id",id);if(error)return toast(error.message);await loadAll();toast("Kayıt silindi")}
 async function addCustomer(e){e.preventDefault();const name=$("customerName").value.trim();if(!name)return;const {error}=await supabase.from("customers").insert({name,balance:0,created_by:currentUser.id});if(error)return toast(error.message);$("customerDialog").close();$("customerForm").reset();await loadAll();toast("Cari eklendi")}
 async function saveSettings(e){e.preventDefault();const y=Number($("settingsYear").value);const data={year:y,opening_balance:Number($("openingBalance").value||0),assets:Number($("assetsInput").value||0),liabilities:Number($("liabilitiesInput").value||0),updated_by:currentUser.id};const {error}=await supabase.from("year_settings").upsert(data,{onConflict:"year"});if(error)return toast(error.message);if(y===activeYear())settings=data;await loadAll();toast("Yıl ayarları kaydedildi")}
-function exportCSV(){const y=Number($("reportYear").value||yearNow),rows=[["Tarih","Tür","Kategori","Ödeme/Tahsilat","Açıklama","Tutar (TRY)"],...yearTransactions(y).map(t=>[t.date,t.type==="income"?"Gelir":"Gider",t.category,t.payment_method||"",t.description||"",t.amount])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");download(new Blob([csv],{type:"text/csv;charset=utf-8"}),`yenrows-finans-${y}.csv`)}
+
+function exportCSV() {
+  const y = Number($("reportYear").value || yearNow);
+  const selectedMonth = $("reportMonth")?.value || "all";
+  const selectedType = $("reportType")?.value || "all";
+
+  const filteredTransactions = yearTransactions(y).filter(t => {
+    const date = t.date || "";
+
+    const monthMatch =
+      selectedMonth === "all" ||
+      date.slice(5, 7) === selectedMonth;
+
+    const typeMatch =
+      selectedType === "all" ||
+      t.type === selectedType;
+
+    return monthMatch && typeMatch;
+  });
+
+  const rows = [
+    ["Tarih", "Tür", "Kategori", "Ödeme/Tahsilat", "Açıklama", "Tutar (TRY)"],
+    ...filteredTransactions.map(t => [
+      t.date,
+      t.type === "income" ? "Gelir" : "Gider",
+      t.category,
+      t.payment_method || "",
+      t.description || "",
+      t.amount
+    ])
+  ];
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(";")
+  ).join("\r\n");
+
+  const monthName = selectedMonth === "all"
+    ? "tum-aylar"
+    : MONTHS[Number(selectedMonth) - 1].toLocaleLowerCase("tr");
+
+  const typeName = {
+    all: "tum-hareketler",
+    income: "gelirler",
+    expense: "giderler"
+  }[selectedType];
+
+  const fileName = `yenrows-finans-${y}-${monthName}-${typeName}.csv`;
+
+  download(
+    new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    fileName
+  );
+}
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 async function exportBackup(){const payload={exported_at:new Date().toISOString(),transactions,customers,settings};download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),`yenrows-yedek-${new Date().toISOString().slice(0,10)}.json`)}
 async function importBackup(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.customers))throw Error("Yedek dosyası biçimi geçersiz.");if(!confirm("Yedekteki kayıtlar mevcut kayıtlarla birleştirilecek. Devam edilsin mi?"))return;for(const c of data.customers){const {error}=await supabase.from("customers").upsert({name:c.name,balance:c.balance||0,created_by:currentUser.id},{onConflict:"name"});if(error)throw error}for(const t of data.transactions){const {error}=await supabase.from("transactions").insert({type:t.type,date:t.date,category:t.category,payment_method:t.payment_method,amount:t.amount,description:t.description,created_by:currentUser.id});if(error)throw error}await loadAll();toast("Yedek içe aktarıldı")}catch(e){toast("Yedek yüklenemedi: "+e.message)}$("importJson").value=""}
