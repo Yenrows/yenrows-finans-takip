@@ -889,3 +889,15 @@ html body #dashboardPage table thead th {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* YENROWS - DİĞER SEKMELER TURUNCU PANELLER */
+
+html body #transactionsPage .panel,
+html body #customersPage .panel,
+html body #reportsPage .panel,
+html body #settingsPage .panel {
+  background: linear-gradient(180deg, #f58a36 0%, #df5c12 100%) !important;
+  background-image: linear-gradient(180deg, #f58a36 0%, #df5c12 100%) !important;
+  border: 1px solid #df5c12 !important;
+  box-shadow: 0 8px 22px rgba(223, 92, 18, 0.18) !important;
+}
