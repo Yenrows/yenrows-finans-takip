@@ -1306,3 +1306,332 @@ html body #loginView .tiny {
     padding: 32px 22px !important;
   }
 }
+
+/* =========================================
+   YENROWS PREMIUM 3D LOGIN - KALICI TASARIM
+========================================= */
+
+html body #loginView {
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 430px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(25px, 5vw, 80px) !important;
+  padding: 45px clamp(25px, 6vw, 100px) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background:
+    radial-gradient(circle at 18% 45%, rgba(245,138,54,.20), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(24,54,83,.9), transparent 40%),
+    linear-gradient(135deg, #061321 0%, #10243a 55%, #183653 100%) !important;
+}
+
+/* SOL 3D ALAN */
+
+#yenrows-premium-layout {
+  min-height: 580px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.yp-glow {
+  position: absolute;
+  width: min(65%, 390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,138,54,.30), transparent 68%);
+  filter: blur(18px);
+  animation: ypPulse 4s ease-in-out infinite;
+}
+
+.yp-orbit {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  border: 1px solid rgba(255,174,99,.42);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.yp-orbit-one {
+  width: min(78%, 460px);
+  aspect-ratio: 1;
+  animation: ypRotate 24s linear infinite;
+}
+
+.yp-orbit-two {
+  width: min(90%, 530px);
+  aspect-ratio: 1;
+  border-color: rgba(255,255,255,.17);
+  animation: ypRotateReverse 32s linear infinite;
+}
+
+.yp-orbit-three {
+  width: min(65%, 370px);
+  aspect-ratio: 1;
+  border-style: dashed;
+  border-color: rgba(245,138,54,.32);
+  animation: ypRotate 40s linear infinite;
+}
+
+.yp-logo {
+  display: block !important;
+  position: relative !important;
+  z-index: 5;
+  width: min(85%, 480px) !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 35px rgba(0,0,0,.35));
+  animation: ypFloat 5s ease-in-out infinite;
+}
+
+.yp-tagline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  z-index: 6;
+  margin: 0;
+  color: #fff !important;
+  text-align: center;
+  font-size: clamp(22px, 2.7vw, 32px);
+  line-height: 1.35;
+  font-weight: 800;
+  text-shadow: 0 5px 25px rgba(0,0,0,.4);
+}
+
+.yp-line {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  bottom: -28px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f58a36, transparent);
+}
+
+.yp-particle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffb36d;
+  box-shadow: 0 0 18px #f58a36;
+  animation: ypParticle 5s ease-in-out infinite;
+}
+
+.yp-particle-one { top: 18%; left: 20%; }
+.yp-particle-two { top: 30%; right: 14%; animation-delay: 1s; }
+.yp-particle-three { bottom: 23%; left: 16%; animation-delay: 2s; }
+.yp-particle-four { bottom: 28%; right: 20%; animation-delay: 3s; }
+
+@keyframes ypRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ypRotateReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes ypPulse {
+  0%, 100% { opacity: .55; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes ypFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes ypParticle {
+  0%, 100% { opacity: .3; transform: translateY(0) scale(.8); }
+  50% { opacity: 1; transform: translateY(-18px) scale(1.3); }
+}
+
+/* SAĞ GİRİŞ PANELİ */
+
+html body #loginView .login-card {
+  width: 100% !important;
+  max-width: 430px !important;
+  padding: 42px 38px !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255,190,110,.45), transparent 35%),
+    linear-gradient(145deg, #f58a36 0%, #e66c20 48%, #c94d10 100%) !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.48),
+    inset 0 1px 1px rgba(255,255,255,.3),
+    0 0 35px rgba(245,138,54,.3) !important;
+  text-align: center !important;
+  position: relative;
+  z-index: 10;
+}
+
+html body #loginView .login-card .brand-mark,
+html body #loginView .login-card .eyebrow {
+  display: none !important;
+}
+
+html body #loginView .login-card h1,
+html body #loginView .login-card p,
+html body #loginView .login-card label,
+html body #loginView .login-card .muted,
+html body #loginView .login-card .tiny,
+html body #loginView .login-card #loginMessage {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body #loginView .login-card h1,
+html body #loginView .login-card > p {
+  text-align: center !important;
+}
+
+html body #loginView .login-card label {
+  display: flex !important;
+  flex-direction: column !important;
+  text-align: left !important;
+  gap: 7px !important;
+  margin: 18px 0 !important;
+}
+
+/* E-POSTA VE ŞİFRE ALANLARI */
+
+html body #loginView .login-card input,
+html body #loginView .login-card input:focus,
+html body #loginView .login-card input:active,
+html body #loginView .login-card input:-webkit-autofill,
+html body #loginView .login-card input:-webkit-autofill:hover,
+html body #loginView .login-card input:-webkit-autofill:focus,
+html body #loginView .login-card input:-webkit-autofill:active {
+  width: 100% !important;
+  background: #b94d12 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.65) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 0 0 1000px #b94d12 inset !important;
+  transition: background-color 999999s ease-out 0s !important;
+}
+
+html body #loginView .login-card input::placeholder {
+  color: rgba(255,255,255,.78) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.78) !important;
+}
+
+html body #loginView .login-card input:focus {
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 0 1000px #b94d12 inset,
+    0 0 0 3px rgba(255,255,255,.2) !important;
+}
+
+/* GİRİŞ BUTONU */
+
+html body #loginView .login-card button.primary {
+  background: linear-gradient(135deg, #173b58, #092238) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.3) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 8px 22px rgba(70,30,10,.3) !important;
+  font-weight: 800 !important;
+}
+
+html body #loginView .login-card #forgotPassword {
+  display: block !important;
+  margin: 15px auto 0 !important;
+  padding: 10px 20px !important;
+  border-radius: 9px !important;
+  background: #fff0df !important;
+  color: #df5c12 !important;
+  -webkit-text-fill-color: #df5c12 !important;
+  font-weight: 800 !important;
+}
+
+/* ŞİFRE YENİLEME EKRANI */
+
+html body #loginView #resetPasswordView:not(.hidden) {
+  grid-column: 2;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f58a36, #c94d10);
+  color: #ffffff;
+  box-shadow: 0 25px 70px rgba(0,0,0,.4);
+  position: relative;
+  z-index: 10;
+}
+
+html body #loginView #resetPasswordView h2,
+html body #loginView #resetPasswordView label,
+html body #loginView #resetPasswordView p {
+  color: #ffffff !important;
+}
+
+/* TABLET VE TELEFON */
+
+@media (max-width: 850px) {
+  html body #loginView {
+    grid-template-columns: 1fr !important;
+    gap: 25px !important;
+    padding: 25px 18px !important;
+    overflow-y: auto !important;
+  }
+
+  #yenrows-premium-layout {
+    min-height: 320px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .yp-orbit-one { width: min(75%, 280px); }
+  .yp-orbit-two { width: min(90%, 330px); }
+  .yp-orbit-three { width: min(65%, 240px); }
+
+  .yp-logo { width: min(75%, 320px) !important; }
+
+  .yp-tagline {
+    bottom: -5px;
+    font-size: 22px;
+  }
+
+  .yp-line { bottom: -14px; }
+
+  html body #loginView .login-card {
+    margin: 0 auto !important;
+    max-width: 430px !important;
+  }
+
+  html body #loginView #resetPasswordView:not(.hidden) {
+    grid-column: 1;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  #yenrows-premium-layout {
+    min-height: 260px;
+  }
+
+  html body #loginView .login-card {
+    padding: 30px 22px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #yenrows-premium-layout *,
+  #yenrows-premium-layout *::before {
+    animation: none !important;
+  }
+}
