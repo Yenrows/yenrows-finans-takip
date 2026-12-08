@@ -1388,45 +1388,43 @@ if ($("settingsForm")) {
 }
 
 
-/* YENROWS - UYGULAMA İÇİ ÇALIŞAN OLUŞTURMA */
 
-const originalOpenUserManagerForCreate = openUserManager;
+/* YENROWS - ÇALIŞAN OLUŞTURMA SON DÜZELTME */
 
-openUserManager = async function (...args) {
-  await originalOpenUserManagerForCreate.apply(this, args);
+const previousUserManagerCreate = openUserManager;
 
-  if (!allowed("users_create")) return;
+openUserManager = async function () {
+  await previousUserManagerCreate();
 
   const list = $("adminUserList");
-  if (!list) return;
+  if (!list) {
+    console.error("adminUserList bulunamadı.");
+    return;
+  }
 
-  if ($("createEmployeeForm")) return;
+  const oldSection = $("createEmployeeSection");
+  if (oldSection) oldSection.remove();
 
   const section = document.createElement("section");
-
   section.id = "createEmployeeSection";
+
   section.style.cssText =
-    "padding:16px;margin-bottom:18px;border:1px solid #dce3eb;border-radius:12px;";
+    "padding:16px;margin:15px 0;border:1px solid #dce3eb;border-radius:12px;";
 
   section.innerHTML = `
-    <h3 style="margin:0 0 12px;font-size:16px;">
-      Yeni Çalışan Oluştur
-    </h3>
+    <h3>Yeni Çalışan Oluştur</h3>
 
     <form id="createEmployeeForm">
-      <label style="display:block;margin-bottom:10px;">
+      <label>
         E-posta adresi
         <input id="newEmployeeEmail" type="email" required
-          placeholder="calisan@firma.com"
-          style="width:100%;margin-top:6px;">
+          placeholder="calisan@firma.com">
       </label>
 
-      <label style="display:block;margin-bottom:12px;">
+      <label>
         Geçici şifre
         <input id="newEmployeePassword" type="password"
-          required minlength="8"
-          placeholder="En az 8 karakter"
-          style="width:100%;margin-top:6px;">
+          minlength="8" required placeholder="En az 8 karakter">
       </label>
 
       <button type="submit" class="primary">
@@ -1435,16 +1433,14 @@ openUserManager = async function (...args) {
     </form>
   `;
 
-  list.insertAdjacentElement("beforebegin", section);
+  list.parentNode.insertBefore(section, list);
 
-  const form = $("createEmployeeForm");
-
-  form.addEventListener("submit", async (event) => {
+  $("createEmployeeForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = $("newEmployeeEmail").value.trim();
     const password = $("newEmployeePassword").value;
-    const button = form.querySelector("button");
+    const button = event.currentTarget.querySelector("button");
 
     button.disabled = true;
     button.textContent = "Oluşturuluyor...";
@@ -1452,28 +1448,22 @@ openUserManager = async function (...args) {
     try {
       const { data, error } = await supabase.functions.invoke(
         "create-user",
-        {
-          body: { email, password }
-        }
+        { body: { email, password } }
       );
 
       if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "İşlem başarısız.");
 
-      if (!data || !data.success) {
-        throw new Error(data?.error || "Kullanıcı oluşturulamadı.");
-      }
-
-      toast("Çalışan hesabı başarıyla oluşturuldu.");
-      form.reset();
+      toast("Çalışan hesabı oluşturuldu.");
+      event.currentTarget.reset();
       await loadAdminUsers();
 
     } catch (error) {
-      console.error("Çalışan oluşturma hatası:", error);
-      toast("Hata: " + (error.message || "Bilinmeyen hata"));
+      console.error(error);
+      toast("Hata: " + error.message);
     } finally {
       button.disabled = false;
       button.textContent = "Çalışan Hesabı Oluştur";
     }
   });
 };
-
