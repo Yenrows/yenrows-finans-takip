@@ -658,3 +658,11 @@ html body #dashboardPage .stat-card::after {
   content: none !important;
   display: none !important;
 }
+
+/* GELİR GİDER SAYFASI BAŞLIK VE AÇIKLAMA */
+
+html body #transactionsPage .welcome-row h3,
+html body #transactionsPage .welcome-row p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
