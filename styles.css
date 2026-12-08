@@ -1161,3 +1161,26 @@ html body #sidebar .brand-subtitle {
   font-size: 12px !important;
   font-weight: 700 !important;
 }
+
+/* YENROWS SOL MENÜ LOGOSU */
+html body .sidebar .brand {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+html body .sidebar .brand-logo {
+  display: block !important;
+  width: 180px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+html body .sidebar .brand-subtitle {
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
