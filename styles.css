@@ -674,3 +674,28 @@ html body #transactionsPage p.muted {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* YENROWS - TÜM SEKME ÜST BAŞLIKLARI BEYAZ */
+
+/* Sayfa başlıkları */
+html body .page h3,
+html body .page h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Sayfa üstü açıklamaları */
+html body .page .welcome-row p,
+html body .page .panel-head p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Genel sayfa açıklamaları */
+html body #transactionsPage > .panel:first-child p.muted,
+html body #customersPage > .panel:first-child p.muted,
+html body #reportsPage > .panel:first-child p.muted,
+html body #settingsPage > .panel:first-child p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
