@@ -595,3 +595,8 @@ body {
 #dashboardPage tbody tr:hover {
   background: rgba(255,255,255,.08) !important;
 }
+({
+  dashboard: !!document.querySelector("#dashboardPage"),
+  cssDosyasi: [...document.styleSheets].map(s => s.href).filter(Boolean),
+  baslikRengi: getComputedStyle(document.querySelector("#dashboardPage h3")).color
+})
