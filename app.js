@@ -349,8 +349,10 @@ async function start(){
   if(session && !recoveryMode){
     currentUser=session.user;
     try{
-      await loadCategories();
-      await loadAll();
+      await Promise.all([
+  loadCategories(),
+  loadAll()
+]);
       showApp();
     }catch(e){
       showLogin("Veriler yüklenemedi. Veri tabanı kurulumunu kontrol edin.");
