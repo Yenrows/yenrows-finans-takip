@@ -531,42 +531,6 @@ async function exportCSV() {
   }
 }
 
-
-  const rows = [
-    ["Tarih", "Tür", "Kategori", "Ödeme/Tahsilat", "Açıklama", "Tutar (TRY)"],
-    ...filteredTransactions.map(t => [
-      t.date,
-      t.type === "income" ? "Gelir" : "Gider",
-      t.category,
-      t.payment_method || "",
-      t.description || "",
-      t.amount
-    ])
-  ];
-
-  const csv = "\uFEFF" + rows.map(row =>
-    row.map(value =>
-      '"' + String(value ?? "").replace(/"/g, '""') + '"'
-    ).join(";")
-  ).join("\r\n");
-
-  const monthName = selectedMonth === "all"
-    ? "tum-aylar"
-    : MONTHS[Number(selectedMonth) - 1].toLocaleLowerCase("tr");
-
-  const typeName = {
-    all: "tum-hareketler",
-    income: "gelirler",
-    expense: "giderler"
-  }[selectedType];
-
-  const fileName = `yenrows-finans-${y}-${monthName}-${typeName}.csv`;
-
-  download(
-    new Blob([csv], { type: "text/csv;charset=utf-8" }),
-    fileName
-  );
-}
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 async function exportBackup(){const payload={exported_at:new Date().toISOString(),transactions,customers,settings};download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),`yenrows-yedek-${new Date().toISOString().slice(0,10)}.json`)}
 async function importBackup(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.customers))throw Error("Yedek dosyası biçimi geçersiz.");if(!confirm("Yedekteki kayıtlar mevcut kayıtlarla birleştirilecek. Devam edilsin mi?"))return;for(const c of data.customers){const {error}=await supabase.from("customers").upsert({name:c.name,balance:c.balance||0,created_by:currentUser.id},{onConflict:"name"});if(error)throw error}for(const t of data.transactions){const {error}=await supabase.from("transactions").insert({type:t.type,date:t.date,category:t.category,payment_method:t.payment_method,amount:t.amount,description:t.description,created_by:currentUser.id});if(error)throw error}await loadAll();toast("Yedek içe aktarıldı")}catch(e){toast("Yedek yüklenemedi: "+e.message)}$("importJson").value=""}
