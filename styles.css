@@ -836,3 +836,26 @@ html body #dashboardPage > .panel button {
   color: #df5c12 !important;
   border-color: #ffffff !important;
 }
+/* SON İŞLEMLER TABLOSU - TURUNCU ARKA PLAN */
+
+html body #dashboardPage #recentRows,
+html body #dashboardPage #recentRows tr,
+html body #dashboardPage #recentRows td,
+html body #dashboardPage #recentRows th,
+html body #dashboardPage .table-wrap,
+html body #dashboardPage table {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Tablo çizgileri */
+html body #dashboardPage #recentRows td,
+html body #dashboardPage table th {
+  border-color: rgba(255, 255, 255, 0.30) !important;
+}
+
+/* Henüz kayıt yok yazısı */
+html body #dashboardPage #recentRows td {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
