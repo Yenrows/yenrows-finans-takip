@@ -1122,3 +1122,10 @@ html body #settingsPage .panel .muted {
   -webkit-text-fill-color: #ffffff !important;
 }
 
+
+/* AYARLAR - BEŞ PANEL BAŞLIĞI VE AÇIKLAMALARI */
+html body #settingsPage .panel h3,
+html body #settingsPage .panel p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
