@@ -618,3 +618,37 @@ html body #dashboardYear option {
   background: #FFE2AD !important;
   border-top: 4px solid #D99520 !important;
 }
+
+/* YENROWS - KARTLARIN TAMAMINI RENKLENDİR */
+
+html body #dashboardPage .stats-grid .stat-card:nth-child(1) {
+  background: #BDE8CA !important;
+  background-image: none !important;
+}
+
+html body #dashboardPage .stats-grid .stat-card:nth-child(2) {
+  background: #F5C5C5 !important;
+  background-image: none !important;
+}
+
+html body #dashboardPage .stats-grid .stat-card:nth-child(3) {
+  background: #C3D9F7 !important;
+  background-image: none !important;
+}
+
+html body #dashboardPage .stats-grid .stat-card:nth-child(4) {
+  background: #FFDEA0 !important;
+  background-image: none !important;
+}
+
+/* Kartların içindeki yazılar siyah kalsın */
+html body #dashboardPage .stats-grid .stat-card,
+html body #dashboardPage .stats-grid .stat-card * {
+  color: #17212B !important;
+  -webkit-text-fill-color: #17212B !important;
+}
+
+/* Sağ üstteki dekoratif yuvarlakları kaldır */
+html body #dashboardPage .stats-grid .stat-card::after {
+  display: none !important;
+}
