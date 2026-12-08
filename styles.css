@@ -576,4 +576,10 @@ html body .brand * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
-
+/* YIL SEÇİM KUTUSU YAZILARI SİYAH */
+html body #dashboardPage .year-picker select,
+html body #dashboardPage .year-picker select option {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background-color: #ffffff !important;
+}
