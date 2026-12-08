@@ -157,7 +157,40 @@
       </section>
 
       <section id="reportsPage" class="page hidden">
-        <div class="toolbar"><div><h3>Yıllık bilanço özeti</h3><p class="muted">Aylık gelir-gider, varlık, borç ve özkaynak görünümü.</p></div><label class="year-picker">Yıl<select id="reportYear"></select></label></div>
+
+<div class="toolbar">
+  <div>
+    <h3>Yıllık bilanço özeti</h3>
+    <p class="muted">Aylık gelir-gider, varlık, borç ve özkaynak görünümü.</p>
+  </div>
+  <label class="year-picker">Yıl
+    <select id="reportYear"></select>
+  </label>
+</div>
+
+<div class="filters" id="reportFilters">
+  <select id="reportMonth">
+    <option value="all">Tüm Aylar</option>
+    <option value="01">Ocak</option>
+    <option value="02">Şubat</option>
+    <option value="03">Mart</option>
+    <option value="04">Nisan</option>
+    <option value="05">Mayıs</option>
+    <option value="06">Haziran</option>
+    <option value="07">Temmuz</option>
+    <option value="08">Ağustos</option>
+    <option value="09">Eylül</option>
+    <option value="10">Ekim</option>
+    <option value="11">Kasım</option>
+    <option value="12">Aralık</option>
+  </select>
+
+  <select id="reportType">
+    <option value="all">Tüm Hareketler</option>
+    <option value="income">Yalnızca Gelir</option>
+    <option value="expense">Yalnızca Gider</option>
+  </select>
+</div>
         <div class="stats-grid compact"><article class="stat-card"><span>Toplam varlıklar</span><strong id="assetsValue">₺0,00</strong></article><article class="stat-card"><span>Toplam borçlar</span><strong id="liabilitiesValue">₺0,00</strong></article><article class="stat-card"><span>Özkaynaklar</span><strong id="equityValue">₺0,00</strong></article></div>
         <div class="panel"><div class="panel-head"><h3>Aylık özet</h3><div class="export-actions"><button class="secondary" id="csvBtn">Excel için CSV</button><button class="secondary" id="printBtn">PDF / Yazdır</button></div></div><div class="table-wrap"><table><thead><tr><th>Ay</th><th class="right">Gelir</th><th class="right">Gider</th><th class="right">Kalan</th></tr></thead><tbody id="reportRows"></tbody><tfoot id="reportFoot"></tfoot></table></div></div>
       </section>
