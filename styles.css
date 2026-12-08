@@ -1136,3 +1136,28 @@ html body #settingsPage .panel p.muted * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+/* YENROWS GERÇEK LOGO */
+html body #sidebar .brand {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 12px !important;
+  background: #10243a !important;
+  border-radius: 12px !important;
+}
+
+html body #sidebar .brand-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 190px !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+html body #sidebar .brand-subtitle {
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
