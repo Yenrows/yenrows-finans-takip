@@ -508,3 +508,17 @@ html body .sidebar strong,
 html body .sidebar span {
   color: #ffffff !important;
 }
+/* Marka alt yazısı ve menü alt bilgi */
+html body .sidebar .brand + div span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html body .sidebar .sidebar-bottom {
+  color: #ffffff !important;
+}
+
+html body .sidebar .sidebar-bottom * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
