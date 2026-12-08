@@ -1113,3 +1113,12 @@ html body #transactionsPage span.pill.expense * {
   background-color: #ffffff !important;
 }
 
+/* AYARLAR - BAŞLIKLAR VE AÇIKLAMALAR BEYAZ */
+
+html body #settingsPage .panel h3,
+html body #settingsPage .panel p,
+html body #settingsPage .panel .muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
