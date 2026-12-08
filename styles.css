@@ -594,3 +594,27 @@ html body #dashboardYear option {
   color: #000000 !important;
   background-color: #ffffff !important;
 }
+
+/* GELİR - CANLI YEŞİL */
+#dashboardPage .stats-grid .stat-card:nth-child(1) {
+  background: #C8EBD2 !important;
+  border-top: 4px solid #239B56 !important;
+}
+
+/* GİDER - CANLI KIRMIZI */
+#dashboardPage .stats-grid .stat-card:nth-child(2) {
+  background: #F6CECE !important;
+  border-top: 4px solid #D94343 !important;
+}
+
+/* NET SONUÇ - CANLI MAVİ */
+#dashboardPage .stats-grid .stat-card:nth-child(3) {
+  background: #CFE0FA !important;
+  border-top: 4px solid #3478CC !important;
+}
+
+/* KASA / BANKA - CANLI AMBER */
+#dashboardPage .stats-grid .stat-card:nth-child(4) {
+  background: #FFE2AD !important;
+  border-top: 4px solid #D99520 !important;
+}
