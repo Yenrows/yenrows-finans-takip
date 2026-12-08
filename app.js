@@ -604,8 +604,7 @@ async function openUserManager() {
     button.textContent = "Oluşturuluyor...";
 
     try {
-      const { data, error } = await supabase.functions.invoke(
-        "create-user",
+      const { data, error } = await supabase.functions.invoke("smart-service",
         { body: { email, password } }
       );
 
