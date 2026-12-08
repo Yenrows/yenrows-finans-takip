@@ -583,3 +583,14 @@ html body #dashboardPage .year-picker select option {
   -webkit-text-fill-color: #000000 !important;
   background-color: #ffffff !important;
 }
+/* YIL SEÇİMİ - SİYAH YAZI */
+html body #dashboardYear {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body #dashboardYear option {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
