@@ -614,7 +614,7 @@ async function openUserManager() {
       }
 
       toast("Çalışan hesabı oluşturuldu.");
-      event.currentTarget.reset();
+      $("createEmployeeForm").reset();
 
       await loadAdminUsers();
 
