@@ -859,3 +859,20 @@ html body #dashboardPage #recentRows td {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+/* SON İŞLEMLER - TABLO BAŞLIKLARI */
+
+html body #dashboardPage #recentRows {
+  background: transparent !important;
+}
+
+html body #dashboardPage #recentRows ~ * {
+  background: transparent !important;
+}
+
+html body #dashboardPage table thead th {
+  background: #df5c12 !important;
+  background-color: #df5c12 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: rgba(255,255,255,.3) !important;
+}
