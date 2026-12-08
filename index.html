@@ -248,6 +248,7 @@
   </div>
 
   
+
 <dialog id="transactionDialog" class="tx-premium-dialog">
   <form id="transactionForm" method="dialog" class="dialog-form tx-premium">
 
@@ -262,17 +263,25 @@
 
     <input type="hidden" id="transactionId">
 
+    <!-- Mevcut JavaScript bağlantısı için korunuyor -->
+    <select id="txType" class="tx-hidden-control" aria-hidden="true" tabindex="-1">
+      <option value="income">Gelir</option>
+      <option value="expense">Gider</option>
+    </select>
+
     <div class="tx-type-switch">
       <label class="tx-type-option income-option">
-        <span>↗</span>
+        <span class="tx-type-symbol">↗</span>
         <span>GELİR</span>
         <input type="radio" name="txTypeChoice" value="income" checked>
+        <span class="tx-radio-mark">✓</span>
       </label>
 
       <label class="tx-type-option expense-option">
-        <span>↘</span>
+        <span class="tx-type-symbol">↘</span>
         <span>GİDER</span>
         <input type="radio" name="txTypeChoice" value="expense">
+        <span class="tx-radio-mark">✓</span>
       </label>
     </div>
 
@@ -291,8 +300,9 @@
         <strong>Kategori</strong>
         <span>İşlem kategorisini seçin</span>
       </div>
-      <select id="txCategory" required class="tx-input">
-      </select>
+
+      <select id="txCategory" required class="tx-hidden-control" aria-hidden="true" tabindex="-1"></select>
+      <div id="txCategoryCards" class="tx-category-cards"></div>
     </div>
 
     <div class="tx-field-section">
@@ -350,6 +360,7 @@
 
   </form>
 </dialog>
+
 
 
   <dialog id="customerDialog">
