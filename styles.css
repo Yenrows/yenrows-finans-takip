@@ -1020,3 +1020,20 @@ html body #reportsPage #printBtn * {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+/* YENROWS - AYLIK ÖZET YAZILARI */
+
+html body #reportsPage > .panel * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* EXCEL VE PDF BUTONLARI SİYAH */
+
+html body #reportsPage #csvBtn,
+html body #reportsPage #csvBtn *,
+html body #reportsPage #printBtn,
+html body #reportsPage #printBtn * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
