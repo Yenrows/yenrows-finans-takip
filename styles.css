@@ -915,3 +915,26 @@ html body #settingsPage .panel {
   border: 1px solid #df5c12 !important;
   box-shadow: 0 8px 22px rgba(223, 92, 18, 0.18) !important;
 }
+
+/* YENROWS - YILLIK RAPORLAR ÖZET KUTULARI */
+
+html body #reportsPage .stats-grid.compact .stat-card:nth-child(1) {
+  background: #8FD3A8 !important;
+  background-color: #8FD3A8 !important;
+}
+
+html body #reportsPage .stats-grid.compact .stat-card:nth-child(2) {
+  background: #E99A9A !important;
+  background-color: #E99A9A !important;
+}
+
+html body #reportsPage .stats-grid.compact .stat-card:nth-child(3) {
+  background: #91B9EA !important;
+  background-color: #91B9EA !important;
+}
+
+html body #reportsPage .stats-grid.compact .stat-card,
+html body #reportsPage .stats-grid.compact .stat-card * {
+  color: #17212B !important;
+  -webkit-text-fill-color: #17212B !important;
+}
