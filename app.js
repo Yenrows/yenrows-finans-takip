@@ -365,6 +365,7 @@ $("filterSearch").oninput = renderTransactions;
 
 }
 
+
 async function start(){
   if(!validConfig()){
     showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
@@ -388,19 +389,26 @@ async function start(){
 
   if(session && !recoveryMode){
     currentUser=session.user;
+
     try{
       await Promise.all([
-  loadCategories(),
-  loadAll()
-]);
+        loadCategories(),
+        loadAll()
+      ]);
+
       showApp();
+
     }catch(e){
       showLogin("Veriler yüklenemedi. Veri tabanı kurulumunu kontrol edin.");
     }
+
+  } else if(!recoveryMode) {
+    showLogin();
   }
 }
 
 start();
+
 /* =====================================================
    YENROWS - KATEGORİ VE KULLANICI YÖNETİMİ
    Bu kodu mevcut app.js dosyasının en altına ekleyin.
