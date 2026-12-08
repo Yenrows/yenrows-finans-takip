@@ -361,3 +361,6 @@ body {
     border-radius: 15px;
   }
 }
+body {
+  outline: 8px solid red !important;
+}
