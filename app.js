@@ -538,6 +538,7 @@ async function deleteAdminCategory(id) {
 
 /* KULLANICI YÖNETİMİ */
 
+
 async function openUserManager() {
   if (!yenrowsIsOwner) {
     toast("Bu bölüm yalnızca ana yöneticiye açıktır.");
@@ -548,10 +549,29 @@ async function openUserManager() {
     "userManagerDialog",
     "Kullanıcı Yönetimi",
     `
-      <p class="muted">
-        Kullanıcı hesapları Supabase üzerinden oluşturulur.
-        Buradan mevcut kullanıcıların izinlerini yönetebilirsiniz.
-      </p>
+      <h3>Yeni Çalışan Oluştur</h3>
+
+      <form id="createEmployeeForm" style="margin-bottom:20px;">
+        <label>
+          E-posta adresi
+          <input id="newEmployeeEmail" type="email"
+            required placeholder="calisan@firma.com">
+        </label>
+
+        <label>
+          Geçici şifre
+          <input id="newEmployeePassword" type="password"
+            minlength="8" required placeholder="En az 8 karakter">
+        </label>
+
+        <button type="submit" class="primary">
+          Çalışan Hesabı Oluştur
+        </button>
+      </form>
+
+      <hr style="margin:18px 0">
+
+      <h3>Mevcut Kullanıcılar</h3>
 
       <div style="margin:12px 0">
         <button type="button" class="primary" id="reloadAdminUsers">
@@ -573,8 +593,44 @@ async function openUserManager() {
 
   $("reloadAdminUsers").onclick = loadAdminUsers;
 
+  $("createEmployeeForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("newEmployeeEmail").value.trim();
+    const password = $("newEmployeePassword").value;
+    const button = event.currentTarget.querySelector("button");
+
+    button.disabled = true;
+    button.textContent = "Oluşturuluyor...";
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "create-user",
+        { body: { email, password } }
+      );
+
+      if (error) throw error;
+      if (!data?.success) {
+        throw new Error(data?.error || "Kullanıcı oluşturulamadı.");
+      }
+
+      toast("Çalışan hesabı oluşturuldu.");
+      event.currentTarget.reset();
+
+      await loadAdminUsers();
+
+    } catch (error) {
+      console.error("Çalışan oluşturma hatası:", error);
+      toast("Hata: " + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Çalışan Hesabı Oluştur";
+    }
+  });
+
   await loadAdminUsers();
 }
+
 
 async function loadAdminUsers() {
   const list = $("adminUserList");
@@ -1386,84 +1442,3 @@ if ($("settingsForm")) {
     saveSettings(e);
   };
 }
-
-
-
-/* YENROWS - ÇALIŞAN OLUŞTURMA SON DÜZELTME */
-
-const previousUserManagerCreate = openUserManager;
-
-openUserManager = async function () {
-  await previousUserManagerCreate();
-
-  const list = $("adminUserList");
-  if (!list) {
-    console.error("adminUserList bulunamadı.");
-    return;
-  }
-
-  const oldSection = $("createEmployeeSection");
-  if (oldSection) oldSection.remove();
-
-  const section = document.createElement("section");
-  section.id = "createEmployeeSection";
-
-  section.style.cssText =
-    "padding:16px;margin:15px 0;border:1px solid #dce3eb;border-radius:12px;";
-
-  section.innerHTML = `
-    <h3>Yeni Çalışan Oluştur</h3>
-
-    <form id="createEmployeeForm">
-      <label>
-        E-posta adresi
-        <input id="newEmployeeEmail" type="email" required
-          placeholder="calisan@firma.com">
-      </label>
-
-      <label>
-        Geçici şifre
-        <input id="newEmployeePassword" type="password"
-          minlength="8" required placeholder="En az 8 karakter">
-      </label>
-
-      <button type="submit" class="primary">
-        Çalışan Hesabı Oluştur
-      </button>
-    </form>
-  `;
-
-  list.parentNode.insertBefore(section, list);
-
-  $("createEmployeeForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const email = $("newEmployeeEmail").value.trim();
-    const password = $("newEmployeePassword").value;
-    const button = event.currentTarget.querySelector("button");
-
-    button.disabled = true;
-    button.textContent = "Oluşturuluyor...";
-
-    try {
-      const { data, error } = await supabase.functions.invoke(
-        "create-user",
-        { body: { email, password } }
-      );
-
-      if (error) throw error;
-      if (!data?.success) throw new Error(data?.error || "İşlem başarısız.");
-
-      toast("Çalışan hesabı oluşturuldu.");
-      event.currentTarget.reset();
-      await loadAdminUsers();
-
-    } catch (error) {
-      console.error(error);
-      toast("Hata: " + error.message);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Çalışan Hesabı Oluştur";
-    }
-  });
-};
