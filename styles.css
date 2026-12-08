@@ -938,3 +938,30 @@ html body #reportsPage .stats-grid.compact .stat-card * {
   color: #17212B !important;
   -webkit-text-fill-color: #17212B !important;
 }
+
+/* YENROWS - YILLIK RAPORLAR AYLIK ÖZET YAZILARI */
+
+html body #reportsPage > .panel:first-child h3,
+html body #reportsPage > .panel:first-child p,
+html body #reportsPage > .panel:first-child .muted,
+html body #reportsPage > .panel:first-child span,
+html body #reportsPage > .panel:first-child strong,
+html body #reportsPage > .panel:first-child td,
+html body #reportsPage > .panel:first-child th,
+html body #reportsPage > .panel:first-child label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Excel ve PDF / Yazdır butonları siyah */
+html body #reportsPage > .panel:first-child button,
+html body #reportsPage > .panel:first-child a {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+html body #reportsPage > .panel:first-child button *,
+html body #reportsPage > .panel:first-child a * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
