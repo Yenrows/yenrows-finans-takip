@@ -105,7 +105,83 @@ function renderTransactions() {
   `).join("") || emptyRow(7, "Bu filtrelerde kayıt bulunamadı");
 }
 function renderCustomers(){$("customerRows").innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td class="right amount">${fmt(c.balance||0)}</td><td class="right"><button class="mini-btn" data-customer-delete="${c.id}">Sil</button></td></tr>`).join("")||emptyRow(3,"Henüz cari eklenmedi");}
-function renderReports(){const y=Number($("reportYear").value||yearNow),list=yearTransactions(y);let ti=0,te=0;const rows=MONTHS.map((m,i)=>{const a=list.filter(t=>Number(t.date.slice(5,7))===i+1);const inc=a.filter(t=>t.type==="income").reduce((v,t)=>v+Number(t.amount),0);const exp=a.filter(t=>t.type==="expense").reduce((v,t)=>v+Number(t.amount),0);ti+=inc;te+=exp;return `<tr><td>${m}</td><td class="right">${fmt(inc)}</td><td class="right">${fmt(exp)}</td><td class="right amount">${fmt(inc-exp)}</td></tr>`});$("reportRows").innerHTML=rows.join("");$("reportFoot").innerHTML=`<tr><th>YILLIK TOPLAM</th><th class="right">${fmt(ti)}</th><th class="right">${fmt(te)}</th><th class="right">${fmt(ti-te)}</th></tr>`;$("assetsValue").textContent=fmt(settings?.assets||0);$("liabilitiesValue").textContent=fmt(settings?.liabilities||0);$("equityValue").textContent=fmt(Number(settings?.assets||0)-Number(settings?.liabilities||0));}
+
+function renderReports() {
+  const y = Number($("reportYear").value || yearNow);
+  const selectedMonth = $("reportMonth")?.value || "all";
+  const selectedType = $("reportType")?.value || "all";
+
+  const list = yearTransactions(y).filter(t => {
+    const date = t.date || "";
+
+    const monthMatch =
+      selectedMonth === "all" ||
+      date.slice(5, 7) === selectedMonth;
+
+    const typeMatch =
+      selectedType === "all" ||
+      t.type === selectedType;
+
+    return monthMatch && typeMatch;
+  });
+
+  const monthsToShow = selectedMonth === "all"
+    ? MONTHS.map((name, i) => ({
+        name,
+        number: String(i + 1).padStart(2, "0")
+      }))
+    : [{
+        name: MONTHS[Number(selectedMonth) - 1],
+        number: selectedMonth
+      }];
+
+  let ti = 0;
+  let te = 0;
+
+  const rows = monthsToShow.map(month => {
+    const a = list.filter(t =>
+      (t.date || "").slice(5, 7) === month.number
+    );
+
+    const inc = a
+      .filter(t => t.type === "income")
+      .reduce((v, t) => v + Number(t.amount), 0);
+
+    const exp = a
+      .filter(t => t.type === "expense")
+      .reduce((v, t) => v + Number(t.amount), 0);
+
+    ti += inc;
+    te += exp;
+
+    return `
+      <tr>
+        <td>${month.name}</td>
+        <td class="right">${fmt(inc)}</td>
+        <td class="right">${fmt(exp)}</td>
+        <td class="right amount">${fmt(inc - exp)}</td>
+      </tr>
+    `;
+  });
+
+  $("reportRows").innerHTML =
+    rows.join("") || emptyRow(4, "Bu filtrelerde kayıt bulunamadı");
+
+  $("reportFoot").innerHTML = `
+    <tr>
+      <th>${selectedMonth === "all" ? "YILLIK TOPLAM" : "AYLIK TOPLAM"}</th>
+      <th class="right">${fmt(ti)}</th>
+      <th class="right">${fmt(te)}</th>
+      <th class="right">${fmt(ti - te)}</th>
+    </tr>
+  `;
+
+  $("assetsValue").textContent = fmt(settings?.assets || 0);
+  $("liabilitiesValue").textContent = fmt(settings?.liabilities || 0);
+  $("equityValue").textContent = fmt(
+    Number(settings?.assets || 0) - Number(settings?.liabilities || 0)
+  );
+}
 function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td></tr>`}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fillCategories(type,selected=""){const el=$("txCategory");el.innerHTML=CATEGORIES[type].map(c=>`<option ${c===selected?"selected":""}>${esc(c)}</option>`).join("")}
