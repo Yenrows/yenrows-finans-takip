@@ -1387,6 +1387,7 @@ if ($("settingsForm")) {
   };
 }
 
+
 /* YENROWS - UYGULAMA İÇİ ÇALIŞAN OLUŞTURMA */
 
 const originalOpenUserManagerForCreate = openUserManager;
@@ -1396,10 +1397,10 @@ openUserManager = async function (...args) {
 
   if (!allowed("users_create")) return;
 
-  const content =
-    adminDialog.querySelector(".admin-dialog-content") || adminDialog;
+  const list = $("adminUserList");
+  if (!list) return;
 
-  if (document.getElementById("createEmployeeForm")) return;
+  if ($("createEmployeeForm")) return;
 
   const section = document.createElement("section");
 
@@ -1415,49 +1416,36 @@ openUserManager = async function (...args) {
     <form id="createEmployeeForm">
       <label style="display:block;margin-bottom:10px;">
         E-posta adresi
-        <input
-          id="newEmployeeEmail"
-          type="email"
-          required
+        <input id="newEmployeeEmail" type="email" required
           placeholder="calisan@firma.com"
-          style="width:100%;margin-top:6px;"
-        >
+          style="width:100%;margin-top:6px;">
       </label>
 
       <label style="display:block;margin-bottom:12px;">
         Geçici şifre
-        <input
-          id="newEmployeePassword"
-          type="password"
-          required
-          minlength="8"
+        <input id="newEmployeePassword" type="password"
+          required minlength="8"
           placeholder="En az 8 karakter"
-          style="width:100%;margin-top:6px;"
-        >
+          style="width:100%;margin-top:6px;">
       </label>
 
       <button type="submit" class="primary">
         Çalışan Hesabı Oluştur
       </button>
-
-      <p style="font-size:12px;color:#64748b;margin:9px 0 0;">
-        Hesap oluşturulduktan sonra kullanıcının izinlerini
-        bu ekrandan düzenleyebilirsin.
-      </p>
     </form>
   `;
 
-  content.prepend(section);
+  list.insertAdjacentElement("beforebegin", section);
 
-  const form = document.getElementById("createEmployeeForm");
+  const form = $("createEmployeeForm");
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = $("newEmployeeEmail").value.trim();
     const password = $("newEmployeePassword").value;
+    const button = form.querySelector("button");
 
-    const button = form.querySelector("button[type='submit']");
     button.disabled = true;
     button.textContent = "Oluşturuluyor...";
 
@@ -1469,26 +1457,23 @@ openUserManager = async function (...args) {
         }
       );
 
-      if (error) {
-        throw new Error(error.message);
-      }
+      if (error) throw error;
 
       if (!data || !data.success) {
         throw new Error(data?.error || "Kullanıcı oluşturulamadı.");
       }
 
       toast("Çalışan hesabı başarıyla oluşturuldu.");
-
       form.reset();
-
       await loadAdminUsers();
 
     } catch (error) {
       console.error("Çalışan oluşturma hatası:", error);
-      toast("Hata: " + error.message);
+      toast("Hata: " + (error.message || "Bilinmeyen hata"));
     } finally {
       button.disabled = false;
       button.textContent = "Çalışan Hesabı Oluştur";
     }
   });
 };
+
