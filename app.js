@@ -304,10 +304,11 @@ function bind(){
     renderDashboard();
   };
 
-  $("reportYear").onchange=renderReports;
-  $("filterYear").onchange=renderTransactions;
-  $("filterType").onchange=renderTransactions;
-  $("filterSearch").oninput=renderTransactions;
+ $("reportYear").onchange=renderReports;
+$("filterYear").onchange=renderTransactions;
+$("filterMonth").onchange=renderTransactions;
+$("filterType").onchange=renderTransactions;
+$("filterSearch").oninput=renderTransactions;
 
   // Pencereleri kapat
   document.querySelectorAll("[data-close]").forEach(b=>{
