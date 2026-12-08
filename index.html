@@ -11,34 +11,71 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="loginView" class="login-wrap">
-<div id="resetPasswordView" class="hidden">
-  <h2>Yeni Şifre Belirle</h2>
-  <label>Yeni Şifre
-    <input id="newPassword" type="password" minlength="8" placeholder="Yeni şifreniz">
-  </label>
-  <button type="button" id="saveNewPassword" class="primary full">
-    Şifremi Güncelle
-  </button>
-  <p id="resetMessage"></p>
-</div>
-    <div class="login-card">
-      <div class="brand-mark">Y</div>
-      <p class="eyebrow">YENROWS</p>
-      <h1>Finans Takip</h1>
-      <p class="muted">Şirketinizin finansal kontrol merkezi</p>
-      <form id="loginForm">
-        <label>E-posta<input id="email" type="email" autocomplete="username" required placeholder="ornek@sirket.com"></label>
-        <label>Şifre<input id="password" type="password" autocomplete="current-password" required placeholder="Şifreniz"></label>
-        <button class="primary full" type="submit">Giriş yap</button>
-        <button type="button" id="forgotPassword" class="secondary-btn">
-  Şifremi Unuttum
-</button>
-      </form>
-      <p id="loginMessage" class="message" aria-live="polite">Giriş için şirket yöneticinizin oluşturduğu hesabı kullanın.</p>
-      <p class="tiny muted">Hesap oluşturma işlemi yönetici tarafından yapılır.</p>
-    </div>
+  
+<div id="loginView" class="login-wrap">
+
+  <section id="yenrows-premium-layout">
+    <div class="yp-orbit yp-orbit-one"></div>
+    <div class="yp-orbit yp-orbit-two"></div>
+    <div class="yp-orbit yp-orbit-three"></div>
+    <div class="yp-glow"></div>
+
+    <img
+      class="yp-logo"
+      src="https://raw.githubusercontent.com/Yenrows/yenrows-finans-takip/main/yenrows-logo-transparent.png"
+      alt="Yenrows Group"
+    >
+
+    <div class="yp-particle yp-particle-one"></div>
+    <div class="yp-particle yp-particle-two"></div>
+    <div class="yp-particle yp-particle-three"></div>
+    <div class="yp-particle yp-particle-four"></div>
+
+    <div class="yp-line"></div>
+    <h2 class="yp-tagline">Finansın Kontrolü,<br>Tek Merkezde.</h2>
+  </section>
+
+  <div id="resetPasswordView" class="hidden">
+    <h2>Yeni Şifre Belirle</h2>
+    <label>Yeni Şifre
+      <input id="newPassword" type="password" minlength="8" placeholder="Yeni şifreniz">
+    </label>
+    <button type="button" id="saveNewPassword" class="primary full">
+      Şifremi Güncelle
+    </button>
+    <p id="resetMessage"></p>
   </div>
+
+  <div class="login-card">
+    <div class="brand-mark">Y</div>
+    <p class="eyebrow">YENROWS</p>
+    <h1>Finans Takip</h1>
+    <p class="muted">Şirketinizin finansal kontrol merkezi</p>
+
+    <form id="loginForm">
+      <label>E-posta
+        <input id="email" type="email" autocomplete="username" required placeholder="ornek@sirket.com">
+      </label>
+
+      <label>Şifre
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Şifreniz">
+      </label>
+
+      <button class="primary full" type="submit">Giriş yap</button>
+
+      <button type="button" id="forgotPassword" class="secondary-btn">
+        Şifremi Unuttum
+      </button>
+    </form>
+
+    <p id="loginMessage" class="message" aria-live="polite">
+      Giriş için şirket yöneticinizin oluşturduğu hesabı kullanın.
+    </p>
+
+    <p class="tiny muted">Hesap oluşturma işlemi yönetici tarafından yapılır.</p>
+  </div>
+</div>
+
 
   <div id="appView" class="app-shell hidden">
     <aside class="sidebar">
