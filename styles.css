@@ -1184,3 +1184,125 @@ html body .sidebar .brand-subtitle {
   font-size: 12px !important;
   font-weight: 700 !important;
 }
+
+/* =====================================
+   YENROWS PREMIUM LOGIN DESIGN
+===================================== */
+
+html body #loginView {
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 30px 20px !important;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(245,138,54,.18), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(24,54,83,.8), transparent 40%),
+    linear-gradient(135deg, #081727 0%, #10243a 55%, #183653 100%) !important;
+}
+
+html body #loginView .login-card {
+  width: 100% !important;
+  max-width: 430px !important;
+  padding: 42px 38px !important;
+  border-radius: 22px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.3) !important;
+  box-shadow: 0 25px 70px rgba(0,0,0,.35) !important;
+  text-align: center !important;
+}
+
+html body #loginView .brand-mark {
+  width: 65px !important;
+  height: 65px !important;
+  margin: 0 auto 16px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg,#f58a36,#df5c12) !important;
+  color: #ffffff !important;
+  font-size: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+}
+
+html body #loginView .eyebrow {
+  color: #df5c12 !important;
+  font-weight: 800 !important;
+  letter-spacing: 4px !important;
+  font-size: 12px !important;
+}
+
+html body #loginView h1 {
+  color: #10243a !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+  margin: 8px 0 !important;
+}
+
+html body #loginView .muted {
+  color: #718096 !important;
+}
+
+html body #loginView label {
+  display: block !important;
+  text-align: left !important;
+  color: #24364a !important;
+  font-weight: 700 !important;
+  margin-top: 20px !important;
+}
+
+html body #loginView input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: 8px !important;
+  padding: 14px 15px !important;
+  border: 1px solid #dce4ed !important;
+  border-radius: 11px !important;
+  background: #f7f9fc !important;
+  color: #17212b !important;
+}
+
+html body #loginView input:focus {
+  border-color: #f58a36 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(245,138,54,.15) !important;
+}
+
+html body #loginView button.primary {
+  width: 100% !important;
+  margin-top: 24px !important;
+  padding: 14px !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg,#f58a36,#df5c12) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+}
+
+html body #loginView #forgotPassword {
+  display: block !important;
+  margin: 14px auto 0 !important;
+  color: #df5c12 !important;
+  background: transparent !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+html body #loginView #loginMessage {
+  color: #526174 !important;
+  font-size: 13px !important;
+  margin-top: 20px !important;
+}
+
+html body #loginView .tiny {
+  color: #8a96a5 !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 480px) {
+  html body #loginView .login-card {
+    padding: 32px 22px !important;
+  }
+}
