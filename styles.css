@@ -742,3 +742,13 @@ html body #settingsPage .muted {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* AYARLAR - KART YAZILARI SİYAH */
+
+html body #settingsPage .panel h3,
+html body #settingsPage .panel p,
+html body #settingsPage .panel .muted,
+html body #settingsPage .panel button {
+  color: #17212B !important;
+  -webkit-text-fill-color: #17212B !important;
+}
