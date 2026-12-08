@@ -1642,3 +1642,7 @@ html body #loginView.hidden {
 html body #loginView .hidden {
   display: none !important;
 }
+/* GİRİŞ EKRANI GİZLENME DÜZELTMESİ */
+html body #loginView.hidden {
+  display: none !important;
+}
