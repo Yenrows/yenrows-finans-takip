@@ -997,3 +997,26 @@ html body #reportsPage > .panel:first-child a * {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+/* YENROWS - AYLIK ÖZET YAZILARI BEYAZ */
+
+html body #reportsPage > .panel:first-child h3,
+html body #reportsPage > .panel:first-child p,
+html body #reportsPage > .panel:first-child span,
+html body #reportsPage > .panel:first-child strong,
+html body #reportsPage > .panel:first-child td,
+html body #reportsPage > .panel:first-child th,
+html body #reportsPage > .panel:first-child label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* EXCEL VE PDF BUTONLARI SİYAH */
+
+html body #reportsPage #csvBtn,
+html body #reportsPage #printBtn,
+html body #reportsPage #csvBtn *,
+html body #reportsPage #printBtn * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
