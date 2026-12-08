@@ -965,3 +965,19 @@ html body #reportsPage > .panel:first-child a * {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+/* YENROWS - AYLIK ÖZET BEYAZ YAZILAR */
+
+html body #reportsPage > .panel:first-child * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Excel ve PDF / Yazdır butonları siyah */
+html body #reportsPage > .panel:first-child button,
+html body #reportsPage > .panel:first-child button *,
+html body #reportsPage > .panel:first-child a,
+html body #reportsPage > .panel:first-child a * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
