@@ -43,3 +43,199 @@ dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 28px));
   gap: 10px;
   margin-top: 15px;
 }
+
+/* =====================================================
+   YENROWS - MODERN ANA EKRAN TASARIMI
+===================================================== */
+
+/* Finans kartları */
+#dashboardPage .stats-grid {
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+#dashboardPage .stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border-radius: 17px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#dashboardPage .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(16,36,58,.10);
+}
+
+#dashboardPage .stat-card::after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  top: -35px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(21,150,106,.06);
+}
+
+#dashboardPage .stat-card:nth-child(2)::after {
+  background: rgba(216,93,98,.07);
+}
+
+#dashboardPage .stat-card:nth-child(3)::after {
+  background: rgba(56,125,190,.07);
+}
+
+#dashboardPage .stat-card:nth-child(4)::after {
+  background: rgba(216,169,78,.10);
+}
+
+#dashboardPage .stat-card span {
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+
+#dashboardPage .stat-card strong {
+  font-size: clamp(19px, 2vw, 25px);
+  margin: 16px 0 9px;
+  letter-spacing: -.8px;
+  overflow-wrap: anywhere;
+}
+
+#dashboardPage .stat-card small {
+  font-size: 11px;
+}
+
+/* Grafik paneli */
+#dashboardPage .panel {
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+#dashboardPage .panel-head {
+  margin-bottom: 22px;
+}
+
+#dashboardPage .panel-head h3 {
+  font-size: 17px;
+}
+
+#dashboardPage .chart {
+  height: 245px;
+  gap: clamp(5px, 1.8vw, 20px);
+  padding-top: 22px;
+}
+
+#dashboardPage .month-col {
+  min-width: 0;
+}
+
+#dashboardPage .bar {
+  width: min(24px, 43%);
+  border-radius: 6px 6px 2px 2px;
+  transition: opacity .2s ease;
+}
+
+#dashboardPage .bar:hover {
+  opacity: .7;
+}
+
+#dashboardPage .bar.income {
+  background: linear-gradient(180deg, #48bd96, #15966a);
+}
+
+#dashboardPage .bar.expense {
+  background: linear-gradient(180deg, #f0aaaa, #d85d62);
+}
+
+#dashboardPage .month-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Son işlemler tablosu */
+#dashboardPage .table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+#dashboardPage table {
+  min-width: 650px;
+}
+
+#dashboardPage th {
+  background: #f8fafc;
+  padding: 14px;
+}
+
+#dashboardPage td {
+  padding: 15px 14px;
+  font-size: 12px;
+}
+
+#dashboardPage tbody tr:hover {
+  background: #f8fafc;
+}
+
+#dashboardPage .panel-head .text-btn {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Yıl seçici */
+#dashboardPage .year-picker {
+  min-width: 135px;
+}
+
+#dashboardPage .year-picker select {
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Telefon görünümü */
+@media(max-width:600px) {
+  #dashboardPage .stats-grid {
+    gap: 10px;
+  }
+
+  #dashboardPage .stat-card {
+    padding: 15px 12px;
+    border-radius: 13px;
+  }
+
+  #dashboardPage .stat-card strong {
+    font-size: 17px;
+    margin: 12px 0 7px;
+  }
+
+  #dashboardPage .panel {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  #dashboardPage .chart {
+    height: 190px;
+    gap: 5px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #dashboardPage .bar {
+    width: 42%;
+  }
+
+  #dashboardPage .month-label {
+    font-size: 8px;
+  }
+
+  #dashboardPage .legend {
+    margin-top: 29px;
+  }
+
+  #dashboardPage td {
+    padding: 12px 9px;
+    font-size: 11px;
+  }
+}
