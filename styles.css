@@ -544,3 +544,16 @@ body {
 .main {
   background: transparent !important;
 }
+/* YENROWS - KOYU LACİVERT ANA ARKA PLAN */
+
+body {
+  background: #10243a !important;
+}
+
+.main {
+  background: #10243a !important;
+}
+
+#dashboardPage {
+  background: #10243a !important;
+}
