@@ -1288,3 +1288,101 @@ categoryFixStyle.textContent = `
 `;
 
 document.head.appendChild(categoryFixStyle);
+
+/* =====================================================
+   YENROWS - RAPOR, YEDEKLEME VE BİLANÇO İZİNLERİ
+===================================================== */
+
+// Yetkisiz kullanıcıların ilgili butonlarını gizle
+const yenrowsOldApplyVisibility = applyPermissionVisibility;
+
+applyPermissionVisibility = function() {
+  yenrowsOldApplyVisibility();
+
+  const exportAllowed = allowed("reports_export");
+  const settingsAllowed = allowed("year_settings_edit");
+
+  ["csvBtn", "printBtn", "exportJsonBtn"].forEach(id => {
+    const element = $(id);
+    if (element) {
+      element.style.display = exportAllowed ? "" : "none";
+    }
+  });
+
+  const importInput = $("importJson");
+  if (importInput) {
+    importInput.style.display = yenrowsIsOwner ? "" : "none";
+  }
+
+  const settingsForm = $("settingsForm");
+  if (settingsForm) {
+    settingsForm.style.display = settingsAllowed ? "" : "none";
+  }
+};
+
+// CSV dışa aktarma
+if ($("csvBtn")) {
+  $("csvBtn").onclick = () => {
+    if (!allowed("reports_export")) {
+      toast("Rapor dışa aktarma yetkiniz yok.");
+      return;
+    }
+
+    exportCSV();
+  };
+}
+
+// Yazdırma ve PDF
+if ($("printBtn")) {
+  $("printBtn").onclick = () => {
+    if (!allowed("reports_export")) {
+      toast("Rapor yazdırma yetkiniz yok.");
+      return;
+    }
+
+    window.print();
+  };
+}
+
+// JSON yedekleme
+if ($("exportJsonBtn")) {
+  $("exportJsonBtn").onclick = () => {
+    if (!allowed("reports_export")) {
+      toast("Yedek alma yetkiniz yok.");
+      return;
+    }
+
+    exportBackup();
+  };
+}
+
+// JSON yedeğini içe aktarma yalnızca ana yöneticiye açık
+if ($("importJson")) {
+  $("importJson").onchange = e => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!yenrowsIsOwner) {
+      toast("Yedek yükleme yalnızca ana yöneticiye açıktır.");
+      e.target.value = "";
+      return;
+    }
+
+    importBackup(file);
+  };
+}
+
+// Yıllık bilanço ayarlarını kaydetme
+if ($("settingsForm")) {
+  $("settingsForm").onsubmit = e => {
+    e.preventDefault();
+
+    if (!allowed("year_settings_edit")) {
+      toast("Bilanço ayarlarını değiştirme yetkiniz yok.");
+      return;
+    }
+
+    saveSettings(e);
+  };
+}
