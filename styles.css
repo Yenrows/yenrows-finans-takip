@@ -522,3 +522,11 @@ html body .sidebar .sidebar-bottom * {
   color: #ffffff !important;
   opacity: 1 !important;
 }
+html body .sidebar .sidebar-bottom,
+html body .sidebar .sidebar-bottom p,
+html body .sidebar .sidebar-bottom span,
+html body .sidebar .sidebar-bottom small {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
