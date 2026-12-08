@@ -418,3 +418,25 @@ body .sidebar .nav-item {
 body .sidebar .nav-item:hover {
   background: rgba(255,255,255,.15) !important;
 }
+
+
+/* YENROWS - KALICI TURUNCU SOL MENÜ */
+html body .sidebar {
+  background: linear-gradient(180deg, #f58a36 0%, #df5c12 100%) !important;
+  background-color: #ed701f !important;
+  box-shadow: 5px 0 25px rgba(223, 92, 18, .25) !important;
+}
+
+html body .sidebar .nav-item {
+  color: #ffffff !important;
+}
+
+html body .sidebar .nav-item.active {
+  background: rgba(255,255,255,.22) !important;
+  border-left: 4px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+html body .sidebar .nav-item:hover {
+  background: rgba(255,255,255,.15) !important;
+}
