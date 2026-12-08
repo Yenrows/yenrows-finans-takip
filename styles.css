@@ -752,3 +752,12 @@ html body #settingsPage .panel button {
   color: #17212B !important;
   -webkit-text-fill-color: #17212B !important;
 }
+
+/* AYARLAR - BEŞ KARTIN YAZILARI SİYAH */
+
+html body #settingsPage .panel h3,
+html body #settingsPage .panel p.muted,
+html body #settingsPage .panel button {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
