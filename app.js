@@ -184,7 +184,70 @@ function renderReports() {
 }
 function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td></tr>`}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function fillCategories(type,selected=""){const el=$("txCategory");el.innerHTML=CATEGORIES[type].map(c=>`<option ${c===selected?"selected":""}>${esc(c)}</option>`).join("")}
+
+function fillCategories(type, selected = "") {
+  const el = $("txCategory");
+  const categories = CATEGORIES[type] || [];
+
+  $("txType").value = type;
+
+  el.innerHTML = categories.map(c =>
+    `<option value="${esc(c)}">${esc(c)}</option>`
+  ).join("");
+
+  if (selected && categories.includes(selected)) {
+    el.value = selected;
+  } else if (categories.length) {
+    el.selectedIndex = 0;
+  }
+
+  updateTxTypeVisual();
+  renderTxCategoryCards();
+}
+
+function updateTxTypeVisual() {
+  const currentType = $("txType").value;
+
+  document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
+    input.checked = input.value === currentType;
+    input.closest(".tx-type-option")?.classList.toggle(
+      "is-selected",
+      input.value === currentType
+    );
+  });
+}
+
+function renderTxCategoryCards() {
+  const wrap = $("txCategoryCards");
+  if (!wrap) return;
+
+  const categories = CATEGORIES[$("txType").value] || [];
+  const selected = $("txCategory").value;
+
+  if (!categories.length) {
+    wrap.innerHTML = '<p class="tx-no-category">Bu işlem türü için henüz kategori eklenmemiş.</p>';
+    return;
+  }
+
+  wrap.innerHTML = categories.map(name => `
+    <button
+      type="button"
+      class="tx-category-card ${name === selected ? "is-selected" : ""}"
+      data-tx-category="${esc(name)}"
+    >
+      <span class="tx-category-icon">✦</span>
+      <span class="tx-category-name">${esc(name)}</span>
+      <span class="tx-category-check">✓</span>
+    </button>
+  `).join("");
+
+  wrap.querySelectorAll("[data-tx-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      $("txCategory").value = button.dataset.txCategory;
+      renderTxCategoryCards();
+    });
+  });
+}
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
 function openNewTransaction(){ $("transactionForm").reset();$("transactionId").value="";$("transactionDialogTitle").textContent="Yeni kayıt";$("txDate").value=new Date().toISOString().slice(0,10);fillCategories("income");fillCustomerOptions();$("transactionDialog").showModal()}
 async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$("transactionId").value=t.id;$("transactionDialogTitle").textContent="Kaydı düzenle";$("txType").value=t.type;fillCategories(t.type,t.category);$("txDate").value=t.date;$("txMethod").value=t.payment_method||"Diğer";$("txAmount").value=t.amount;$("txDescription").value=t.description||"";fillCustomerOptions(t.customer_id||"");$("transactionDialog").showModal()}
