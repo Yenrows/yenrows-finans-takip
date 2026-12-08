@@ -699,3 +699,26 @@ html body #settingsPage > .panel:first-child p.muted {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+/* CARİ HESAPLAR */
+html body #customersPage h2,
+html body #customersPage h3,
+html body #customersPage p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* YILLIK RAPORLAR */
+html body #reportsPage h2,
+html body #reportsPage h3,
+html body #reportsPage p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* AYARLAR */
+html body #settingsPage h2,
+html body #settingsPage h3,
+html body #settingsPage p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
