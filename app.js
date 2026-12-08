@@ -746,9 +746,20 @@ function bind(){
   $("transactionForm").onsubmit=saveTransaction;
 
   // Gelir / gider türü değişince kategorileri yenile
-  $("txType").onchange=()=>{
-    fillCategories($("txType").value);
+ 
+$("txType").onchange = () => {
+  fillCategories($("txType").value);
+};
+
+document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
+  input.onchange = () => {
+    if (!input.checked) return;
+
+    $("txType").value = input.value;
+    $("txType").dispatchEvent(new Event("change"));
   };
+});
+
 
   // Yeni cari ekleme
   $("addCustomerBtn").onclick=()=>{
