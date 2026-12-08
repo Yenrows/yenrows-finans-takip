@@ -1635,3 +1635,10 @@ html body #loginView #resetPasswordView p {
     animation: none !important;
   }
 }
+html body #loginView.hidden {
+  display: none !important;
+}
+
+html body #loginView .hidden {
+  display: none !important;
+}
