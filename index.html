@@ -121,7 +121,33 @@
 
       <section id="transactionsPage" class="page hidden">
         <div class="toolbar"><div><h3>Gelir ve gider kayıtları</h3><p class="muted">Yeni hareket ekleyin, kayıtları düzenleyin veya silin.</p></div><button class="primary" id="addTransactionBtn">+ Kayıt ekle</button></div>
-        <div class="filters"><select id="filterYear"></select><select id="filterType"><option value="all">Tüm hareketler</option><option value="income">Gelir</option><option value="expense">Gider</option></select><input id="filterSearch" placeholder="Kategori veya açıklama ara"></div>
+        <div class="filters">
+  <select id="filterYear"></select>
+
+  <select id="filterMonth">
+    <option value="all">Tüm Aylar</option>
+    <option value="01">Ocak</option>
+    <option value="02">Şubat</option>
+    <option value="03">Mart</option>
+    <option value="04">Nisan</option>
+    <option value="05">Mayıs</option>
+    <option value="06">Haziran</option>
+    <option value="07">Temmuz</option>
+    <option value="08">Ağustos</option>
+    <option value="09">Eylül</option>
+    <option value="10">Ekim</option>
+    <option value="11">Kasım</option>
+    <option value="12">Aralık</option>
+  </select>
+
+  <select id="filterType">
+    <option value="all">Tüm hareketler</option>
+    <option value="income">Gelir</option>
+    <option value="expense">Gider</option>
+  </select>
+
+  <input id="filterSearch" placeholder="Kategori veya açıklama ara">
+</div>
         <div class="panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Ödeme / Tahsilat</th><th>Açıklama</th><th class="right">Tutar</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
       </section>
 
