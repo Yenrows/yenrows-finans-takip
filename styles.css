@@ -558,3 +558,22 @@ body {
   background: #10243a !important;
 }
 
+/* SADECE GENEL BAKIŞ ÜST YAZILARI BEYAZ */
+
+html body .topbar,
+html body .topbar *,
+html body .welcome-row,
+html body .welcome-row *,
+html body .sidebar-bottom,
+html body .sidebar-bottom * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Finans Yönetimi yazısı */
+html body .brand,
+html body .brand * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
