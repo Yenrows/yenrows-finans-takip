@@ -409,6 +409,21 @@ async function start(){
 
 start();
 
+// Sayfa açılışında oturum yoksa giriş ekranını göster
+window.addEventListener("DOMContentLoaded", () => {
+  const login = document.getElementById("loginView");
+  const app = document.getElementById("appView");
+
+  if (
+    login &&
+    app &&
+    login.classList.contains("hidden") &&
+    app.classList.contains("hidden")
+  ) {
+    login.classList.remove("hidden");
+  }
+});
+
 /* =====================================================
    YENROWS - KATEGORİ VE KULLANICI YÖNETİMİ
    Bu kodu mevcut app.js dosyasının en altına ekleyin.
