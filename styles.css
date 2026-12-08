@@ -1047,3 +1047,13 @@ html body #reportsPage #csvBtn ~ .table-wrap table td * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* YENROWS - CARİ HESAPLAR TABLO YAZILARI BEYAZ */
+
+html body #customersPage table th,
+html body #customersPage table td,
+html body #customersPage table th *,
+html body #customersPage table td * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
