@@ -722,3 +722,23 @@ html body #settingsPage p.muted {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+/* CARİ HESAPLAR - BAŞLIK ALTI YAZILAR */
+html body #customersPage p,
+html body #customersPage .muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* YILLIK RAPORLAR - BAŞLIK ALTI YAZILAR */
+html body #reportsPage p,
+html body #reportsPage .muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* AYARLAR - BAŞLIK ALTI YAZILAR */
+html body #settingsPage p,
+html body #settingsPage .muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
