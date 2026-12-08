@@ -361,3 +361,38 @@ body {
     border-radius: 15px;
   }
 }
+
+
+/* =========================================
+   YENROWS - TURUNCU SOL MENÜ TASARIMI
+========================================= */
+
+.sidebar {
+  background: linear-gradient(180deg, #f07824 0%, #d95b12 100%) !important;
+  box-shadow: 5px 0 25px rgba(217, 91, 18, .18) !important;
+}
+
+/* Menü yazıları ve ikonları */
+.sidebar .nav-item {
+  color: #fff !important;
+}
+
+/* Seçili menü */
+.sidebar .nav-item.active {
+  background: rgba(255, 255, 255, .20) !important;
+  color: #fff !important;
+  border-left: 4px solid #fff !important;
+  border-radius: 8px;
+}
+
+/* Menü üzerine gelince */
+.sidebar .nav-item:hover {
+  background: rgba(255, 255, 255, .13) !important;
+  color: #fff !important;
+}
+
+/* Sol menüdeki logo ve başlık */
+.sidebar .brand-mark {
+  background: #fff !important;
+  color: #e5681b !important;
+}
