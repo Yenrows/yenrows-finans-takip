@@ -301,8 +301,19 @@
         <span>İşlem kategorisini seçin</span>
       </div>
 
-      <select id="txCategory" required class="tx-hidden-control" aria-hidden="true" tabindex="-1"></select>
-      <div id="txCategoryCards" class="tx-category-cards"></div>
+      
+<select id="txCategory" required class="tx-hidden-control" aria-hidden="true" tabindex="-1"></select>
+
+<input
+  type="text"
+  id="txCategorySearch"
+  class="tx-category-search"
+  placeholder="Kategori ara veya yaz..."
+  autocomplete="off"
+>
+
+<div id="txCategoryCards" class="tx-category-list"></div>
+
     </div>
 
     <div class="tx-field-section">
