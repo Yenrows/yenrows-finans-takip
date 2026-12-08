@@ -652,3 +652,9 @@ html body #dashboardPage .stats-grid .stat-card * {
 html body #dashboardPage .stats-grid .stat-card::after {
   display: none !important;
 }
+/* Finans kartlarındaki sağ üst yuvarlakları kaldır */
+html body #dashboardPage .stat-card::before,
+html body #dashboardPage .stat-card::after {
+  content: none !important;
+  display: none !important;
+}
