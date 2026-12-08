@@ -840,6 +840,7 @@ loadAll = async function() {
 
   transactions = [];
   customers = [];
+
   settings = {
     year: activeYear(),
     opening_balance: 0,
@@ -847,6 +848,65 @@ loadAll = async function() {
     liabilities: 0
   };
 
+  const tasks = [];
+  const keys = [];
+
+  if (allowed("transactions_view")) {
+    keys.push("transactions");
+    tasks.push(
+      supabase
+        .from("transactions")
+        .select("*")
+        .order("date", { ascending: false })
+    );
+  }
+
+  if (allowed("customers_view")) {
+    keys.push("customers");
+    tasks.push(
+      supabase
+        .from("customers")
+        .select("*")
+        .order("name")
+    );
+  }
+
+  if (allowed("reports_annual_view") || allowed("year_settings_edit")) {
+    keys.push("settings");
+    tasks.push(
+      supabase
+        .from("year_settings")
+        .select("*")
+        .eq("year", activeYear())
+        .maybeSingle()
+    );
+  }
+
+  const results = await Promise.all(tasks);
+
+  results.forEach((result, index) => {
+    if (result.error) throw result.error;
+
+    if (keys[index] === "transactions") {
+      transactions = result.data || [];
+    }
+
+    if (keys[index] === "customers") {
+      customers = result.data || [];
+    }
+
+    if (keys[index] === "settings" && result.data) {
+      settings = result.data;
+    }
+  });
+
+  renderDashboard();
+  renderTransactions();
+  renderCustomers();
+  renderReports();
+  fillCustomerOptions();
+  applyPermissionVisibility();
+};
   if (allowed("transactions_view")) {
     const { data, error } = await supabase
       .from("transactions")
