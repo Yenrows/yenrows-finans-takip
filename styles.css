@@ -1659,3 +1659,271 @@ html body #dashboardPage #recentRows .pill.expense {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+/* ==================================
+   YENROWS ULTRA PREMIUM YENİ KAYIT
+================================== */
+
+#transactionDialog.tx-premium-dialog {
+  width: min(490px, 94vw);
+  max-width: 490px;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  overflow: auto;
+  background: transparent;
+  color: white;
+  box-shadow: 0 30px 100px #0008;
+}
+
+#transactionDialog.tx-premium-dialog::backdrop {
+  background: rgba(9, 18, 30, .78);
+  backdrop-filter: blur(7px);
+}
+
+#transactionDialog .tx-premium {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 27px;
+  color: white;
+  background:
+    radial-gradient(circle at 100% 0%, #ffbd7355, transparent 35%),
+    radial-gradient(circle at 0% 100%, #b83b1655, transparent 40%),
+    linear-gradient(145deg, #fa923c, #f47720 48%, #d94d12);
+}
+
+#transactionDialog .tx-premium-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+#transactionDialog .tx-brand {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  opacity: .85;
+}
+
+#transactionDialog .tx-premium-header h3 {
+  color: white;
+  font-size: 27px;
+  margin: 8px 0 5px;
+}
+
+#transactionDialog .tx-premium-header p {
+  color: white;
+  opacity: .8;
+  font-size: 12px;
+  margin: 0;
+}
+
+#transactionDialog .tx-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+  background: #ffffff20;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#transactionDialog .tx-type-switch {
+  display: flex;
+  gap: 9px;
+  padding: 5px;
+  border-radius: 18px;
+  background: #9c3d1b35;
+  margin-bottom: 18px;
+}
+
+#transactionDialog .tx-type-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#transactionDialog .tx-type-option input {
+  accent-color: #e9661b;
+  width: 15px;
+  height: 15px;
+}
+
+#transactionDialog .tx-amount-card {
+  padding: 20px;
+  border: 1px solid #ffffff55;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #ffffff27, #ffffff0d);
+  margin-bottom: 22px;
+}
+
+#transactionDialog .tx-field-caption {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  opacity: .85;
+}
+
+#transactionDialog .tx-amount-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#transactionDialog .tx-amount-line > span {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+#transactionDialog .tx-amount-line input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+#transactionDialog .tx-amount-line input::placeholder {
+  color: #ffffffa8;
+}
+
+#transactionDialog .tx-amount-card small {
+  display: block;
+  margin-top: 8px;
+  color: white;
+  opacity: .75;
+  font-size: 11px;
+}
+
+#transactionDialog .tx-field-section {
+  margin-top: 20px;
+}
+
+#transactionDialog .tx-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: white;
+}
+
+#transactionDialog .tx-section-heading strong {
+  font-size: 13px;
+}
+
+#transactionDialog .tx-section-heading span {
+  font-size: 10px;
+  opacity: .8;
+}
+
+#transactionDialog .tx-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 15px;
+  border-radius: 15px;
+  border: 1px solid #ffffff66;
+  outline: none;
+  background: #ffffff20;
+  color: white;
+  font-size: 13px;
+}
+
+#transactionDialog .tx-input:focus {
+  border-color: white;
+  background: #ffffff30;
+  box-shadow: 0 0 0 3px #ffffff20;
+}
+
+#transactionDialog .tx-input option {
+  background: #e96a20;
+  color: white;
+}
+
+#transactionDialog .tx-input::placeholder {
+  color: #ffffffb5;
+}
+
+#transactionDialog input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+#transactionDialog .tx-premium-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+#transactionDialog .tx-premium-actions button {
+  min-height: 49px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+#transactionDialog .tx-cancel {
+  flex: .8;
+  border: 1px solid #ffffff70;
+  background: #ffffff20;
+  color: white;
+}
+
+#transactionDialog .tx-save {
+  flex: 1.5;
+  border: 1px solid #ffffff90;
+  background: white;
+  color: #df5c17;
+  box-shadow: 0 8px 22px #9e3c1c40;
+}
+
+#transactionDialog .tx-save span {
+  margin-left: 10px;
+  font-size: 18px;
+}
+
+#transactionDialog .tx-footer-note {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: white;
+  opacity: .75;
+}
+
+#transactionDialog .message {
+  color: white;
+}
+
+@media(max-width:520px) {
+  #transactionDialog.tx-premium-dialog {
+    width: 96vw;
+    max-height: 94vh;
+    border-radius: 24px;
+  }
+
+  #transactionDialog .tx-premium {
+    padding: 21px;
+  }
+
+  #transactionDialog .tx-amount-line input {
+    font-size: 31px;
+  }
+}
