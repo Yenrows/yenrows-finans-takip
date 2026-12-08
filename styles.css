@@ -1646,3 +1646,10 @@ html body #loginView .hidden {
 html body #loginView.hidden {
   display: none !important;
 }
+/* YENROWS LOGIN GİZLENME - KESİN DÜZELTME */
+html body #loginView.login-wrap.hidden {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
