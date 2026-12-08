@@ -247,23 +247,110 @@
     </main>
   </div>
 
-  <dialog id="transactionDialog">
-    <form id="transactionForm" method="dialog" class="dialog-form">
-      <div class="dialog-head"><div><p class="eyebrow">FİNANS HAREKETİ</p><h3 id="transactionDialogTitle">Yeni kayıt</h3></div><button type="button" class="icon-btn" data-close="transactionDialog">×</button></div>
-      <input type="hidden" id="transactionId">
-      <div class="form-grid">
-        <label>İşlem türü<select id="txType"><option value="income">Gelir</option><option value="expense">Gider</option></select></label>
-        <label>Tarih<input id="txDate" type="date" required></label>
-        <label class="span2">Kategori<select id="txCategory" required></select></label>
-        <label>Ödeme / Tahsilat<select id="txMethod"><option>Cari</option><option>Nakit</option><option>Kredi Kartı</option><option>Banka</option><option>Diğer</option></select></label>
-        <label>Tutar (₺)<input id="txAmount" type="number" min="0.01" step="0.01" required></label>
-        <label class="span2">İlgili cari<select id="txCustomer"><option value="">Cari seçilmedi</option></select></label>
-        <label class="span2">Açıklama<input id="txDescription" maxlength="250" placeholder="İşlem açıklaması"></label>
+  
+<dialog id="transactionDialog" class="tx-premium-dialog">
+  <form id="transactionForm" method="dialog" class="dialog-form tx-premium">
+
+    <div class="tx-premium-header">
+      <div>
+        <span class="tx-brand">YENROWS · FİNANS</span>
+        <h3 id="transactionDialogTitle">Yeni Kayıt</h3>
+        <p>Finansal işlemini kolayca oluştur</p>
       </div>
-      <p id="transactionMessage" class="message"></p>
-      <div class="dialog-actions"><button type="button" class="secondary" data-close="transactionDialog">Vazgeç</button><button type="submit" class="primary">Kaydet</button></div>
-    </form>
-  </dialog>
+      <button type="button" class="tx-close" data-close="transactionDialog">×</button>
+    </div>
+
+    <input type="hidden" id="transactionId">
+
+    <div class="tx-type-switch">
+      <label class="tx-type-option income-option">
+        <span>↗</span>
+        <span>GELİR</span>
+        <input type="radio" name="txTypeChoice" value="income" checked>
+      </label>
+
+      <label class="tx-type-option expense-option">
+        <span>↘</span>
+        <span>GİDER</span>
+        <input type="radio" name="txTypeChoice" value="expense">
+      </label>
+    </div>
+
+    <div class="tx-amount-card">
+      <span class="tx-field-caption">İŞLEM TUTARI</span>
+      <div class="tx-amount-line">
+        <span>₺</span>
+        <input id="txAmount" type="number" min="0.01" step="0.01"
+          required placeholder="0,00">
+      </div>
+      <small>İşlem tutarını Türk lirası olarak girin</small>
+    </div>
+
+    <div class="tx-field-section">
+      <div class="tx-section-heading">
+        <strong>Kategori</strong>
+        <span>İşlem kategorisini seçin</span>
+      </div>
+      <select id="txCategory" required class="tx-input">
+      </select>
+    </div>
+
+    <div class="tx-field-section">
+      <div class="tx-section-heading">
+        <strong>Ödeme / Tahsilat</strong>
+        <span>İşlem yöntemi</span>
+      </div>
+      <select id="txMethod" class="tx-input">
+        <option>Cari</option>
+        <option>Nakit</option>
+        <option>Kredi Kartı</option>
+        <option>Banka</option>
+        <option>Diğer</option>
+      </select>
+    </div>
+
+    <div class="tx-field-section">
+      <div class="tx-section-heading">
+        <strong>İlgili cari</strong>
+        <span>Varsa müşteri veya firma</span>
+      </div>
+      <select id="txCustomer" class="tx-input">
+        <option value="">Cari seçilmedi</option>
+      </select>
+    </div>
+
+    <div class="tx-field-section">
+      <div class="tx-section-heading">
+        <strong>Açıklama</strong>
+        <span>İşlem hakkında not</span>
+      </div>
+      <input id="txDescription" maxlength="250"
+        placeholder="İşlem açıklaması..." class="tx-input">
+    </div>
+
+    <div class="tx-field-section">
+      <div class="tx-section-heading">
+        <strong>İşlem tarihi</strong>
+      </div>
+      <input id="txDate" type="date" required class="tx-input">
+    </div>
+
+    <p id="transactionMessage" class="message"></p>
+
+    <div class="tx-premium-actions">
+      <button type="button" class="tx-cancel" data-close="transactionDialog">
+        Vazgeç
+      </button>
+      <button type="submit" class="tx-save">
+        Kaydı Tamamla <span>→</span>
+      </button>
+    </div>
+
+    <div class="tx-footer-note">YENROWS FİNANS TAKİP · GÜVENLİ FİNANS YÖNETİMİ</div>
+
+  </form>
+</dialog>
+
 
   <dialog id="customerDialog">
     <form id="customerForm" method="dialog" class="dialog-form">
