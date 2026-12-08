@@ -157,8 +157,10 @@ function bind(){
     currentUser=data.user;
 
     try{
-      await loadCategories();
-      await loadAll();
+      await Promise.all([
+  loadCategories(),
+  loadAll()
+]);
       showApp();
     }catch(err){
       setMessage("loginMessage","Veriler yüklenemedi: "+err.message,"error");
