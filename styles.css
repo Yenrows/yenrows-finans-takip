@@ -1057,3 +1057,13 @@ html body #customersPage table td * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* YENROWS - CARİ HESAPLAR TABLO BAŞLIKLARI */
+
+html body #customersPage table thead th,
+html body #customersPage table thead th *,
+html body #customersPage table th {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: transparent !important;
+}
