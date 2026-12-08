@@ -765,7 +765,7 @@ async function initYenrowsAdmin() {
   const incomeButton = $("incomeCategoriesBtn");
   const expenseButton = $("expenseCategoriesBtn");
   const userButton = $("userManagementBtn");
-  const permissionsButton = $("permissionsBtn");
+  
 
   if (incomeButton) {
     incomeButton.onclick = () => openCategoryManager("income");
@@ -779,16 +779,11 @@ async function initYenrowsAdmin() {
     userButton.onclick = openUserManager;
   }
 
-  if (permissionsButton) {
-    permissionsButton.onclick = openUserManager;
-  }
-
   if (!yenrowsIsOwner) {
     [
       incomeButton,
       expenseButton,
       userButton,
-      permissionsButton
     ].forEach(button => {
       if (button) button.style.display = "none";
     });
