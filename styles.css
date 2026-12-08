@@ -1095,3 +1095,18 @@ html body #transactionsPage table td:has(> b) {
 html body #transactionsPage table td {
   /* Renkler aşağıdaki JavaScript ile kontrol edilir */
 }
+
+/* GELİR VE GİDER ETİKETLERİ SİYAH */
+html body #transactionsPage table td span.pill.income,
+html body #transactionsPage table td span.pill.expense {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* DÜZENLE VE SİL BUTONLARI SİYAH */
+html body #transactionsPage table button,
+html body #transactionsPage table button * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
