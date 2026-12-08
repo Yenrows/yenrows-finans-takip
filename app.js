@@ -1386,3 +1386,109 @@ if ($("settingsForm")) {
     saveSettings(e);
   };
 }
+
+/* YENROWS - UYGULAMA İÇİ ÇALIŞAN OLUŞTURMA */
+
+const originalOpenUserManagerForCreate = openUserManager;
+
+openUserManager = async function (...args) {
+  await originalOpenUserManagerForCreate.apply(this, args);
+
+  if (!allowed("users_create")) return;
+
+  const content =
+    adminDialog.querySelector(".admin-dialog-content") || adminDialog;
+
+  if (document.getElementById("createEmployeeForm")) return;
+
+  const section = document.createElement("section");
+
+  section.id = "createEmployeeSection";
+  section.style.cssText =
+    "padding:16px;margin-bottom:18px;border:1px solid #dce3eb;border-radius:12px;";
+
+  section.innerHTML = `
+    <h3 style="margin:0 0 12px;font-size:16px;">
+      Yeni Çalışan Oluştur
+    </h3>
+
+    <form id="createEmployeeForm">
+      <label style="display:block;margin-bottom:10px;">
+        E-posta adresi
+        <input
+          id="newEmployeeEmail"
+          type="email"
+          required
+          placeholder="calisan@firma.com"
+          style="width:100%;margin-top:6px;"
+        >
+      </label>
+
+      <label style="display:block;margin-bottom:12px;">
+        Geçici şifre
+        <input
+          id="newEmployeePassword"
+          type="password"
+          required
+          minlength="8"
+          placeholder="En az 8 karakter"
+          style="width:100%;margin-top:6px;"
+        >
+      </label>
+
+      <button type="submit" class="primary">
+        Çalışan Hesabı Oluştur
+      </button>
+
+      <p style="font-size:12px;color:#64748b;margin:9px 0 0;">
+        Hesap oluşturulduktan sonra kullanıcının izinlerini
+        bu ekrandan düzenleyebilirsin.
+      </p>
+    </form>
+  `;
+
+  content.prepend(section);
+
+  const form = document.getElementById("createEmployeeForm");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("newEmployeeEmail").value.trim();
+    const password = $("newEmployeePassword").value;
+
+    const button = form.querySelector("button[type='submit']");
+    button.disabled = true;
+    button.textContent = "Oluşturuluyor...";
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "create-user",
+        {
+          body: { email, password }
+        }
+      );
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (!data || !data.success) {
+        throw new Error(data?.error || "Kullanıcı oluşturulamadı.");
+      }
+
+      toast("Çalışan hesabı başarıyla oluşturuldu.");
+
+      form.reset();
+
+      await loadAdminUsers();
+
+    } catch (error) {
+      console.error("Çalışan oluşturma hatası:", error);
+      toast("Hata: " + error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Çalışan Hesabı Oluştur";
+    }
+  });
+};
