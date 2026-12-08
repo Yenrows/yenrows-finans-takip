@@ -911,47 +911,7 @@ loadAll = async function() {
   fillCustomerOptions();
   applyPermissionVisibility();
 };
-  if (allowed("transactions_view")) {
-    const { data, error } = await supabase
-      .from("transactions")
-      .select("*")
-      .order("date", { ascending: false });
-
-    if (error) throw error;
-    transactions = data || [];
-  }
-
-  if (allowed("customers_view")) {
-    const { data, error } = await supabase
-      .from("customers")
-      .select("*")
-      .order("name");
-
-    if (error) throw error;
-    customers = data || [];
-  }
-
-  if (allowed("reports_annual_view") || allowed("year_settings_edit")) {
-    const { data, error } = await supabase
-      .from("year_settings")
-      .select("*")
-      .eq("year", activeYear())
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (data) settings = data;
-  }
-
-  renderDashboard();
-  renderTransactions();
-  renderCustomers();
-  renderReports();
-  fillCustomerOptions();
-
-  applyPermissionVisibility();
-};
-
+ 
 /* Ekran ve buton yetkileri */
 function applyPermissionVisibility() {
   const rules = [
