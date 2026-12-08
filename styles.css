@@ -530,3 +530,10 @@ html body .sidebar .sidebar-bottom small {
   opacity: 1 !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+body {
+  background: #F1F3F5 !important;
+}
+
+.main {
+  background: transparent !important;
+}
