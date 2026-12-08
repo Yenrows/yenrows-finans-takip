@@ -67,7 +67,43 @@ async function loadAll(){const [tx,cus,set]=await Promise.all([
 function renderDashboard(){const y=activeYear(),s=sums(y),opening=Number(settings?.opening_balance||0);$("totalIncome").textContent=fmt(s.income);$("totalExpense").textContent=fmt(s.expense);$("netResult").textContent=fmt(s.net);$("netResult").style.color=s.net>=0?"#15966a":"#d85d62";$("closingBalance").textContent=fmt(opening+s.net);
   const bars=MONTHS.map((m,i)=>{const items=s.list.filter(t=>Number(t.date.slice(5,7))===i+1);return {m,inc:items.filter(t=>t.type==="income").reduce((a,t)=>a+Number(t.amount),0),exp:items.filter(t=>t.type==="expense").reduce((a,t)=>a+Number(t.amount),0)}});const max=Math.max(1,...bars.flatMap(b=>[b.inc,b.exp]));$("monthlyChart").innerHTML=bars.map(b=>`<div class="month-col"><div class="bar income" title="Gelir ${fmt(b.inc)}" style="height:${Math.max(1,b.inc/max*100)}%"></div><div class="bar expense" title="Gider ${fmt(b.exp)}" style="height:${Math.max(1,b.exp/max*100)}%"></div><span class="month-label">${b.m.slice(0,3)}</span></div>`).join("");
   $("recentRows").innerHTML=transactions.slice(0,7).map(row=>`<tr><td>${esc(row.date)}</td><td><span class="pill ${row.type}">${row.type==="income"?"Gelir":"Gider"}</span></td><td>${esc(row.category)}</td><td>${esc(row.description||"—")}</td><td class="right amount">${fmt(row.amount)}</td></tr>`).join("")||emptyRow(5,"Henüz kayıt yok");}
-function renderTransactions(){const y=Number($("filterYear").value||yearNow),type=$("filterType").value,q=$("filterSearch").value.toLocaleLowerCase("tr");const rows=transactions.filter(t=>Number(t.date.slice(0,4))===y&&(type==="all"||t.type===type)&&(`${t.category} ${t.description||""}`).toLocaleLowerCase("tr").includes(q));$("transactionRows").innerHTML=rows.map(t=>`<tr><td>${esc(t.date)}</td><td><span class="pill ${t.type}">${t.type==="income"?"Gelir":"Gider"}</span></td><td>${esc(t.category)}</td><td>${esc(t.payment_method||"—")}</td><td>${esc(t.description||"—")}</td><td class="right amount">${fmt(t.amount)}</td><td><div class="row-actions"><button class="mini-btn" data-edit="${t.id}">Düzenle</button><button class="mini-btn" data-delete="${t.id}">Sil</button></div></td></tr>`).join("")||emptyRow(7,"Bu filtrelerde kayıt bulunamadı");}
+
+function renderTransactions() {
+  const y = Number($("filterYear").value || yearNow);
+  const month = $("filterMonth").value;
+  const type = $("filterType").value;
+  const q = $("filterSearch").value.toLocaleLowerCase("tr");
+
+  const rows = transactions.filter(t => {
+    const date = t.date || "";
+
+    return (
+      Number(date.slice(0, 4)) === y &&
+      (month === "all" || date.slice(5, 7) === month) &&
+      (type === "all" || t.type === type) &&
+      (`${t.category} ${t.description || ""}`)
+        .toLocaleLowerCase("tr")
+        .includes(q)
+    );
+  });
+
+  $("transactionRows").innerHTML = rows.map(t => `
+    <tr>
+      <td>${esc(t.date)}</td>
+      <td><span class="pill ${t.type}">${t.type === "income" ? "Gelir" : "Gider"}</span></td>
+      <td>${esc(t.category)}</td>
+      <td>${esc(t.payment_method || "—")}</td>
+      <td>${esc(t.description || "—")}</td>
+      <td class="right amount">${fmt(t.amount)}</td>
+      <td>
+        <div class="row-actions">
+          <button class="mini-btn" data-edit="${t.id}">Düzenle</button>
+          <button class="mini-btn" data-delete="${t.id}">Sil</button>
+        </div>
+      </td>
+    </tr>
+  `).join("") || emptyRow(7, "Bu filtrelerde kayıt bulunamadı");
+}
 function renderCustomers(){$("customerRows").innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td class="right amount">${fmt(c.balance||0)}</td><td class="right"><button class="mini-btn" data-customer-delete="${c.id}">Sil</button></td></tr>`).join("")||emptyRow(3,"Henüz cari eklenmedi");}
 function renderReports(){const y=Number($("reportYear").value||yearNow),list=yearTransactions(y);let ti=0,te=0;const rows=MONTHS.map((m,i)=>{const a=list.filter(t=>Number(t.date.slice(5,7))===i+1);const inc=a.filter(t=>t.type==="income").reduce((v,t)=>v+Number(t.amount),0);const exp=a.filter(t=>t.type==="expense").reduce((v,t)=>v+Number(t.amount),0);ti+=inc;te+=exp;return `<tr><td>${m}</td><td class="right">${fmt(inc)}</td><td class="right">${fmt(exp)}</td><td class="right amount">${fmt(inc-exp)}</td></tr>`});$("reportRows").innerHTML=rows.join("");$("reportFoot").innerHTML=`<tr><th>YILLIK TOPLAM</th><th class="right">${fmt(ti)}</th><th class="right">${fmt(te)}</th><th class="right">${fmt(ti-te)}</th></tr>`;$("assetsValue").textContent=fmt(settings?.assets||0);$("liabilitiesValue").textContent=fmt(settings?.liabilities||0);$("equityValue").textContent=fmt(Number(settings?.assets||0)-Number(settings?.liabilities||0));}
 function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td></tr>`}
