@@ -1067,3 +1067,31 @@ html body #customersPage table th {
   -webkit-text-fill-color: #ffffff !important;
   background-color: transparent !important;
 }
+
+/* YENROWS - GELİR GİDER TABLOSU YAZILARI */
+
+html body #transactionsPage table th,
+html body #transactionsPage table td,
+html body #transactionsPage table th *,
+html body #transactionsPage table td * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* DÜZENLE VE SİL BUTONLARI SİYAH */
+html body #transactionsPage table button,
+html body #transactionsPage table button * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* GELİR VE GİDER YAZILARI SİYAH */
+html body #transactionsPage table td:has(> strong),
+html body #transactionsPage table td:has(> b) {
+  /* Diğer hücrelerin rengini değiştirme */
+}
+
+/* Gelir ve Gider hücreleri */
+html body #transactionsPage table td {
+  /* Renkler aşağıdaki JavaScript ile kontrol edilir */
+}
