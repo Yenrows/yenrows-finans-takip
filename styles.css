@@ -557,3 +557,41 @@ body {
 #dashboardPage {
   background: #10243a !important;
 }
+
+/* YENROWS - GENEL BAKIŞ BEYAZ YAZILAR */
+
+#dashboardPage h1,
+#dashboardPage h2,
+#dashboardPage h3,
+#dashboardPage h4,
+#dashboardPage p,
+#dashboardPage span,
+#dashboardPage label,
+#dashboardPage strong,
+#dashboardPage small {
+  color: #ffffff !important;
+}
+
+/* Kart başlıkları ve rakamları */
+#dashboardPage .stat-card,
+#dashboardPage .stat-card span,
+#dashboardPage .stat-card strong,
+#dashboardPage .stat-card small {
+  color: #ffffff !important;
+}
+
+/* Grafik ay isimleri */
+#dashboardPage .month-label {
+  color: #ffffff !important;
+}
+
+/* Tablo yazıları */
+#dashboardPage th,
+#dashboardPage td {
+  color: #ffffff !important;
+}
+
+/* Tablo satırları */
+#dashboardPage tbody tr:hover {
+  background: rgba(255,255,255,.08) !important;
+}
