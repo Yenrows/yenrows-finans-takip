@@ -666,3 +666,11 @@ html body #transactionsPage .welcome-row p {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* GELİR GİDER BAŞLIK VE AÇIKLAMA BEYAZ */
+
+html body #transactionsPage h3,
+html body #transactionsPage p.muted {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
