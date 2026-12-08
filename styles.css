@@ -800,3 +800,39 @@ html body #dashboardPage .panel button {
   color: #df5c12 !important;
   border-color: #ffffff !important;
 }
+/* GENEL BAKIŞ - AYLIK PERFORMANS VE SON İŞLEMLER */
+
+html body #dashboardPage > .panel {
+  background: linear-gradient(180deg, #f58a36 0%, #df5c12 100%) !important;
+  background-image: linear-gradient(180deg, #f58a36 0%, #df5c12 100%) !important;
+  border: 1px solid #df5c12 !important;
+  box-shadow: 0 8px 22px rgba(223, 92, 18, 0.18) !important;
+}
+
+/* Panel başlıkları */
+html body #dashboardPage > .panel h3,
+html body #dashboardPage > .panel p,
+html body #dashboardPage > .panel .muted,
+html body #dashboardPage > .panel .legend {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Tablo başlıkları */
+html body #dashboardPage > .panel th {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Tablo içerikleri */
+html body #dashboardPage > .panel td {
+  color: #17212B !important;
+  -webkit-text-fill-color: #17212B !important;
+}
+
+/* Panel butonları */
+html body #dashboardPage > .panel button {
+  background: #ffffff !important;
+  color: #df5c12 !important;
+  border-color: #ffffff !important;
+}
