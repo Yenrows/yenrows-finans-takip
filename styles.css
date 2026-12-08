@@ -1037,3 +1037,13 @@ html body #reportsPage #printBtn * {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+/* YENROWS - AYLIK ÖZET TABLO YAZILARI BEYAZ */
+
+html body #reportsPage #csvBtn ~ .table-wrap table th,
+html body #reportsPage #csvBtn ~ .table-wrap table td,
+html body #reportsPage #csvBtn ~ .table-wrap table th *,
+html body #reportsPage #csvBtn ~ .table-wrap table td * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
