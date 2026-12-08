@@ -1129,3 +1129,10 @@ html body #settingsPage .panel p.muted {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* AYARLAR - AÇIKLAMA YAZILARINI BEYAZ YAP */
+html body #settingsPage .panel p.muted,
+html body #settingsPage .panel p.muted * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
