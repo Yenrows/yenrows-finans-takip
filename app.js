@@ -986,6 +986,16 @@ summarySheet.getCell(row, 10).value =
   Number(customer.balance || 0);
 });
 
+// Cari listesindeki normal satırların dolgu rengini kaldır
+for (let row = 5; row < customerTotalRow; row++) {
+  for (let col = 9; col <= 10; col++) {
+    summarySheet.getCell(row, col).fill = {
+      type: "pattern",
+      pattern: "none"
+    };
+  }
+}
+    
 // Sistem toplamı
 const customerTotalRow = 5 + customerList.length;
 
