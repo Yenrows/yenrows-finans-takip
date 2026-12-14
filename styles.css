@@ -2284,3 +2284,12 @@ html body #transactionDialog .tx-footer-note {
 #txAmount::placeholder {
   color: rgba(255,255,255,.7) !important;
 }
+#txAmount {
+  color: #ff8a32 !important;
+  -webkit-text-fill-color: #ff8a32 !important;
+  caret-color: #ff8a32 !important;
+}
+
+#txAmount::placeholder {
+  color: rgba(255, 138, 50, 0.65) !important;
+}
