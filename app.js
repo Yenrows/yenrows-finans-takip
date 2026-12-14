@@ -1009,20 +1009,20 @@ summarySheet.getCell(customerTotalRow, 10).value =
       total + Number(customer.balance || 0), 0
   );
 
-// Yalnızca sistem toplamı satırını turuncu yap
+// Sistem toplamını beyaz arka plan ve siyah kalın yazıyla göster
 [9, 10].forEach(col => {
   const cell = summarySheet.getCell(customerTotalRow, col);
 
   cell.fill = {
     type: "pattern",
     pattern: "solid",
-    fgColor: { argb: "FFF58A36" }
+    fgColor: { argb: "FFFFFFFF" }
   };
 
   cell.font = {
     ...cell.font,
     bold: true,
-    color: { argb: "FFFFFFFF" }
+    color: { argb: "FF000000" }
   };
 
   cell.border = {
