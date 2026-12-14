@@ -2464,3 +2464,94 @@ html body #transactionDialog .tx-footer-note {
 #dashboardPage .year-picker select {
   font-size: 16px;
 }
+
+/* YENROWS - UYGULAMA GENELİ YAZI BOYUTLARI */
+
+#appView {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+#appView p,
+#appView span,
+#appView label,
+#appView small,
+#appView th,
+#appView td {
+  font-size: 1em;
+}
+
+#appView h2 {
+  font-size: 26px;
+}
+
+#appView h3 {
+  font-size: 23px;
+}
+
+#appView h4 {
+  font-size: 19px;
+}
+
+#appView .nav-item {
+  font-size: 18px;
+}
+
+#appView .nav-item span {
+  font-size: 17px;
+}
+
+#appView .stat-card span {
+  font-size: 16px;
+}
+
+#appView .stat-card strong {
+  font-size: 28px;
+}
+
+#appView .stat-card small {
+  font-size: 15px;
+}
+
+#appView button {
+  font-size: 16px;
+}
+
+#appView input,
+#appView select,
+#appView textarea {
+  font-size: 16px;
+}
+
+#appView table th,
+#appView table td {
+  font-size: 16px;
+}
+
+dialog {
+  font-size: 17px;
+}
+
+dialog h3 {
+  font-size: 23px;
+}
+
+dialog label,
+dialog input,
+dialog select,
+dialog textarea,
+dialog button,
+dialog table th,
+dialog table td {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  #appView {
+    font-size: 16px;
+  }
+
+  #appView .stat-card strong {
+    font-size: 23px;
+  }
+}
