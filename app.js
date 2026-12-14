@@ -1344,6 +1344,9 @@ const readExcelFiles = async (files, uploadType) => {
       if (uploadType === "Aylık") {
         const analysis = analyzeMonthlyExcel(workbook, file.name);
         console.log("Excel analiz sonucu:", analysis);
+        console.log("TOPLAM GELİR:", analysis.totalIncome);
+console.log("TOPLAM GİDER:", analysis.totalExpense);
+console.log("BAKİYE:", analysis.balance);
         renderExcelPreview(analysis);
       } else {
         console.log("Yıllık dosya okundu. Yıllık analiz sonraki aşamada eklenecek.");
