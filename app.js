@@ -987,21 +987,17 @@ summarySheet.getCell(row, 10).value =
 });
 
 
- // Sistem toplamının satırını önce belirle
+ 
+ // Sistem toplamının ve eski toplamın satırlarını belirle
 const customerTotalRow = 5 + customerList.length;
+const oldTotalRow = 24 + Math.max(0, customerList.length - 19);
 
-// Cari listesindeki normal satırları beyaz yap
-for (let row = 5; row < customerTotalRow; row++) {
-  for (let col = 9; col <= 10; col++) {
-    summarySheet.getCell(row, col).fill = {
-      type: "pattern",
-      pattern: "solid",
-      fgColor: { argb: "FFFFFFFF" }
-    };
-  }
-}
+// Şablondaki toplam satırının biçimini sakla
+const totalStyles = [9, 10].map(col => ({
+  ...summarySheet.getCell(oldTotalRow, col).style
+}));
 
-// Sistem toplamı
+// Sistem toplamını yaz
 summarySheet.getCell(customerTotalRow, 9).value = "Toplam";
 summarySheet.getCell(customerTotalRow, 10).value =
   customerList.reduce(
@@ -1009,32 +1005,28 @@ summarySheet.getCell(customerTotalRow, 10).value =
       total + Number(customer.balance || 0), 0
   );
 
+// Şablonun orijinal toplam biçimini uygula
+[9, 10].forEach((col, index) => {
+  summarySheet.getCell(customerTotalRow, col).style =
+    totalStyles[index];
+});
+
 // Cari toplamını yıl sonu karşılaştırmasına ekle
 summarySheet.getCell("B14").value = {
   formula: `SUM(J${customerTotalRow},B9)`
 };
-    
-// Sistem toplamını beyaz arka plan ve siyah kalın yazıyla göster
-[9, 10].forEach(col => {
-  const cell = summarySheet.getCell(customerTotalRow, col);
 
-  cell.fill = {
-    type: "pattern",
-    pattern: "solid",
-    fgColor: { argb: "FFFFFFFF" }
-  };
+// Eski toplam satırını temizle ve normal satır biçimine döndür
+if (oldTotalRow !== customerTotalRow) {
+  [9, 10].forEach(col => {
+    const oldCell = summarySheet.getCell(oldTotalRow, col);
+    oldCell.value = null;
+    oldCell.style = {
+      ...summarySheet.getCell(23, col).style
+    };
+  });
+}
 
-  cell.font = {
-    ...cell.font,
-    bold: true,
-    color: { argb: "FF000000" }
-  };
-
-  cell.border = {
-    top: { style: "medium", color: { argb: "FFDF5C12" } },
-    bottom: { style: "medium", color: { argb: "FFDF5C12" } }
-  };
-});
 
 
 
