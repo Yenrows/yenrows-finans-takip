@@ -189,6 +189,14 @@ function fillCategories(type, selected = "") {
   const el = $("txCategory");
   const categories = CATEGORIES[type] || [];
 
+function updateTxMethodVisibility() {
+  const section = $("txMethodSection");
+  if (!section) return;
+
+  section.style.display =
+    $("txType").value === "income" ? "none" : "";
+}
+  
   $("txType").value = type;
 
   el.innerHTML = categories.map(c =>
