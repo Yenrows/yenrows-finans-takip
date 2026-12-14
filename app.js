@@ -506,6 +506,69 @@ async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t
 async function saveTransaction(e){e.preventDefault();const id=$("transactionId").value;const data={type:$("txType").value,date:$("txDate").value,category:$("txCategory").value,payment_method:$("txMethod").value,amount:Number($("txAmount").value),description:$("txDescription").value.trim()||null,customer_id:$("txCustomer").value||null,created_by:currentUser.id};const q=id?supabase.from("transactions").update(data).eq("id",id):supabase.from("transactions").insert(data);const {error}=await q;if(error){setMessage("transactionMessage",error.message,"error");return} $("transactionDialog").close();await loadAll();toast("Kayıt kaydedildi")}
 async function deleteTransaction(id){if(!confirm("Bu finans kaydı silinsin mi?"))return;const {error}=await supabase.from("transactions").delete().eq("id",id);if(error)return toast(error.message);await loadAll();toast("Kayıt silindi")}
 async function addCustomer(e) {
+  
+// AYARLARDAN YENİ FİRMA OLUŞTURMA
+async function addCustomerDefinition(e) {
+  e.preventDefault();
+
+  const name = $("customerDefinitionName").value.trim();
+
+  if (!name) {
+    toast("Firma adı girin.");
+    return;
+  }
+
+  const exists = customers.some(
+    c => c.name.toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR")
+  );
+
+  if (exists) {
+    toast("Bu firma zaten kayıtlı.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("customers")
+    .insert({
+      name,
+      balance: 0,
+      created_by: currentUser.id
+    });
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  $("customerDefinitionForm").reset();
+
+  await loadAll();
+  renderCustomerDefinitions();
+
+  toast("Firma başarıyla oluşturuldu.");
+}
+
+
+// FİRMA TANIMLARINI LİSTELEME
+function renderCustomerDefinitions() {
+  const rows = $("customerDefinitionRows");
+
+  if (!customers.length) {
+    rows.innerHTML = "<p>Henüz firma bulunmuyor.</p>";
+    return;
+  }
+
+  rows.innerHTML = customers.map(c => `
+    <div class="customer-definition-item">
+      <strong>${esc(c.name)}</strong>
+      <span>${c.is_closed ? "Pasif" : "Aktif"}</span>
+    </div>
+  `).join("");
+}
+
+
+// MEVCUT CARİ EKLEME FONKSİYONU
+async function addCustomer(e) {
   e.preventDefault();
 
   const name = $("customerName").value.trim();
@@ -565,6 +628,8 @@ async function addCustomer(e) {
   await loadAll();
 
   toast("Cari hesap başarıyla oluşturuldu.");
+}
+
 }async function saveSettings(e){e.preventDefault();const y=Number($("settingsYear").value);const data={year:y,opening_balance:Number($("openingBalance").value||0),assets:Number($("assetsInput").value||0),liabilities:Number($("liabilitiesInput").value||0),updated_by:currentUser.id};const {error}=await supabase.from("year_settings").upsert(data,{onConflict:"year"});if(error)return toast(error.message);if(y===activeYear())settings=data;await loadAll();toast("Yıl ayarları kaydedildi")}
 
 
@@ -1082,6 +1147,14 @@ document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
 
   $("customerForm").onsubmit=addCustomer;
 $("customerMovementForm").onsubmit = saveCustomerMovement;
+$("customerDefinitionsBtn").onclick = () => {
+  $("customerDefinitionForm").reset();
+  renderCustomerDefinitions();
+  $("customerDefinitionsDialog").showModal();
+};
+
+$("customerDefinitionForm").onsubmit = addCustomerDefinition;
+  
   // Yıl ve filtreler
   $("dashboardYear").onchange=async()=>{
     const {data,error}=await supabase
