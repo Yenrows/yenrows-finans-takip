@@ -107,6 +107,7 @@ function renderTransactions() {
 
 
 
+
 function renderCustomers() {
   const totalReceivables = customers
     .filter(c => !c.is_closed && Number(c.balance || 0) > 0)
@@ -123,74 +124,83 @@ function renderCustomers() {
   $("customerPayables").textContent = fmt(totalPayables);
   $("customerOpenCount").textContent = openCount;
 
+  const activeCustomers = customers.filter(c =>
+    Number(c.balance || 0) !== 0
+  );
+
+  const passiveCustomers = customers.filter(c =>
+    Number(c.balance || 0) === 0
+  );
+
+  $("activeCustomerTabCount").textContent = activeCustomers.length;
+  $("passiveCustomerTabCount").textContent = passiveCustomers.length;
+
+  const tabs = document.querySelectorAll("[data-customer-tab]");
+
+  tabs.forEach(tab => {
+    tab.onclick = () => {
+      tabs.forEach(item => item.classList.remove("active"));
+      tab.classList.add("active");
+      renderCustomers();
+    };
+  });
+
+  const selectedTab =
+    document.querySelector("[data-customer-tab].active")?.dataset.customerTab
+    || "active";
+
   const search = ($("customerSearch")?.value || "")
     .trim()
     .toLocaleLowerCase("tr-TR");
 
-  const filteredCustomers = customers.filter(c =>
+  const selectedCustomers = (
+    selectedTab === "active" ? activeCustomers : passiveCustomers
+  ).filter(c =>
     (c.name || "").toLocaleLowerCase("tr-TR").includes(search)
   );
 
-  const activeCustomers = filteredCustomers.filter(c =>
-    Number(c.balance || 0) !== 0
+  $("customerRows").innerHTML = selectedCustomers.map(c => {
+    const balance = Number(c.balance || 0);
+
+    let status = "Dengede";
+    let statusClass = "neutral";
+
+    if (c.is_closed) {
+      status = "Kapalı";
+      statusClass = "closed";
+    } else if (balance > 0) {
+      status = "Alacağımız var";
+      statusClass = "receivable";
+    } else if (balance < 0) {
+      status = "Borcumuz var";
+      statusClass = "payable";
+    }
+
+    return `
+      <tr>
+        <td>
+          <strong
+            class="customer-name-link"
+            data-customer-detail="${c.id}"
+            style="cursor:pointer;"
+          >${esc(c.name)}</strong>
+        </td>
+        <td><span class="customer-status ${statusClass}">${status}</span></td>
+        <td class="right amount">${fmt(Math.abs(balance))}</td>
+        <td class="right">
+          <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
+        </td>
+      </tr>
+    `;
+  }).join("") || emptyRow(4,
+    search
+      ? "Aradığınız firmaya ait kayıt bulunamadı."
+      : selectedTab === "active"
+        ? "Aktif cari bulunmuyor."
+        : "Pasif cari bulunmuyor."
   );
-
-  const passiveCustomers = filteredCustomers.filter(c =>
-    Number(c.balance || 0) === 0
-  );
-
-  function customerRows(list) {
-    return list.map(c => {
-      const balance = Number(c.balance || 0);
-
-      let status = "Dengede";
-      let statusClass = "neutral";
-
-      if (c.is_closed) {
-        status = "Kapalı";
-        statusClass = "closed";
-      } else if (balance > 0) {
-        status = "Alacağımız var";
-        statusClass = "receivable";
-      } else if (balance < 0) {
-        status = "Borcumuz var";
-        statusClass = "payable";
-      }
-
-      return `
-        <tr>
-          <td>
-            <strong
-              class="customer-name-link"
-              data-customer-detail="${c.id}"
-              style="cursor:pointer;"
-            >${esc(c.name)}</strong>
-          </td>
-          <td><span class="customer-status ${statusClass}">${status}</span></td>
-          <td class="right amount">${fmt(Math.abs(balance))}</td>
-          <td class="right">
-            <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  $("customerRows").innerHTML = `
-    <tr>
-      <td colspan="4" style="background:#edf2f7; font-weight:800; color:#10243a;">
-        AKTİF CARİLER (${activeCustomers.length})
-      </td>
-    </tr>
-    ${customerRows(activeCustomers) || `<tr><td colspan="4">Devam eden borç veya alacak bulunmuyor.</td></tr>`}
-    <tr>
-      <td colspan="4" style="background:#edf2f7; font-weight:800; color:#10243a;">
-        PASİF CARİLER (${passiveCustomers.length})
-      </td>
-    </tr>
-    ${customerRows(passiveCustomers) || `<tr><td colspan="4">Pasif cari bulunmuyor.</td></tr>`}
-  `;
 }
+
 
 
 
