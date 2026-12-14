@@ -301,7 +301,9 @@ if (updatedCustomer) {
 }
 
 await loadCustomerMovements(customerId);
-
+  
+$("customerDetailDialog").close();
+  
 toast("Cari hareket kaydedildi.");
 }
 
