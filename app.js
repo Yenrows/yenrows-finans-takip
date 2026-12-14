@@ -284,11 +284,25 @@ async function saveCustomerMovement(e) {
 
   $("customerMovementForm").reset();
 
-  await loadAll();
+ await loadAll();
 
-  await openCustomerDetail(customerId);
+const updatedCustomer = customers.find(c => c.id === customerId);
 
-  toast("Cari hareket kaydedildi.");
+if (updatedCustomer) {
+  $("customerDetailBalance").textContent =
+    fmt(Math.abs(Number(updatedCustomer.balance || 0)));
+
+  const balance = Number(updatedCustomer.balance || 0);
+
+  $("customerDetailStatus").textContent =
+    updatedCustomer.is_closed ? "Kapalı Cari" :
+    balance > 0 ? "Alacağımız var" :
+    balance < 0 ? "Borcumuz var" : "Dengede";
+}
+
+await loadCustomerMovements(customerId);
+
+toast("Cari hareket kaydedildi.");
 }
 
 
