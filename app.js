@@ -958,32 +958,44 @@ async function exportCSV() {
       summarySheet.getCell(row, 11).value = null;
     }
 
-    const customerList = customers || [];
+    // Sadece açık ve bize borcu olan cariler
+const customerList = (customers || []).filter(customer =>
+  !customer.is_closed &&
+  Number(customer.balance || 0) > 0
+);
 
-    customerList.forEach((customer, index) => {
-      const row = 5 + index;
+// Eski cari listesini temizle
+for (let row = 5; row <= 23; row++) {
+  summarySheet.getCell(row, 10).value = null;
+  summarySheet.getCell(row, 11).value = null;
+}
 
-      summarySheet.getCell(row, 10).value = customer.name || "";
-      summarySheet.getCell(row, 11).value =
-        Number(customer.balance || 0);
-    });
+// 19 firmadan fazla varsa satır ekle
+if (customerList.length > 19) {
+  summarySheet.insertRows(
+    24,
+    Array(customerList.length - 19).fill([])
+  );
+}
 
-    const customerTotalRow = Math.max(24, 4 + customerList.length);
+// Firmaları ve borçlarını yaz
+customerList.forEach((customer, index) => {
+  const row = 5 + index;
 
-    if (customerList.length > 19) {
-      summarySheet.insertRows(
-        24,
-        Array(customerList.length - 19).fill([])
-      );
-    }
+  summarySheet.getCell(row, 10).value = customer.name || "";
+  summarySheet.getCell(row, 11).value =
+    Number(customer.balance || 0);
+});
 
-    summarySheet.getCell(customerTotalRow, 10).value = "Toplam";
-    summarySheet.getCell(customerTotalRow, 11).value =
-      customerList.reduce(
-        (total, customer) =>
-          total + Number(customer.balance || 0), 0
-      );
+// Toplam
+const customerTotalRow = 5 + customerList.length;
 
+summarySheet.getCell(customerTotalRow, 10).value = "Toplam";
+summarySheet.getCell(customerTotalRow, 11).value =
+  customerList.reduce(
+    (total, customer) =>
+      total + Number(customer.balance || 0), 0
+  );
     workbook.calcProperties = {
       fullCalcOnLoad: true,
       forceFullCalc: true
