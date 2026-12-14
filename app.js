@@ -233,11 +233,6 @@ function renderTxCategoryCards() {
     return;
   }
 
-  if (!search) {
-    wrap.innerHTML = '<p class="tx-no-category">Kategori aramak için yukarıya yazın.</p>';
-    return;
-  }
-
   const filtered = categories
     .filter(name => name.toLocaleLowerCase("tr-TR").includes(search))
     .sort((a, b) => {
@@ -762,7 +757,7 @@ function bind(){
 
   // Finans kaydını kaydet
   $("transactionForm").onsubmit=saveTransaction;
-
+$("txCategorySearch").addEventListener("input", renderTxCategoryCards);
   // Gelir / gider türü değişince kategorileri yenile
  
 $("txType").onchange = () => {
