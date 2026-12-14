@@ -1330,6 +1330,57 @@ function renderExcelPreview(data) {
   `;
 
   panel.style.display = "block";
+
+  const saveButton = $("saveExcelArchiveBtn");
+
+if (saveButton) {
+  saveButton.onclick = async () => {
+    if (!currentUser?.id) {
+      alert("Oturum bilgisi bulunamadı. Tekrar giriş yapın.");
+      return;
+    }
+
+    if (!data.year || !data.month) {
+      alert("Yıl veya ay bilgisi eksik.");
+      return;
+    }
+
+    saveButton.disabled = true;
+
+    try {
+      const { error } = await supabase
+        .from("excel_monthly_archive")
+        .insert({
+          year: Number(data.year),
+          month: data.month,
+          file_name: data.fileName,
+          income: data.income,
+          expenses: data.expenses,
+          total_income: Number(data.totalIncome || 0),
+          total_expense: Number(data.totalExpense || 0),
+          balance: Number(data.balance || 0),
+          created_by: currentUser.id
+        });
+
+      if (error) {
+        if (error.code === "23505") {
+          throw new Error("Bu yıl ve aya ait Excel zaten arşivde kayıtlı.");
+        }
+
+        throw error;
+      }
+
+      saveButton.textContent = "Arşive Kaydedildi";
+      alert(data.month + " " + data.year + " arşive kaydedildi.");
+
+    } catch (error) {
+      console.error("Excel arşiv kayıt hatası:", error);
+      alert("Kayıt yapılamadı: " + error.message);
+      saveButton.disabled = false;
+    }
+  };
+}
+  
 }
 
 const readExcelFiles = async (files, uploadType) => {
