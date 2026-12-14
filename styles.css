@@ -2186,3 +2186,92 @@ html body #transactionDialog .tx-footer-note {
     padding: 12px 17px 14px !important;
   }
 }
+
+/* YENROWS - TURUNCU PREMIUM KAYIT TASARIMI */
+
+#transactionDialog .tx-premium-header,
+#transactionDialog .tx-amount-card {
+  background: linear-gradient(125deg, #f58a36, #df5c12) !important;
+  color: #fff !important;
+}
+
+#transactionDialog .tx-premium-header *,
+#transactionDialog .tx-amount-card * {
+  color: #fff !important;
+}
+
+#transactionDialog,
+#transactionDialog .tx-premium {
+  background: #f7f8fa !important;
+  color: #182b40 !important;
+}
+
+#transactionDialog .tx-field-section,
+#transactionDialog .tx-section-heading,
+#transactionDialog .tx-section-heading strong,
+#transactionDialog .tx-section-heading span {
+  color: #26384c !important;
+}
+
+#transactionDialog input,
+#transactionDialog select,
+#transactionDialog .tx-input,
+#transactionDialog .tx-category-search {
+  color: #172b40 !important;
+  background: #fff !important;
+  -webkit-text-fill-color: #172b40 !important;
+}
+
+#transactionDialog input::placeholder {
+  color: #8995a3 !important;
+  -webkit-text-fill-color: #8995a3 !important;
+}
+
+#transactionDialog .tx-type-option {
+  color: #26384c !important;
+  background: #fff !important;
+  border-radius: 17px !important;
+}
+
+#transactionDialog .tx-type-option.is-selected {
+  background: linear-gradient(125deg, #fff0e4, #ffe0c7) !important;
+  border: 1px solid #ed8a48 !important;
+  color: #a94712 !important;
+}
+
+#transactionDialog .tx-category-row {
+  color: #24384d !important;
+  background: #fff !important;
+  border-radius: 13px !important;
+}
+
+#transactionDialog .tx-category-row.is-selected {
+  background: #fff0e4 !important;
+  border: 1px solid #ed8a48 !important;
+  color: #a94712 !important;
+}
+
+#transactionDialog .tx-category-dot {
+  color: #df681e !important;
+}
+
+#transactionDialog .tx-premium-actions {
+  background: #fff !important;
+}
+
+#transactionDialog .tx-save {
+  color: #d65d16 !important;
+  background: #fff5ed !important;
+  border: 1px solid #ed9a60 !important;
+  border-radius: 13px !important;
+}
+
+#transactionDialog .tx-cancel {
+  color: #26384c !important;
+  border-radius: 13px !important;
+}
+
+#transactionDialog .tx-close {
+  background: #ffffff25 !important;
+  color: #fff !important;
+}
