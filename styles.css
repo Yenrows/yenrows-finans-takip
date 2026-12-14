@@ -2331,11 +2331,12 @@ html body #transactionDialog .tx-footer-note {
 }
 
 .movement-badge.movement-collection {
-  background: #dcfce7;
+  background: #dcfce7 !important;
 }
 
 .movement-badge.movement-payment {
-  background: #ffedd5;
+  background: #fee2e2 !important;
+}
 }
 
 .movement-badge.movement-opening {
