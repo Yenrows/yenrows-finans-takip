@@ -1155,6 +1155,84 @@ function bind(){
 $("customerSearch")?.addEventListener("input", renderCustomers);
 
  
+function analyzeMonthlyExcel(workbook, fileName) {
+  const incomeSheet = workbook.getWorksheet("Aylık Gelir");
+  const expenseSheet = workbook.getWorksheet("Aylık Giderler");
+  const summarySheet = workbook.getWorksheet("Özet");
+
+  if (!incomeSheet || !expenseSheet || !summarySheet) {
+    throw new Error(
+      "Excel sayfaları bulunamadı. Aylık Gelir, Aylık Giderler ve Özet sayfaları gerekli."
+    );
+  }
+
+  const getMonth = () => {
+    const monthNames = [
+      "OCAK", "ŞUBAT", "MART", "NİSAN",
+      "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS",
+      "EYLÜL", "EKİM", "KASIM", "ARALIK"
+    ];
+
+    for (const sheet of [summarySheet, incomeSheet, expenseSheet]) {
+      for (let row = 1; row <= Math.min(sheet.rowCount, 5); row++) {
+        for (let col = 1; col <= Math.min(sheet.columnCount, 5); col++) {
+          const value = String(sheet.getCell(row, col).text || "")
+            .trim()
+            .toLocaleUpperCase("tr-TR");
+
+          const month = monthNames.find(name => value.includes(name));
+          if (month) return month;
+        }
+      }
+    }
+
+    return null;
+  };
+
+  const readItems = (sheet) => {
+    const items = [];
+
+    for (let row = 1; row <= sheet.rowCount; row++) {
+      const name = String(sheet.getCell(row, 2).text || "").trim();
+      const rawAmount = sheet.getCell(row, 3).value;
+
+      if (!name || name.toLocaleLowerCase("tr-TR") === "öğe" ||
+          name.toLocaleLowerCase("tr-TR") === "toplam") {
+        continue;
+      }
+
+      const amount = Number(
+        String(rawAmount ?? "").replace(",", ".")
+      );
+
+      if (Number.isFinite(amount)) {
+        items.push({ name, amount });
+      }
+    }
+
+    return items;
+  };
+
+  const readSummaryAmount = (row, col) => {
+    const value = summarySheet.getCell(row, col).value;
+    const amount = Number(String(value ?? "").replace(",", "."));
+    return Number.isFinite(amount) ? amount : 0;
+  };
+
+  const income = readItems(incomeSheet);
+  const expenses = readItems(expenseSheet);
+
+  return {
+    fileName,
+    month: getMonth(),
+    income,
+    expenses,
+    totalIncome: readSummaryAmount(6, 2),
+    totalExpense: readSummaryAmount(6, 3),
+    balance: readSummaryAmount(6, 4)
+  };
+}
+
 
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
