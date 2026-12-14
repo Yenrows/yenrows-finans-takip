@@ -268,26 +268,6 @@ function renderTxCategoryCards() {
   });
 }
 
-
-  wrap.innerHTML = categories.map(name => `
-    <button
-      type="button"
-      class="tx-category-card ${name === selected ? "is-selected" : ""}"
-      data-tx-category="${esc(name)}"
-    >
-      <span class="tx-category-icon">✦</span>
-      <span class="tx-category-name">${esc(name)}</span>
-      <span class="tx-category-check">✓</span>
-    </button>
-  `).join("");
-
-  wrap.querySelectorAll("[data-tx-category]").forEach(button => {
-    button.addEventListener("click", () => {
-      $("txCategory").value = button.dataset.txCategory;
-      renderTxCategoryCards();
-    });
-  });
-}
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
 function openNewTransaction(){ $("transactionForm").reset();$("transactionId").value="";$("transactionDialogTitle").textContent="Yeni kayıt";$("txDate").value=new Date().toISOString().slice(0,10);fillCategories("income");fillCustomerOptions();$("transactionDialog").showModal()}
 async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$("transactionId").value=t.id;$("transactionDialogTitle").textContent="Kaydı düzenle";$("txType").value=t.type;fillCategories(t.type,t.category);$("txDate").value=t.date;$("txMethod").value=t.payment_method||"Diğer";$("txAmount").value=t.amount;$("txDescription").value=t.description||"";fillCustomerOptions(t.customer_id||"");$("transactionDialog").showModal()}
