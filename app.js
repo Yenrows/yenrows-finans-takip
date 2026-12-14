@@ -1222,10 +1222,19 @@ function analyzeMonthlyExcel(workbook, fileName) {
   };
 
   const readSummaryAmount = (row, col) => {
-    const value = summarySheet.getCell(row, col).value;
-    const amount = Number(String(value ?? "").replace(",", "."));
-    return Number.isFinite(amount) ? amount : 0;
-  };
+  const cell = summarySheet.getCell(row, col);
+
+  const value =
+    cell.value &&
+    typeof cell.value === "object" &&
+    "result" in cell.value
+      ? cell.value.result
+      : cell.value;
+
+  const amount = Number(String(value ?? "").replace(",", "."));
+
+  return Number.isFinite(amount) ? amount : 0;
+};
 
   const income = readItems(incomeSheet);
   const expenses = readItems(expenseSheet);
