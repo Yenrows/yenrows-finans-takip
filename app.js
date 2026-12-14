@@ -1153,6 +1153,34 @@ function bind(){
   $("txType").addEventListener("change", updateTxMethodVisibility);
 
 $("customerSearch")?.addEventListener("input", renderCustomers);
+
+  $("excelImportFile")?.addEventListener("change", async (event) => {
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  console.log("Seçilen Excel:", file.name);
+  console.log("Dosya boyutu:", file.size);
+
+  const workbook = new ExcelJS.Workbook();
+
+  try {
+    const buffer = await file.arrayBuffer();
+    await workbook.xlsx.load(buffer);
+
+    console.log("Excel sayfaları:");
+
+    workbook.worksheets.forEach(sheet => {
+      console.log(sheet.name, "Satır:", sheet.rowCount);
+    });
+
+    alert("Excel dosyası başarıyla okundu. Sayfa sayısı: " + workbook.worksheets.length);
+
+  } catch (error) {
+    console.error("Excel okuma hatası:", error);
+    alert("Excel dosyası okunamadı: " + error.message);
+  }
+});
   
   document.querySelectorAll("[data-goto]").forEach(b=>{
     b.onclick=()=>go(b.dataset.goto);
