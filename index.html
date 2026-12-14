@@ -429,6 +429,81 @@
     </form>
   </dialog>
 
+  
+<!-- CARİ HESAP DETAYLARI -->
+<dialog id="customerDetailDialog">
+  <div class="dialog-form customer-detail-form">
+
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">YENROWS · CARİ YÖNETİMİ</p>
+        <h3 id="customerDetailName">Cari Hesap Detayları</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close="customerDetailDialog">×</button>
+    </div>
+
+    <div class="customer-detail-summary">
+      <span>Güncel Bakiye</span>
+      <strong id="customerDetailBalance">₺0,00</strong>
+      <small id="customerDetailStatus">Dengede</small>
+    </div>
+
+    <div class="customer-movement-section">
+      <h4>Yeni Cari Hareketi</h4>
+
+      <form id="customerMovementForm">
+        <label>İşlem Türü
+          <select id="customerMovementType" required>
+            <option value="debit">Borçlandırma · Alacağımız artar</option>
+            <option value="credit">Alacaklandırma · Alacağımız azalır</option>
+            <option value="collection">Tahsilat · Para aldık</option>
+            <option value="payment">Ödeme · Para ödedik</option>
+          </select>
+        </label>
+
+        <label>İşlem Tutarı
+          <input id="customerMovementAmount" type="number" min="0.01" step="0.01" required placeholder="0,00">
+        </label>
+
+        <label>İşlem Tarihi
+          <input id="customerMovementDate" type="date" required>
+        </label>
+
+        <label>Açıklama
+          <input id="customerMovementDescription" type="text" maxlength="250" placeholder="İşlem açıklaması">
+        </label>
+
+        <div class="dialog-actions">
+          <button type="submit" class="primary">Hareketi Kaydet</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="customer-history-section">
+      <h4>Cari Hareket Geçmişi</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>İşlem</th>
+              <th>Açıklama</th>
+              <th class="right">Tutar</th>
+            </tr>
+          </thead>
+          <tbody id="customerMovementRows">
+            <tr><td colspan="4">Hareketler yükleniyor...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p id="customerMovementMessage" class="message"></p>
+
+  </div>
+</dialog>
+
+  
 <dialog id="companyDialog">
   <form id="companyForm" class="dialog-form">
     <div class="dialog-head">
