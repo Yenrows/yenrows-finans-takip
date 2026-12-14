@@ -235,14 +235,29 @@ async function loadCustomerMovements(customerId) {
     payment: "Ödeme"
   };
 
-  rows.innerHTML = (data || []).map(m => `
+  rows.innerHTML = (data || []).map(m => {
+  const movementClass = {
+    collection: "movement-collection",
+    payment: "movement-payment",
+    opening: "movement-opening"
+  }[m.movement_type] || "";
+
+  return `
     <tr>
       <td>${new Date(m.movement_date + "T00:00:00").toLocaleDateString("tr-TR")}</td>
-      <td>${movementNames[m.movement_type] || m.movement_type}</td>
+      <td>
+        <span class="movement-badge ${movementClass}">
+          ${movementNames[m.movement_type] || m.movement_type}
+        </span>
+      </td>
       <td>${esc(m.description || "-")}</td>
-      <td class="right amount">${fmt(m.amount)}</td>
+      <td class="right amount ${movementClass}">
+        ${fmt(m.amount)}
+      </td>
     </tr>
-  `).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
+  `;
+}).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
+  
 }
 
 
