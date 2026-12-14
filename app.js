@@ -144,7 +144,7 @@ function renderCustomers() {
         <td><span class="customer-status ${statusClass}">${status}</span></td>
         <td class="right amount">${fmt(Math.abs(balance))}</td>
         <td class="right">
-          <button class="mini-btn" data-customer-delete="${c.id}">Sil</button>
+          <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
         </td>
       </tr>
     `;
