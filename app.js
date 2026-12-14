@@ -966,8 +966,8 @@ const customerList = (customers || []).filter(customer =>
 
 // Eski cari listesini temizle
 for (let row = 5; row <= 23; row++) {
-  summarySheet.getCell(row, 10).value = null;
-  summarySheet.getCell(row, 11).value = null;
+ summarySheet.getCell(row, 9).value = null;
+summarySheet.getCell(row, 10).value = null;
 }
 
 // 19 firmadan fazla varsa satır ekle
@@ -982,16 +982,16 @@ if (customerList.length > 19) {
 customerList.forEach((customer, index) => {
   const row = 5 + index;
 
-  summarySheet.getCell(row, 10).value = customer.name || "";
-  summarySheet.getCell(row, 11).value =
-    Number(customer.balance || 0);
+  summarySheet.getCell(row, 9).value = customer.name || "";
+summarySheet.getCell(row, 10).value =
+  Number(customer.balance || 0);
 });
 
 // Toplam
 const customerTotalRow = 5 + customerList.length;
 
-summarySheet.getCell(customerTotalRow, 10).value = "Toplam";
-summarySheet.getCell(customerTotalRow, 11).value =
+summarySheet.getCell(customerTotalRow, 9).value = "Toplam";
+summarySheet.getCell(customerTotalRow, 10).value =
   customerList.reduce(
     (total, customer) =>
       total + Number(customer.balance || 0), 0
