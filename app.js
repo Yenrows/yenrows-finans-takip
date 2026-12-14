@@ -217,17 +217,57 @@ function updateTxTypeVisual() {
   });
 }
 
+
 function renderTxCategoryCards() {
   const wrap = $("txCategoryCards");
   if (!wrap) return;
 
   const categories = CATEGORIES[$("txType").value] || [];
   const selected = $("txCategory").value;
+  const search = ($("txCategorySearch")?.value || "")
+    .trim()
+    .toLocaleLowerCase("tr-TR");
 
   if (!categories.length) {
     wrap.innerHTML = '<p class="tx-no-category">Bu işlem türü için henüz kategori eklenmemiş.</p>';
     return;
   }
+
+  if (!search) {
+    wrap.innerHTML = '<p class="tx-no-category">Kategori aramak için yukarıya yazın.</p>';
+    return;
+  }
+
+  const filtered = categories
+    .filter(name => name.toLocaleLowerCase("tr-TR").includes(search))
+    .sort((a, b) => {
+      if (a === selected) return -1;
+      if (b === selected) return 1;
+      return a.localeCompare(b, "tr");
+    });
+
+  if (!filtered.length) {
+    wrap.innerHTML = '<p class="tx-no-category">Eşleşen kategori bulunamadı.</p>';
+    return;
+  }
+
+  wrap.innerHTML = filtered.map(name => `
+    <button type="button" class="tx-category-row ${name === selected ? "is-selected" : ""}" data-tx-category="${esc(name)}">
+      <span class="tx-category-dot">${name === selected ? "✓" : "•"}</span>
+      <span class="tx-category-name">${esc(name)}</span>
+      <span class="tx-category-selected">${name === selected ? "SEÇİLDİ" : "SEÇ"}</span>
+    </button>
+  `).join("");
+
+  wrap.querySelectorAll("[data-tx-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      $("txCategory").value = button.dataset.txCategory;
+      $("txCategorySearch").value = button.dataset.txCategory;
+      renderTxCategoryCards();
+    });
+  });
+}
+
 
   wrap.innerHTML = categories.map(name => `
     <button
