@@ -1382,6 +1382,63 @@ if (saveButton) {
 }
   
 }
+async function loadExcelArchive() {
+  const list = $("excelImportList");
+  if (!list) return;
+
+  list.innerHTML = '<p class="muted">Arşiv yükleniyor...</p>';
+
+  const { data, error } = await supabase
+    .from("excel_monthly_archive")
+    .select("*")
+    .order("year", { ascending: false });
+
+  if (error) {
+    console.error("Arşiv yükleme hatası:", error);
+    list.innerHTML = '<p class="muted">Arşiv yüklenemedi.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p class="muted">Henüz arşiv kaydı bulunmuyor.</p>';
+    return;
+  }
+
+  const money = value =>
+    Number(value || 0).toLocaleString("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " ₺";
+
+  list.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Yıl</th>
+            <th>Ay</th>
+            <th>Dosya</th>
+            <th>Toplam Gelir</th>
+            <th>Toplam Gider</th>
+            <th>Bakiye</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(item => `
+            <tr>
+              <td>${item.year}</td>
+              <td>${escapeExcelText(item.month)}</td>
+              <td>${escapeExcelText(item.file_name)}</td>
+              <td>${money(item.total_income)}</td>
+              <td>${money(item.total_expense)}</td>
+              <td>${money(item.balance)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
 
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
