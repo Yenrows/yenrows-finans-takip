@@ -424,7 +424,34 @@
   <dialog id="customerDialog">
     <form id="customerForm" method="dialog" class="dialog-form">
       <div class="dialog-head"><div><p class="eyebrow">CARİ HESAP</p><h3>Yeni cari ekle</h3></div><button type="button" class="icon-btn" data-close="customerDialog">×</button></div>
-      <label>Cari adı<input id="customerName" required maxlength="120" placeholder="Firma / müşteri adı"></label>
+      <label>
+  Cari adı
+  <input id="customerName" required maxlength="120" placeholder="Firma / müşteri adı">
+</label>
+
+<div class="customer-opening-box">
+  <h4>Başlangıç Bakiyesi</h4>
+  <p>Cari hesabı açarken mevcut borç veya alacak durumunu girin.</p>
+
+  <label>
+    Hesap Durumu
+    <select id="customerOpeningType">
+      <option value="receivable">Müşterinin bize borcu var</option>
+      <option value="payable">Bizim müşteriye borcumuz var</option>
+    </select>
+  </label>
+
+  <label>
+    Başlangıç Tutarı
+    <input
+      id="customerOpeningBalance"
+      type="number"
+      min="0"
+      step="0.01"
+      placeholder="0,00"
+    >
+  </label>
+</div>
       <div class="dialog-actions"><button type="button" class="secondary" data-close="customerDialog">Vazgeç</button><button class="primary" type="submit">Kaydet</button></div>
     </form>
   </dialog>
