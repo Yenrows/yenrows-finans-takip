@@ -1467,6 +1467,105 @@ async function loadExcelArchive() {
     </table>
   </div>
 `;
+  
+async function openExcelArchiveDetail(id) {
+  const { data, error } = await supabase
+    .from("excel_monthly_archive")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !data) {
+    console.error("Excel detay yükleme hatası:", error);
+    alert("Excel içeriği yüklenemedi.");
+    return;
+  }
+
+  const money = value =>
+    Number(value || 0).toLocaleString("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " ₺";
+
+  const safeText = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const renderRows = items => {
+    if (!Array.isArray(items) || items.length === 0) {
+      return '<tr><td colspan="2">Kayıt bulunamadı.</td></tr>';
+    }
+
+    return items.map(item => `
+      <tr>
+        <td>${safeText(item.name)}</td>
+        <td style="text-align:right;">${money(item.amount)}</td>
+      </tr>
+    `).join("");
+  };
+
+  let dialog = document.getElementById("excelArchiveDetailDialog");
+
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "excelArchiveDetailDialog";
+    dialog.className = "app-dialog";
+    document.body.appendChild(dialog);
+  }
+
+  dialog.innerHTML = `
+    <div class="dialog-header">
+      <h3>${safeText(data.month)} ${data.year} - Excel İçeriği</h3>
+      <button type="button" data-excel-detail-close>✕</button>
+    </div>
+
+    <p class="muted">${safeText(data.file_name)}</p>
+
+    <h4>Gelir Kalemleri</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Açıklama</th><th style="text-align:right;">Tutar</th></tr>
+        </thead>
+        <tbody>${renderRows(data.income)}</tbody>
+      </table>
+    </div>
+
+    <h4>Gider Kalemleri</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Açıklama</th><th style="text-align:right;">Tutar</th></tr>
+        </thead>
+        <tbody>${renderRows(data.expenses)}</tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:18px; padding:14px; border-radius:10px; background:#f1f4f8;">
+      <p>Toplam Gelir: <strong>${money(data.total_income)}</strong></p>
+      <p>Toplam Gider: <strong>${money(data.total_expense)}</strong></p>
+      <p>Bakiye: <strong>${money(data.balance)}</strong></p>
+    </div>
+
+    <div style="text-align:right; margin-top:16px;">
+      <button type="button" class="primary" data-excel-detail-close>Kapat</button>
+    </div>
+  `;
+
+  dialog.querySelectorAll("[data-excel-detail-close]").forEach(button => {
+    button.addEventListener("click", () => dialog.close());
+  });
+
+  if (!dialog.open) {
+    dialog.showModal();
+  }
+}
+
 window.loadExcelArchive = loadExcelArchive;
  document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-excel-detail]");
