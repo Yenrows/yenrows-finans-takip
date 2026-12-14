@@ -1318,6 +1318,12 @@ function renderExcelPreview(data) {
       <p><strong>Bakiye: ${money(data.balance)}</strong></p>
     </div>
 
+<div style="margin-top:18px; text-align:right;">
+  <button type="button" class="primary" id="saveExcelArchiveBtn">
+    Bu Ayı Arşive Kaydet
+  </button>
+</div>
+
     <p class="muted">
       Bu bilgiler yalnızca önizlemedir. Henüz hiçbir veri kaydedilmedi.
     </p>
