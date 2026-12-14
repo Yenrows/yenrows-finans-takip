@@ -149,7 +149,13 @@ function renderCustomers() {
 
     return `
       <tr>
-        <td><strong>${esc(c.name)}</strong></td>
+        <td>
+  <strong
+    class="customer-name-link"
+    data-customer-detail="${c.id}"
+    style="cursor:pointer;"
+  >${esc(c.name)}</strong>
+</td>
         <td><span class="customer-status ${statusClass}">${status}</span></td>
         <td class="right amount">${fmt(Math.abs(balance))}</td>
         <td class="right">
