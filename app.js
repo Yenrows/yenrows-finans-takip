@@ -1027,12 +1027,6 @@ if (oldTotalRow !== customerTotalRow) {
   });
 }
 
-
-
-
-// Excel şablonundaki eski toplam satırını temizle
-const oldTotalRow = 24 + Math.max(0, customerList.length - 19);
-
 summarySheet.getCell(oldTotalRow, 9).value = null;
 summarySheet.getCell(oldTotalRow, 10).value = null;
     workbook.calcProperties = {
