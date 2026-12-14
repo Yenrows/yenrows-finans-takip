@@ -2800,3 +2800,22 @@ html body dialog#customerDialog::backdrop {
     padding-right: 14px;
   }
 }
+/* CARİ HAREKET RENKLERİ - SON DÜZELTME */
+
+/* ALINAN - YEŞİL */
+#customerDetailDialog .movement-badge.movement-credit,
+#customerDetailDialog .movement-badge.movement-collection,
+#customerDetailDialog .movement-credit,
+#customerDetailDialog .movement-collection {
+  color: #15803d !important;
+  background: #dcfce7 !important;
+}
+
+/* ÖDENEN - KIRMIZI */
+#customerDetailDialog .movement-badge.movement-debit,
+#customerDetailDialog .movement-badge.movement-payment,
+#customerDetailDialog .movement-debit,
+#customerDetailDialog .movement-payment {
+  color: #dc2626 !important;
+  background: #fee2e2 !important;
+}
