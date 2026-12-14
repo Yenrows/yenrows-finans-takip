@@ -1234,6 +1234,81 @@ function analyzeMonthlyExcel(workbook, fileName) {
 }
 
 
+
+function escapeExcelText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderExcelPreview(data) {
+  const panel = $("excelPreviewPanel");
+  const content = $("excelPreviewContent");
+
+  if (!panel || !content) return;
+
+  const money = value =>
+    Number(value || 0).toLocaleString("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " ₺";
+
+  const renderRows = items => items.map(item => `
+    <tr>
+      <td>${escapeExcelText(item.name)}</td>
+      <td style="text-align:right;">${money(item.amount)}</td>
+    </tr>
+  `).join("");
+
+  content.innerHTML = `
+    <h4>${escapeExcelText(data.fileName)}</h4>
+
+    <p><strong>Ay:</strong> ${escapeExcelText(data.month || "Bulunamadı")}</p>
+    <p><strong>Yıl:</strong> Henüz tespit edilmedi</p>
+
+    <div class="panel">
+      <h4>Gelirler</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gelir Kalemi</th><th style="text-align:right;">Tutar</th></tr>
+          </thead>
+          <tbody>${renderRows(data.income)}</tbody>
+        </table>
+      </div>
+      <p><strong>Toplam Gelir: ${money(data.totalIncome)}</strong></p>
+    </div>
+
+    <div class="panel">
+      <h4>Giderler</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gider Kalemi</th><th style="text-align:right;">Tutar</th></tr>
+          </thead>
+          <tbody>${renderRows(data.expenses)}</tbody>
+        </table>
+      </div>
+      <p><strong>Toplam Gider: ${money(data.totalExpense)}</strong></p>
+    </div>
+
+    <div class="panel">
+      <h4>Excel Özeti</h4>
+      <p><strong>Bakiye: ${money(data.balance)}</strong></p>
+    </div>
+
+    <p class="muted">
+      Bu bilgiler yalnızca önizlemedir. Henüz hiçbir veri kaydedilmedi.
+    </p>
+  `;
+
+  panel.style.display = "block";
+}
+
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
     alert("Excel kütüphanesi yüklenemedi.");
@@ -1264,6 +1339,14 @@ const readExcelFiles = async (files, uploadType) => {
         );
       });
 
+      if (uploadType === "Aylık") {
+        const analysis = analyzeMonthlyExcel(workbook, file.name);
+        console.log("Excel analiz sonucu:", analysis);
+        renderExcelPreview(analysis);
+      } else {
+        console.log("Yıllık dosya okundu. Yıllık analiz sonraki aşamada eklenecek.");
+      }
+
       successCount++;
 
     } catch (error) {
@@ -1272,7 +1355,10 @@ const readExcelFiles = async (files, uploadType) => {
     }
   }
 
-  alert(successCount + " / " + files.length + " Excel dosyası başarıyla okundu.");
+  alert(
+    successCount + " / " + files.length +
+    " Excel dosyası başarıyla okundu."
+  );
 };
 
 // Aylık dosyalar
@@ -1286,6 +1372,7 @@ $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
   await readExcelFiles(event.target.files, "Yıllık");
   event.target.value = "";
 });
+
 
 
   
