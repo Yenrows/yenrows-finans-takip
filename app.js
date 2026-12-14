@@ -229,12 +229,12 @@ async function loadCustomerMovements(customerId) {
   }
 
   const movementNames = {
-    opening: "Açılış Bakiyesi",
-    debit: "Tutar Ekle",
-    credit: "Tutar Çıkar",
-    collection: "Tahsilat",
-    payment: "Ödeme"
-  };
+  opening: "Açılış Bakiyesi",
+  debit: "Ödenen",
+  credit: "Alınan",
+  collection: "Alınan",
+  payment: "Ödenen"
+};
 
   rows.innerHTML = (data || []).map(m => {
     const movementClass = {
