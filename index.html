@@ -292,16 +292,40 @@
       Yenrows bilanço şablonunu veya farklı firmalara ait Excel dosyalarını seçebilirsin.
     </p>
 
-    <div class="excel-upload-area">
-      <input
-        type="file"
-        id="excelImportFile"
-        accept=".xlsx,.xls"
-      />
-      <p class="muted">
-        Desteklenen dosyalar: XLSX ve XLS
-      </p>
-    </div>
+    
+<div class="excel-upload-area">
+
+  <div class="panel">
+    <h4>📅 Aylık Excel Dosyaları</h4>
+    <p class="muted">
+      Her ayın dosyasını ayrı ayrı veya birden fazla ayı birlikte seçerek yükleyebilirsin.
+    </p>
+    <input
+      type="file"
+      id="excelImportFile"
+      accept=".xlsx,.xls"
+      multiple
+    />
+  </div>
+
+  <div class="panel">
+    <h4>📊 Yıllık Excel Dosyası</h4>
+    <p class="muted">
+      12 ayı içeren yıllık Excel dosyanı tek seferde yükleyebilirsin.
+    </p>
+    <input
+      type="file"
+      id="excelImportAnnualFile"
+      accept=".xlsx,.xls"
+    />
+  </div>
+
+  <p class="muted">
+    Desteklenen dosyalar: XLSX ve XLS
+  </p>
+
+</div>
+
   </div>
 
   <div class="panel">
