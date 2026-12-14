@@ -671,6 +671,8 @@ function bind(){
     b.onclick=()=>go(b.dataset.page);
   });
 
+  $("txType").addEventListener("change", updateTxMethodVisibility);
+
   document.querySelectorAll("[data-goto]").forEach(b=>{
     b.onclick=()=>go(b.dataset.goto);
   });
