@@ -986,6 +986,10 @@ summarySheet.getCell(row, 10).value =
   Number(customer.balance || 0);
 });
 
+
+ // Sistem toplamının satırını önce belirle
+const customerTotalRow = 5 + customerList.length;
+
 // Cari listesindeki normal satırları beyaz yap
 for (let row = 5; row < customerTotalRow; row++) {
   for (let col = 9; col <= 10; col++) {
@@ -996,10 +1000,8 @@ for (let row = 5; row < customerTotalRow; row++) {
     };
   }
 }
-    
-// Sistem toplamı
-const customerTotalRow = 5 + customerList.length;
 
+// Sistem toplamı
 summarySheet.getCell(customerTotalRow, 9).value = "Toplam";
 summarySheet.getCell(customerTotalRow, 10).value =
   customerList.reduce(
@@ -1007,8 +1009,7 @@ summarySheet.getCell(customerTotalRow, 10).value =
       total + Number(customer.balance || 0), 0
   );
 
-
-// Yalnızca sistem toplamı satırını renklendir
+// Yalnızca sistem toplamı satırını turuncu yap
 [9, 10].forEach(col => {
   const cell = summarySheet.getCell(customerTotalRow, col);
 
@@ -1029,6 +1030,7 @@ summarySheet.getCell(customerTotalRow, 10).value =
     bottom: { style: "medium", color: { argb: "FFDF5C12" } }
   };
 });
+
 
 
 // Excel şablonundaki eski toplam satırını temizle
