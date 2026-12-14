@@ -1224,7 +1224,14 @@ function analyzeMonthlyExcel(workbook, fileName) {
   };
 }
 
+function bind(){
 
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.onclick=()=>go(b.dataset.page);
+  });
+
+  $("txType").addEventListener("change", updateTxMethodVisibility);
+  $("customerSearch")?.addEventListener("input", renderCustomers);
 
 function escapeExcelText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
