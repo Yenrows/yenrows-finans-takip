@@ -996,8 +996,9 @@ summarySheet.getCell(customerTotalRow, 10).value =
       total + Number(customer.balance || 0), 0
   );
 
-// Sistem toplamını turuncu renkle belirginleştir
-for (let col = 9; col <= 10; col++) {
+
+// Yalnızca sistem toplamı satırını renklendir
+[9, 10].forEach(col => {
   const cell = summarySheet.getCell(customerTotalRow, col);
 
   cell.fill = {
@@ -1007,16 +1008,17 @@ for (let col = 9; col <= 10; col++) {
   };
 
   cell.font = {
+    ...cell.font,
     bold: true,
-    color: { argb: "FFFFFFFF" },
-    size: 11
+    color: { argb: "FFFFFFFF" }
   };
 
-  cell.alignment = {
-    vertical: "middle",
-    horizontal: col === 10 ? "right" : "left"
+  cell.border = {
+    top: { style: "medium", color: { argb: "FFDF5C12" } },
+    bottom: { style: "medium", color: { argb: "FFDF5C12" } }
   };
-}
+});
+
 
 // Excel şablonundaki eski toplam satırını temizle
 const oldTotalRow = 24 + Math.max(0, customerList.length - 19);
