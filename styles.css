@@ -2413,3 +2413,54 @@ html body #transactionDialog .tx-footer-note {
   border-color: #f58a36;
   box-shadow: 0 0 0 3px rgba(245,138,54,.13);
 }
+
+/* GENEL BAKIŞ - YAZI BOYUTLARINI BÜYÜT */
+#dashboardPage {
+  font-size: 16px;
+}
+
+#dashboardPage .welcome-row h3 {
+  font-size: 25px;
+}
+
+#dashboardPage .welcome-row p,
+#dashboardPage .panel-head p {
+  font-size: 16px;
+}
+
+#dashboardPage .stat-card span {
+  font-size: 16px;
+}
+
+#dashboardPage .stat-card strong {
+  font-size: 27px;
+}
+
+#dashboardPage .stat-card small {
+  font-size: 14px;
+}
+
+#dashboardPage .panel-head h3 {
+  font-size: 21px;
+}
+
+#dashboardPage .panel-head button {
+  font-size: 15px;
+}
+
+#dashboardPage .legend {
+  font-size: 15px;
+}
+
+#dashboardPage table th,
+#dashboardPage table td {
+  font-size: 15px;
+}
+
+#dashboardPage .year-picker {
+  font-size: 16px;
+}
+
+#dashboardPage .year-picker select {
+  font-size: 16px;
+}
