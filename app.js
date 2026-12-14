@@ -252,7 +252,7 @@ async function loadCustomerMovements(customerId) {
       </td>
       <td>${esc(m.description || "-")}</td>
       <td class="right amount ${movementClass}">
-        ${fmt(m.amount)}
+        ${m.movement_type === "collection" ? "+ " : m.movement_type === "payment" ? "− " : ""}${fmt(m.amount)}
       </td>
     </tr>
   `;
