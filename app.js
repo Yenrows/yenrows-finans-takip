@@ -105,6 +105,7 @@ function renderTransactions() {
   `).join("") || emptyRow(7, "Bu filtrelerde kayıt bulunamadı");
 }
 
+
 function renderCustomers() {
   const totalReceivables = customers
     .filter(c => !c.is_closed && Number(c.balance || 0) > 0)
@@ -121,7 +122,15 @@ function renderCustomers() {
   $("customerPayables").textContent = fmt(totalPayables);
   $("customerOpenCount").textContent = openCount;
 
-  $("customerRows").innerHTML = customers.map(c => {
+  const search = ($("customerSearch")?.value || "")
+    .trim()
+    .toLocaleLowerCase("tr-TR");
+
+  const filteredCustomers = customers.filter(c =>
+    (c.name || "").toLocaleLowerCase("tr-TR").includes(search)
+  );
+
+  $("customerRows").innerHTML = filteredCustomers.map(c => {
     const balance = Number(c.balance || 0);
 
     let status = "Dengede";
@@ -148,7 +157,9 @@ function renderCustomers() {
         </td>
       </tr>
     `;
-  }).join("") || emptyRow(4, "Henüz cari eklenmedi");
+  }).join("") || emptyRow(4, search
+    ? "Aradığınız firmaya ait kayıt bulunamadı."
+    : "Henüz cari eklenmedi");
 }
 
 
@@ -1053,6 +1064,8 @@ function bind(){
 
   $("txType").addEventListener("change", updateTxMethodVisibility);
 
+$("customerSearch")?.addEventListener("input", renderCustomers);
+  
   document.querySelectorAll("[data-goto]").forEach(b=>{
     b.onclick=()=>go(b.dataset.goto);
   });
