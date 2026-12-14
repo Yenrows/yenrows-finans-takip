@@ -1430,35 +1430,43 @@ async function loadExcelArchive() {
       maximumFractionDigits: 2
     }) + " ₺";
 
-  list.innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead>
+ list.innerHTML = `
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Yıl</th>
+          <th>Ay</th>
+          <th>Dosya</th>
+          <th>Toplam Gelir</th>
+          <th>Toplam Gider</th>
+          <th>Bakiye</th>
+          <th>İçerik</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.map(item => `
           <tr>
-            <th>Yıl</th>
-            <th>Ay</th>
-            <th>Dosya</th>
-            <th>Toplam Gelir</th>
-            <th>Toplam Gider</th>
-            <th>Bakiye</th>
+            <td>${item.year}</td>
+            <td>${escapeExcelText(item.month)}</td>
+            <td>${escapeExcelText(item.file_name)}</td>
+            <td>${money(item.total_income)}</td>
+            <td>${money(item.total_expense)}</td>
+            <td>${money(item.balance)}</td>
+            <td>
+              <button
+                type="button"
+                class="primary"
+                data-excel-detail="${item.id}">
+                İçeriği Gör
+              </button>
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          ${data.map(item => `
-            <tr>
-              <td>${item.year}</td>
-              <td>${escapeExcelText(item.month)}</td>
-              <td>${escapeExcelText(item.file_name)}</td>
-              <td>${money(item.total_income)}</td>
-              <td>${money(item.total_expense)}</td>
-              <td>${money(item.balance)}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-}
+        `).join("")}
+      </tbody>
+    </table>
+  </div>
+`;
 window.loadExcelArchive = loadExcelArchive;
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
