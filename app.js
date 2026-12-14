@@ -912,26 +912,15 @@ $("filterSearch").oninput = renderTransactions;
       deleteTransaction(del.dataset.delete);
     }
 
-    const cd=e.target.closest("[data-customer-delete]");
-    if(cd && confirm("Cari hesap silinsin mi?")){
-      supabase
-        .from("customers")
-        .delete()
-        .eq("id",cd.dataset.customerDelete)
-        .then(async r=>{
-          if(r.error){
-            toast(r.error.message);
-          }else{
-            await loadAll();
-            toast("Cari silindi");
-          }
-        });
-    }
+    const detail = e.target.closest("[data-customer-detail]");
 
-  });
-
+if (detail) {
+  openCustomerDetail(detail.dataset.customerDetail);
 }
 
+});
+
+}
 
 async function start(){
   if(!validConfig()){
