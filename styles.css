@@ -2347,3 +2347,45 @@ html body #transactionDialog .tx-footer-note {
 .customer-history-section table tbody tr:hover {
   background: rgba(245, 138, 54, .07);
 }
+
+/* CARİ HAREKET ETİKETLERİ */
+.movement-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.movement-debit {
+  color: #16834b !important;
+}
+
+.movement-credit {
+  color: #d65b24 !important;
+}
+
+.movement-badge.movement-debit {
+  background: #e5f7ed;
+}
+
+.movement-badge.movement-credit {
+  background: #fff0e7;
+}
+
+.movement-badge.movement-opening {
+  background: #edf1f7;
+  color: #526174;
+}
+
+.movement-badge.movement-collection {
+  background: #e5f7ed;
+  color: #16834b;
+}
+
+.movement-badge.movement-payment {
+  background: #fff0e7;
+  color: #d65b24;
+}
