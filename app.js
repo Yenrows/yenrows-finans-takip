@@ -185,6 +185,10 @@ function renderReports() {
 function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td></tr>`}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
+ function updateTxMethodVisibility() {
+  const section = $("txMethodSection");
+  if (!section) return;
+
   section.style.display =
     $("txType").value === "income" ? "none" : "";
 }
