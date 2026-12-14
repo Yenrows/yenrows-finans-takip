@@ -1143,7 +1143,8 @@ async function saveCompanySettings(e){
   $("companyMessage").textContent="Şirket bilgileri kaydedildi.";
 }
 
-
+function analyzeMonthlyExcel(workbook, fileName) {
+  
 function bind(){
 
   document.querySelectorAll(".nav-item").forEach(b=>{
@@ -1155,7 +1156,7 @@ function bind(){
 $("customerSearch")?.addEventListener("input", renderCustomers);
 
  
-function analyzeMonthlyExcel(workbook, fileName) {
+
   const incomeSheet = workbook.getWorksheet("Aylık Gelir");
   const expenseSheet = workbook.getWorksheet("Aylık Giderler");
   const summarySheet = workbook.getWorksheet("Özet");
@@ -1280,7 +1281,9 @@ function renderExcelPreview(data) {
           <tbody>${renderRows(data.income)}</tbody>
         </table>
       </div>
-      <p><strong>Toplam Gelir: ${money(data.totalIncome)}</strong></p>
+      <div style="margin-top:12px; padding:12px; background:#fff3e8; border-radius:8px; text-align:right; color:#b94e0b; font-size:16px;">
+  <strong>TOPLAM GELİR: ${money(data.totalIncome)}</strong>
+</div>
     </div>
 
     <div class="panel">
@@ -1293,7 +1296,9 @@ function renderExcelPreview(data) {
           <tbody>${renderRows(data.expenses)}</tbody>
         </table>
       </div>
-      <p><strong>Toplam Gider: ${money(data.totalExpense)}</strong></p>
+      <div style="margin-top:12px; padding:12px; background:#fff3e8; border-radius:8px; text-align:right; color:#b94e0b; font-size:16px;">
+  <strong>TOPLAM GİDER: ${money(data.totalExpense)}</strong>
+</div>
     </div>
 
     <div class="panel">
