@@ -485,8 +485,67 @@ function openNewTransaction(){ $("transactionForm").reset();$("transactionId").v
 async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$("transactionId").value=t.id;$("transactionDialogTitle").textContent="Kaydı düzenle";$("txType").value=t.type;fillCategories(t.type,t.category);$("txDate").value=t.date;$("txMethod").value=t.payment_method||"Diğer";$("txAmount").value=t.amount;$("txDescription").value=t.description||"";fillCustomerOptions(t.customer_id||"");$("transactionDialog").showModal()}
 async function saveTransaction(e){e.preventDefault();const id=$("transactionId").value;const data={type:$("txType").value,date:$("txDate").value,category:$("txCategory").value,payment_method:$("txMethod").value,amount:Number($("txAmount").value),description:$("txDescription").value.trim()||null,customer_id:$("txCustomer").value||null,created_by:currentUser.id};const q=id?supabase.from("transactions").update(data).eq("id",id):supabase.from("transactions").insert(data);const {error}=await q;if(error){setMessage("transactionMessage",error.message,"error");return} $("transactionDialog").close();await loadAll();toast("Kayıt kaydedildi")}
 async function deleteTransaction(id){if(!confirm("Bu finans kaydı silinsin mi?"))return;const {error}=await supabase.from("transactions").delete().eq("id",id);if(error)return toast(error.message);await loadAll();toast("Kayıt silindi")}
-async function addCustomer(e){e.preventDefault();const name=$("customerName").value.trim();if(!name)return;const {error}=await supabase.from("customers").insert({name,balance:0,created_by:currentUser.id});if(error)return toast(error.message);$("customerDialog").close();$("customerForm").reset();await loadAll();toast("Cari eklendi")}
-async function saveSettings(e){e.preventDefault();const y=Number($("settingsYear").value);const data={year:y,opening_balance:Number($("openingBalance").value||0),assets:Number($("assetsInput").value||0),liabilities:Number($("liabilitiesInput").value||0),updated_by:currentUser.id};const {error}=await supabase.from("year_settings").upsert(data,{onConflict:"year"});if(error)return toast(error.message);if(y===activeYear())settings=data;await loadAll();toast("Yıl ayarları kaydedildi")}
+async function addCustomer(e) {
+  e.preventDefault();
+
+  const name = $("customerName").value.trim();
+  const openingBalance = Number($("customerOpeningBalance").value || 0);
+  const openingType = $("customerOpeningType").value;
+
+  if (!name) return;
+
+  if (!Number.isFinite(openingBalance) || openingBalance < 0) {
+    toast("Geçerli bir başlangıç tutarı girin.");
+    return;
+  }
+
+  const balance = openingType === "payable"
+    ? -openingBalance
+    : openingBalance;
+
+  const { data, error } = await supabase
+    .from("customers")
+    .insert({
+      name,
+      balance,
+      created_by: currentUser.id
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  if (openingBalance > 0) {
+    const { error: movementError } = await supabase
+      .from("customer_movements")
+      .insert({
+        customer_id: data.id,
+        movement_type: "opening",
+        amount: openingBalance,
+        description: openingType === "payable"
+          ? "Açılış bakiyesi - Borcumuz"
+          : "Açılış bakiyesi - Alacağımız",
+        movement_date: new Date().toLocaleDateString("en-CA"),
+        created_by: currentUser.id
+      });
+
+    if (movementError) {
+      toast("Cari oluşturuldu ancak açılış hareketi kaydedilemedi: " + movementError.message);
+      await loadAll();
+      return;
+    }
+  }
+
+  $("customerDialog").close();
+  $("customerForm").reset();
+
+  await loadAll();
+
+  toast("Cari hesap başarıyla oluşturuldu.");
+}async function saveSettings(e){e.preventDefault();const y=Number($("settingsYear").value);const data={year:y,opening_balance:Number($("openingBalance").value||0),assets:Number($("assetsInput").value||0),liabilities:Number($("liabilitiesInput").value||0),updated_by:currentUser.id};const {error}=await supabase.from("year_settings").upsert(data,{onConflict:"year"});if(error)return toast(error.message);if(y===activeYear())settings=data;await loadAll();toast("Yıl ayarları kaydedildi")}
 
 
 async function exportCSV() {
