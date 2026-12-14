@@ -2318,10 +2318,12 @@ html body #transactionDialog .tx-footer-note {
 
 .movement-collection {
   color: #15803d !important;
+  background: #dcfce7 !important;
 }
 
 .movement-payment {
-  color: #c2410c !important;
+  color: #dc2626 !important;
+  background: #fee2e2 !important;
 }
 
 .movement-opening {
