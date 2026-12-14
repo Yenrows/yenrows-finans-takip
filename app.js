@@ -627,11 +627,34 @@ async function addCustomer(e) {
 
   await loadAll();
 
-  toast("Cari hesap başarıyla oluşturuldu.");
+   toast("Cari hesap başarıyla oluşturuldu.");
 }
 
-}async function saveSettings(e){e.preventDefault();const y=Number($("settingsYear").value);const data={year:y,opening_balance:Number($("openingBalance").value||0),assets:Number($("assetsInput").value||0),liabilities:Number($("liabilitiesInput").value||0),updated_by:currentUser.id};const {error}=await supabase.from("year_settings").upsert(data,{onConflict:"year"});if(error)return toast(error.message);if(y===activeYear())settings=data;await loadAll();toast("Yıl ayarları kaydedildi")}
+async function saveSettings(e) {
+  e.preventDefault();
 
+  const y = Number($("settingsYear").value);
+
+  const data = {
+    year: y,
+    opening_balance: Number($("openingBalance").value || 0),
+    assets: Number($("assetsInput").value || 0),
+    liabilities: Number($("liabilitiesInput").value || 0),
+    updated_by: currentUser.id
+  };
+
+  const { error } = await supabase
+    .from("year_settings")
+    .upsert(data, { onConflict: "year" });
+
+  if (error) return toast(error.message);
+
+  if (y === activeYear()) settings = data;
+
+  await loadAll();
+
+  toast("Yıl ayarları kaydedildi");
+}
 
 async function exportCSV() {
   try {
