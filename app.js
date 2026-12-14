@@ -986,7 +986,7 @@ summarySheet.getCell(row, 10).value =
   Number(customer.balance || 0);
 });
 
-// Toplam
+// Sistem toplamı
 const customerTotalRow = 5 + customerList.length;
 
 summarySheet.getCell(customerTotalRow, 9).value = "Toplam";
@@ -995,6 +995,34 @@ summarySheet.getCell(customerTotalRow, 10).value =
     (total, customer) =>
       total + Number(customer.balance || 0), 0
   );
+
+// Sistem toplamını turuncu renkle belirginleştir
+for (let col = 9; col <= 10; col++) {
+  const cell = summarySheet.getCell(customerTotalRow, col);
+
+  cell.fill = {
+    type: "pattern",
+    pattern: "solid",
+    fgColor: { argb: "FFF58A36" }
+  };
+
+  cell.font = {
+    bold: true,
+    color: { argb: "FFFFFFFF" },
+    size: 11
+  };
+
+  cell.alignment = {
+    vertical: "middle",
+    horizontal: col === 10 ? "right" : "left"
+  };
+}
+
+// Excel şablonundaki eski toplam satırını temizle
+const oldTotalRow = 24 + Math.max(0, customerList.length - 19);
+
+summarySheet.getCell(oldTotalRow, 9).value = null;
+summarySheet.getCell(oldTotalRow, 10).value = null;
     workbook.calcProperties = {
       fullCalcOnLoad: true,
       forceFullCalc: true
