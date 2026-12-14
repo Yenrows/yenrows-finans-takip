@@ -185,27 +185,36 @@
     </article>
   </div>
 
-  <div class="panel customer-main-panel">
-    <div class="panel-head">
-      <div>
-        <h3>Cari Hesaplar</h3>
-        <p class="muted">Hesap bakiyeleri ve cari durumları</p>
-      </div>
+ 
+<div class="panel customer-main-panel">
+  <div class="panel-head customer-panel-head">
+    <div>
+      <h3>Cari Hesaplar</h3>
+      <p class="muted">Hesap bakiyeleri ve cari durumları</p>
     </div>
-    <div class="table-wrap">
-      <table class="customer-table">
-        <thead>
-          <tr>
-            <th>Cari Hesap</th>
-            <th>Hesap Durumu</th>
-            <th class="right">Güncel Bakiye</th>
-            <th class="right">İşlem</th>
-          </tr>
-        </thead>
-        <tbody id="customerRows"></tbody>
-      </table>
-    </div>
+
+    <input
+      type="search"
+      id="customerSearch"
+      placeholder="Firma adıyla ara..."
+      class="customer-search"
+    >
   </div>
+
+  <div class="table-wrap">
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th>Cari Hesap</th>
+          <th>Hesap Durumu</th>
+          <th class="right">Güncel Bakiye</th>
+          <th class="right">İşlem</th>
+        </tr>
+      </thead>
+      <tbody id="customerRows"></tbody>
+    </table>
+  </div>
+</div>
 
 </section>
 
