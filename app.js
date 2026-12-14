@@ -205,6 +205,7 @@ async function openCustomerDetail(customerId) {
 }
 
 
+
 async function loadCustomerMovements(customerId) {
   const rows = $("customerMovementRows");
 
@@ -229,36 +230,44 @@ async function loadCustomerMovements(customerId) {
 
   const movementNames = {
     opening: "Açılış Bakiyesi",
-    debit: "Borçlandırma",
-    credit: "Alacaklandırma",
+    debit: "Tutar Ekle",
+    credit: "Tutar Çıkar",
     collection: "Tahsilat",
     payment: "Ödeme"
   };
 
   rows.innerHTML = (data || []).map(m => {
-  const movementClass = {
-    collection: "movement-collection",
-    payment: "movement-payment",
-    opening: "movement-opening"
-  }[m.movement_type] || "";
+    const movementClass = {
+      debit: "movement-debit",
+      credit: "movement-credit",
+      collection: "movement-collection",
+      payment: "movement-payment",
+      opening: "movement-opening"
+    }[m.movement_type] || "";
 
-  return `
-    <tr>
-      <td>${new Date(m.movement_date + "T00:00:00").toLocaleDateString("tr-TR")}</td>
-      <td>
-        <span class="movement-badge ${movementClass}">
-          ${movementNames[m.movement_type] || m.movement_type}
-        </span>
-      </td>
-      <td>${esc(m.description || "-")}</td>
-      <td class="right amount ${movementClass}">
-        ${m.movement_type === "collection" ? "+ " : m.movement_type === "payment" ? "− " : ""}${fmt(m.amount)}
-      </td>
-    </tr>
-  `;
-}).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
-  
+    const sign = ["debit", "payment"].includes(m.movement_type)
+      ? "+ "
+      : ["credit", "collection"].includes(m.movement_type)
+        ? "− "
+        : "";
+
+    return `
+      <tr>
+        <td>${new Date(m.movement_date + "T00:00:00").toLocaleDateString("tr-TR")}</td>
+        <td>
+          <span class="movement-badge ${movementClass}">
+            ${movementNames[m.movement_type] || m.movement_type}
+          </span>
+        </td>
+        <td>${esc(m.description || "-")}</td>
+        <td class="right amount ${movementClass}">
+          ${sign}${fmt(m.amount)}
+        </td>
+      </tr>
+    `;
+  }).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
 }
+
 
 
 async function saveCustomerMovement(e) {
