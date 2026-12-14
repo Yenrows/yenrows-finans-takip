@@ -283,6 +283,14 @@
     </div>
 
     <div class="panel">
+  <h3>Cari Hesap Tanımları</h3>
+  <p class="muted">Çalıştığımız firmaları oluştur, bilgilerini düzenle ve cari hesaplarını yönet.</p>
+  <button class="secondary" type="button" id="customerDefinitionsBtn">
+    Firmaları Yönet
+  </button>
+</div>
+    
+    <div class="panel">
       <h3>Veri Yedekleme</h3>
       <p class="muted">Finans kayıtlarını yedekle veya geri yükle.</p>
       <div class="export-actions">
@@ -300,7 +308,36 @@
     </main>
   </div>
 
-  
+  <!-- CARİ HESAP TANIMLARI -->
+<dialog id="customerDefinitionsDialog">
+  <div class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">YENROWS · FİRMA YÖNETİMİ</p>
+        <h3>Cari Hesap Tanımları</h3>
+        <p class="muted">Çalıştığınız firmaları buradan oluşturun ve yönetin.</p>
+      </div>
+      <button type="button" class="icon-btn" data-close="customerDefinitionsDialog">×</button>
+    </div>
+
+    <form id="customerDefinitionForm">
+      <label>Firma Adı
+        <input id="customerDefinitionName" type="text" maxlength="120" required placeholder="Firma adını girin">
+      </label>
+
+      <div class="dialog-actions">
+        <button type="submit" class="primary">Firma Oluştur</button>
+      </div>
+    </form>
+
+    <div class="customer-definition-list">
+      <h4>Kayıtlı Firmalar</h4>
+      <div id="customerDefinitionRows">
+        Henüz firma bulunmuyor.
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="transactionDialog" class="tx-premium-dialog">
   <form id="transactionForm" method="dialog" class="dialog-form tx-premium">
