@@ -279,7 +279,10 @@ async function saveCustomerMovement(e) {
   }
 
   const button = $("customerMovementForm").querySelector('button[type="submit"]');
-  button.disabled = true;
+
+if (button.disabled) return;
+
+button.disabled = true;
 
   const { data, error } = await supabase.rpc("customer_add_movement", {
     p_customer_id: customerId,
