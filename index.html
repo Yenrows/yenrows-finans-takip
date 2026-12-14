@@ -201,20 +201,33 @@
     >
   </div>
 
-  <div class="table-wrap">
-    <table class="customer-table">
-      <thead>
-        <tr>
-          <th>Cari Hesap</th>
-          <th>Hesap Durumu</th>
-          <th class="right">Güncel Bakiye</th>
-          <th class="right">İşlem</th>
-        </tr>
-      </thead>
-      <tbody id="customerRows"></tbody>
-    </table>
-  </div>
+  
+<div class="customer-tabs">
+  <button type="button" class="customer-tab active" data-customer-tab="active">
+    Aktif Cariler
+    <span id="activeCustomerTabCount">0</span>
+  </button>
+
+  <button type="button" class="customer-tab" data-customer-tab="passive">
+    Pasif Cariler
+    <span id="passiveCustomerTabCount">0</span>
+  </button>
 </div>
+
+<div class="table-wrap">
+  <table class="customer-table">
+    <thead>
+      <tr>
+        <th>Cari Hesap</th>
+        <th>Hesap Durumu</th>
+        <th class="right">Güncel Bakiye</th>
+        <th class="right">İşlem</th>
+      </tr>
+    </thead>
+    <tbody id="customerRows"></tbody>
+  </table>
+</div>
+
 
 </section>
 
