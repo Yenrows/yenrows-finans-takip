@@ -104,7 +104,52 @@ function renderTransactions() {
     </tr>
   `).join("") || emptyRow(7, "Bu filtrelerde kayıt bulunamadı");
 }
-function renderCustomers(){$("customerRows").innerHTML=customers.map(c=>`<tr><td>${esc(c.name)}</td><td class="right amount">${fmt(c.balance||0)}</td><td class="right"><button class="mini-btn" data-customer-delete="${c.id}">Sil</button></td></tr>`).join("")||emptyRow(3,"Henüz cari eklenmedi");}
+
+function renderCustomers() {
+  const totalReceivables = customers
+    .filter(c => !c.is_closed && Number(c.balance || 0) > 0)
+    .reduce((sum, c) => sum + Number(c.balance || 0), 0);
+
+  const totalPayables = customers
+    .filter(c => !c.is_closed && Number(c.balance || 0) < 0)
+    .reduce((sum, c) => sum + Math.abs(Number(c.balance || 0)), 0);
+
+  const openCount = customers.filter(c => !c.is_closed).length;
+
+  $("customerCount").textContent = customers.length;
+  $("customerReceivables").textContent = fmt(totalReceivables);
+  $("customerPayables").textContent = fmt(totalPayables);
+  $("customerOpenCount").textContent = openCount;
+
+  $("customerRows").innerHTML = customers.map(c => {
+    const balance = Number(c.balance || 0);
+
+    let status = "Dengede";
+    let statusClass = "neutral";
+
+    if (c.is_closed) {
+      status = "Kapalı";
+      statusClass = "closed";
+    } else if (balance > 0) {
+      status = "Alacağımız var";
+      statusClass = "receivable";
+    } else if (balance < 0) {
+      status = "Borcumuz var";
+      statusClass = "payable";
+    }
+
+    return `
+      <tr>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td><span class="customer-status ${statusClass}">${status}</span></td>
+        <td class="right amount">${fmt(Math.abs(balance))}</td>
+        <td class="right">
+          <button class="mini-btn" data-customer-delete="${c.id}">Sil</button>
+        </td>
+      </tr>
+    `;
+  }).join("") || emptyRow(4, "Henüz cari eklenmedi");
+}
 
 function renderReports() {
   const y = Number($("reportYear").value || yearNow);
