@@ -1155,6 +1155,18 @@ function analyzeMonthlyExcel(workbook, fileName) {
   const incomeSheet = workbook.getWorksheet("Aylık Gelir");
   const expenseSheet = workbook.getWorksheet("Aylık Giderler");
   const summarySheet = workbook.getWorksheet("Özet");
+  console.log("ÖZET 6. SATIR KONTROLÜ:");
+
+[2, 3, 4].forEach(col => {
+  const cell = summarySheet.getCell(6, col);
+
+  console.log({
+    hücre: cell.address,
+    değer: cell.value,
+    görünen: cell.text,
+    sonuç: cell.result
+  });
+});
 
   if (!incomeSheet || !expenseSheet || !summarySheet) {
     throw new Error(
