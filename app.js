@@ -960,8 +960,7 @@ async function exportCSV() {
 
     // Sadece açık ve bize borcu olan cariler
 const customerList = (customers || []).filter(customer =>
-  !customer.is_closed &&
-  Number(customer.balance || 0) > 0
+  !customer.is_closed
 );
 
 // Eski cari listesini temizle
