@@ -152,9 +152,62 @@
       </section>
 
       <section id="customersPage" class="page hidden">
-        <div class="toolbar"><div><h3>Cari hesaplar</h3><p class="muted">Müşteri ve iş ortaklarının cari bakiyelerini takip edin.</p></div><button class="primary" id="addCustomerBtn">+ Cari ekle</button></div>
-        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Cari adı</th><th class="right">Bakiye (₺)</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
-      </section>
+
+  <div class="toolbar">
+    <div>
+      <span class="tx-brand">YENROWS · FİNANS YÖNETİMİ</span>
+      <h3>Cari Hesap Merkezi</h3>
+      <p class="muted">Müşteri bakiyelerini, alacaklarını ve borçlarını tek merkezden yönetin.</p>
+    </div>
+    <button class="primary" id="addCustomerBtn">+ Yeni Cari Hesap</button>
+  </div>
+
+  <div class="stats-grid compact customer-stats">
+    <article class="stat-card">
+      <span>Toplam Cari Hesap</span>
+      <strong id="customerCount">0</strong>
+      <small>Kayıtlı müşteri ve iş ortakları</small>
+    </article>
+    <article class="stat-card">
+      <span>Toplam Alacağımız</span>
+      <strong id="customerReceivables">₺0,00</strong>
+      <small>Bizim tahsil edeceğimiz tutar</small>
+    </article>
+    <article class="stat-card">
+      <span>Toplam Borcumuz</span>
+      <strong id="customerPayables">₺0,00</strong>
+      <small>Bizim ödeyeceğimiz tutar</small>
+    </article>
+    <article class="stat-card">
+      <span>Açık Cari Hesap</span>
+      <strong id="customerOpenCount">0</strong>
+      <small>İşlemleri devam eden hesaplar</small>
+    </article>
+  </div>
+
+  <div class="panel customer-main-panel">
+    <div class="panel-head">
+      <div>
+        <h3>Cari Hesaplar</h3>
+        <p class="muted">Hesap bakiyeleri ve cari durumları</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="customer-table">
+        <thead>
+          <tr>
+            <th>Cari Hesap</th>
+            <th>Hesap Durumu</th>
+            <th class="right">Güncel Bakiye</th>
+            <th class="right">İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="customerRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
 
       <section id="reportsPage" class="page hidden">
 
