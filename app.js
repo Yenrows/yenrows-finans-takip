@@ -1155,33 +1155,60 @@ function bind(){
 $("customerSearch")?.addEventListener("input", renderCustomers);
 
  
-$("excelImportFile")?.addEventListener("change", async (event) => {
-  const file = event.target.files?.[0];
 
-  if (!file) return;
-
-  console.log("Seçilen Excel:", file.name);
-  console.log("Dosya boyutu:", file.size);
-
-  const workbook = new ExcelJS.Workbook();
-
-  try {
-    const buffer = await file.arrayBuffer();
-    await workbook.xlsx.load(buffer);
-
-    console.log("Excel sayfaları:");
-
-    workbook.worksheets.forEach(sheet => {
-      console.log(sheet.name, "Satır:", sheet.rowCount);
-    });
-
-    alert("Excel dosyası başarıyla okundu. Sayfa sayısı: " + workbook.worksheets.length);
-
-  } catch (error) {
-    console.error("Excel okuma hatası:", error);
-    alert("Excel dosyası okunamadı: " + error.message);
+const readExcelFiles = async (files, uploadType) => {
+  if (!window.ExcelJS) {
+    alert("Excel kütüphanesi yüklenemedi.");
+    return;
   }
+
+  if (!files || !files.length) return;
+
+  let successCount = 0;
+
+  for (const file of files) {
+    const workbook = new ExcelJS.Workbook();
+
+    try {
+      const buffer = await file.arrayBuffer();
+      await workbook.xlsx.load(buffer);
+
+      console.log("Yükleme türü:", uploadType);
+      console.log("Dosya:", file.name);
+      console.log("Dosya boyutu:", file.size);
+      console.log("Excel sayfaları:");
+
+      workbook.worksheets.forEach(sheet => {
+        console.log(
+          sheet.name,
+          "Satır:", sheet.rowCount,
+          "Sütun:", sheet.columnCount
+        );
+      });
+
+      successCount++;
+
+    } catch (error) {
+      console.error("Excel okuma hatası:", file.name, error);
+      alert(file.name + " okunamadı: " + error.message);
+    }
+  }
+
+  alert(successCount + " / " + files.length + " Excel dosyası başarıyla okundu.");
+};
+
+// Aylık dosyalar
+$("excelImportFile")?.addEventListener("change", async (event) => {
+  await readExcelFiles(event.target.files, "Aylık");
+  event.target.value = "";
 });
+
+// Yıllık dosya
+$("excelImportAnnualFile")?.addEventListener("change", async (event) => {
+  await readExcelFiles(event.target.files, "Yıllık");
+  event.target.value = "";
+});
+
 
   
   document.querySelectorAll("[data-goto]").forEach(b=>{
