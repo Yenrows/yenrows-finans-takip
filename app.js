@@ -151,6 +151,147 @@ function renderCustomers() {
   }).join("") || emptyRow(4, "Henüz cari eklenmedi");
 }
 
+
+async function openCustomerDetail(customerId) {
+  const customer = customers.find(c => c.id === customerId);
+
+  if (!customer) {
+    toast("Cari hesap bulunamadı.");
+    return;
+  }
+
+  const dialog = $("customerDetailDialog");
+  dialog.dataset.customerId = customerId;
+
+  $("customerDetailName").textContent = customer.name;
+
+  const balance = Number(customer.balance || 0);
+
+  $("customerDetailBalance").textContent = fmt(Math.abs(balance));
+
+  const status = $("customerDetailStatus");
+
+  if (customer.is_closed) {
+    status.textContent = "Kapalı Cari";
+  } else if (balance > 0) {
+    status.textContent = "Alacağımız var";
+  } else if (balance < 0) {
+    status.textContent = "Borcumuz var";
+  } else {
+    status.textContent = "Dengede";
+  }
+
+  $("customerMovementForm").reset();
+
+  const today = new Date();
+  const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
+
+  $("customerMovementDate").value = localDate;
+
+  const canEdit = allowed("customers_edit");
+
+  $("customerMovementForm").style.display =
+    canEdit && !customer.is_closed ? "" : "none";
+
+  $("customerMovementMessage").textContent =
+    customer.is_closed ? "Bu cari hesap kapalı olduğu için yeni hareket eklenemez." :
+    !canEdit ? "Cari hareket ekleme yetkiniz bulunmuyor." : "";
+
+  dialog.showModal();
+
+  await loadCustomerMovements(customerId);
+}
+
+
+async function loadCustomerMovements(customerId) {
+  const rows = $("customerMovementRows");
+
+  rows.innerHTML = `
+    <tr><td colspan="4">Hareketler yükleniyor...</td></tr>
+  `;
+
+  const { data, error } = await supabase
+    .from("customer_movements")
+    .select("*")
+    .eq("customer_id", customerId)
+    .order("movement_date", { ascending: false })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    rows.innerHTML = `
+      <tr><td colspan="4">Hareketler yüklenemedi.</td></tr>
+    `;
+    toast(error.message);
+    return;
+  }
+
+  const movementNames = {
+    opening: "Açılış Bakiyesi",
+    debit: "Borçlandırma",
+    credit: "Alacaklandırma",
+    collection: "Tahsilat",
+    payment: "Ödeme"
+  };
+
+  rows.innerHTML = (data || []).map(m => `
+    <tr>
+      <td>${new Date(m.movement_date + "T00:00:00").toLocaleDateString("tr-TR")}</td>
+      <td>${movementNames[m.movement_type] || m.movement_type}</td>
+      <td>${esc(m.description || "-")}</td>
+      <td class="right amount">${fmt(m.amount)}</td>
+    </tr>
+  `).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
+}
+
+
+async function saveCustomerMovement(e) {
+  e.preventDefault();
+
+  const customerId = $("customerDetailDialog").dataset.customerId;
+
+  if (!customerId) {
+    toast("Cari hesap seçilmedi.");
+    return;
+  }
+
+  const amount = Number($("customerMovementAmount").value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    toast("Geçerli bir tutar girin.");
+    return;
+  }
+
+  const button = $("customerMovementForm").querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  const { data, error } = await supabase.rpc("customer_add_movement", {
+    p_customer_id: customerId,
+    p_movement_type: $("customerMovementType").value,
+    p_amount: amount,
+    p_description: $("customerMovementDescription").value.trim() || null,
+    p_movement_date: $("customerMovementDate").value
+  });
+
+  button.disabled = false;
+
+  if (error) {
+    $("customerMovementMessage").textContent = error.message;
+    toast(error.message);
+    return;
+  }
+
+  $("customerMovementForm").reset();
+
+  await loadAll();
+
+  await openCustomerDetail(customerId);
+
+  toast("Cari hareket kaydedildi.");
+}
+
+
 function renderReports() {
   const y = Number($("reportYear").value || yearNow);
   const selectedMonth = $("reportMonth")?.value || "all";
@@ -847,7 +988,7 @@ document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
   };
 
   $("customerForm").onsubmit=addCustomer;
-
+$("customerMovementForm").onsubmit = saveCustomerMovement;
   // Yıl ve filtreler
   $("dashboardYear").onchange=async()=>{
     const {data,error}=await supabase
