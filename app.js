@@ -737,6 +737,11 @@ async function exportCSV() {
 
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(buffer);
+    const summary = workbook.getWorksheet("Özet");
+
+for (let r = 1; r <= 7; r++) {
+  console.log("ÖZET SATIR " + r, summary.getRow(r).values);
+}
 
     const incomeSheet = workbook.getWorksheet("Aylık Gelir-Gider");
     const summarySheet = workbook.getWorksheet("Yıllık Özet");
