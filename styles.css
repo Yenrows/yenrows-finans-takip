@@ -2300,3 +2300,6 @@ html body #transactionDialog .tx-footer-note {
   -webkit-text-fill-color: #ff8a32 !important;
   caret-color: #ff8a32 !important;
 }
+#txMethodSection[style*="display: none"] {
+  display: none !important;
+}
