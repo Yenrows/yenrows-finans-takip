@@ -2303,3 +2303,47 @@ html body #transactionDialog .tx-footer-note {
 #txMethodSection[style*="display: none"] {
   display: none !important;
 }
+/* CARİ HAREKET ROZETLERİ */
+
+.movement-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.movement-collection {
+  color: #15803d !important;
+}
+
+.movement-payment {
+  color: #c2410c !important;
+}
+
+.movement-opening {
+  color: #1d4ed8 !important;
+}
+
+.movement-badge.movement-collection {
+  background: #dcfce7;
+}
+
+.movement-badge.movement-payment {
+  background: #ffedd5;
+}
+
+.movement-badge.movement-opening {
+  background: #dbeafe;
+}
+
+.customer-history-section table tbody tr {
+  transition: background .2s ease;
+}
+
+.customer-history-section table tbody tr:hover {
+  background: rgba(245, 138, 54, .07);
+}
