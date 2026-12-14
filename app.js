@@ -1154,7 +1154,8 @@ function bind(){
 
 $("customerSearch")?.addEventListener("input", renderCustomers);
 
-  $("excelImportFile")?.addEventListener("change", async (event) => {
+ 
+$("excelImportFile")?.addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
 
   if (!file) return;
@@ -1181,6 +1182,7 @@ $("customerSearch")?.addEventListener("input", renderCustomers);
     alert("Excel dosyası okunamadı: " + error.message);
   }
 });
+
   
   document.querySelectorAll("[data-goto]").forEach(b=>{
     b.onclick=()=>go(b.dataset.goto);
