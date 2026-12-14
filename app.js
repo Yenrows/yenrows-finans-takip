@@ -1144,16 +1144,6 @@ async function saveCompanySettings(e){
 }
 
 function analyzeMonthlyExcel(workbook, fileName) {
-  
-function bind(){
-
-  document.querySelectorAll(".nav-item").forEach(b=>{
-    b.onclick=()=>go(b.dataset.page);
-  });
-
-  $("txType").addEventListener("change", updateTxMethodVisibility);
-
-$("customerSearch")?.addEventListener("input", renderCustomers);
 
  
 
