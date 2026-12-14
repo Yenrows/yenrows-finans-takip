@@ -1281,7 +1281,7 @@ function renderExcelPreview(data) {
     <h4>${escapeExcelText(data.fileName)}</h4>
 
     <p><strong>Ay:</strong> ${escapeExcelText(data.month || "Bulunamadı")}</p>
-    <p><strong>Yıl:</strong> Henüz tespit edilmedi</p>
+    <p><strong>Yıl:</strong> ${escapeExcelText(data.year || "Belirtilmedi")}</p>
 
     <div class="panel">
       <h4>Gelirler</h4>
