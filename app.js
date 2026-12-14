@@ -1358,6 +1358,8 @@ const readExcelFiles = async (files, uploadType) => {
 
       if (uploadType === "Aylık") {
         const analysis = analyzeMonthlyExcel(workbook, file.name);
+
+analysis.year = Number($("excelImportYear")?.value || new Date().getFullYear());
         console.log("Excel analiz sonucu:", analysis);
         console.log("TOPLAM GELİR:", analysis.totalIncome);
 console.log("TOPLAM GİDER:", analysis.totalExpense);
