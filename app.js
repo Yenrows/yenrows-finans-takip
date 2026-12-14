@@ -210,6 +210,7 @@ function updateTxMethodVisibility() {
   }
 
   updateTxTypeVisual();
+  updateTxMethodVisibility();
   renderTxCategoryCards();
 }
 
