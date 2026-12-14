@@ -516,6 +516,7 @@ if (!search) {
     button.addEventListener("click", () => {
       $("txCategory").value = button.dataset.txCategory;
       $("txCategorySearch").value = button.dataset.txCategory;
+      $("customerSearch")?.addEventListener("input", renderCustomers);
       renderTxCategoryCards();
     });
   });
