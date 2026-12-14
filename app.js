@@ -986,12 +986,13 @@ summarySheet.getCell(row, 10).value =
   Number(customer.balance || 0);
 });
 
-// Cari listesindeki normal satırların dolgu rengini kaldır
+// Cari listesindeki normal satırları beyaz yap
 for (let row = 5; row < customerTotalRow; row++) {
   for (let col = 9; col <= 10; col++) {
     summarySheet.getCell(row, col).fill = {
       type: "pattern",
-      pattern: "none"
+      pattern: "solid",
+      fgColor: { argb: "FFFFFFFF" }
     };
   }
 }
