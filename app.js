@@ -1468,6 +1468,14 @@ async function loadExcelArchive() {
   </div>
 `;
 window.loadExcelArchive = loadExcelArchive;
+ document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-excel-detail]");
+  if (!button) return;
+
+  const itemId = button.dataset.excelDetail;
+
+  openExcelArchiveDetail(itemId);
+});
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
     alert("Excel kütüphanesi yüklenemedi.");
