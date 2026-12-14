@@ -228,6 +228,11 @@ function renderTxCategoryCards() {
     .trim()
     .toLocaleLowerCase("tr-TR");
 
+if (!search) {
+  wrap.innerHTML = "";
+  return;
+}
+  
   if (!categories.length) {
     wrap.innerHTML = '<p class="tx-no-category">Bu işlem türü için henüz kategori eklenmemiş.</p>';
     return;
