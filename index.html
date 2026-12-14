@@ -271,6 +271,50 @@
         <div class="panel"><div class="panel-head"><h3>Aylık özet</h3><div class="export-actions"><button class="secondary" id="csvBtn">Excel'e Aktar</button><button class="secondary" id="printBtn">PDF / Yazdır</button></div></div><div class="table-wrap"><table><thead><tr><th>Ay</th><th class="right">Gelir</th><th class="right">Gider</th><th class="right">Kalan</th></tr></thead><tbody id="reportRows"></tbody><tfoot id="reportFoot"></tfoot></table></div></div>
       </section>
 
+
+<section id="excel-importPage" class="page hidden">
+
+  <div class="toolbar">
+    <div>
+      <h3>Excel Aktarım Merkezi</h3>
+      <p class="muted">
+        Yıllık Excel dosyalarını yükle, analiz et ve ayrı arşivinde sakla.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Yeni Excel Dosyası Yükle</h3>
+    </div>
+
+    <p class="muted">
+      Yenrows bilanço şablonunu veya farklı firmalara ait Excel dosyalarını seçebilirsin.
+    </p>
+
+    <div class="excel-upload-area">
+      <input
+        type="file"
+        id="excelImportFile"
+        accept=".xlsx,.xls"
+      />
+      <p class="muted">
+        Desteklenen dosyalar: XLSX ve XLS
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Yüklenen Excel Dosyaları</h3>
+    </div>
+
+    <div id="excelImportList">
+      <p class="muted">Henüz Excel dosyası yüklenmedi.</p>
+    </div>
+  </div>
+
+</section>
      
 <section id="settingsPage" class="page hidden">
   <div class="toolbar">
