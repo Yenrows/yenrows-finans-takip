@@ -2622,3 +2622,178 @@ dialog table td {
 #appView .topbar .eyebrow {
   font-size: 14px;
 }
+
+/* =========================================
+   YENROWS - YENİ CARİ HESAP
+   LACİVERT KURUMSAL TASARIM
+========================================= */
+
+html body dialog#customerDialog {
+  width: min(500px, calc(100% - 28px));
+  max-width: 500px;
+  max-height: 92vh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d5dee8;
+  border-radius: 6px;
+  background: #edf2f7;
+  box-shadow: 0 20px 60px rgba(10, 25, 43, .28);
+}
+
+html body dialog#customerDialog::backdrop {
+  background: rgba(10, 25, 43, .68);
+  backdrop-filter: blur(3px);
+}
+
+#customerDialog .dialog-form {
+  padding: 0;
+  background: #edf2f7;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#customerDialog .dialog-head {
+  padding: 25px;
+  margin: 0;
+  background: linear-gradient(120deg, #183653, #10243a);
+  border-bottom: 4px solid #c49a50;
+  color: #fff;
+  align-items: flex-start;
+}
+
+#customerDialog .dialog-head .eyebrow {
+  color: #d9c49c;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+#customerDialog .dialog-head h3 {
+  color: #fff;
+  font-size: 24px;
+  margin: 10px 0 0;
+}
+
+#customerDialog .dialog-head .icon-btn {
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  border-radius: 3px;
+}
+
+#customerDialog .dialog-head .icon-btn:hover {
+  background: #ffffff20;
+}
+
+#customerDialog > form > label {
+  display: block;
+  margin: 20px 20px 8px;
+  color: #26394e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#customerDialog input,
+#customerDialog select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  color: #10243a;
+  font-size: 14px;
+  outline: none;
+}
+
+#customerDialog input:focus,
+#customerDialog select:focus {
+  border-color: #183653;
+  box-shadow: 0 0 0 2px rgba(24, 54, 83, .13);
+}
+
+#customerDialog .customer-opening-box {
+  margin: 22px 20px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 5px;
+}
+
+#customerDialog .customer-opening-box h4 {
+  color: #10243a;
+  font-size: 16px;
+  margin: 0 0 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+#customerDialog .customer-opening-box p {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+#customerDialog .customer-opening-box label {
+  display: block;
+  margin-top: 15px;
+  color: #26394e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#customerDialog .customer-opening-box input,
+#customerDialog .customer-opening-box select {
+  margin-top: 7px;
+}
+
+#customerDialog .dialog-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 22px;
+  margin: 0;
+}
+
+#customerDialog .dialog-actions button {
+  min-height: 46px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+#customerDialog .dialog-actions .primary {
+  background: #10243a;
+  border: 1px solid #183653;
+  color: #fff;
+}
+
+#customerDialog .dialog-actions .primary:hover {
+  background: #244967;
+}
+
+#customerDialog .dialog-actions .secondary {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: #10243a;
+}
+
+@media (max-width: 480px) {
+  #customerDialog .dialog-head {
+    padding: 20px;
+  }
+
+  #customerDialog .customer-opening-box {
+    margin: 18px 14px;
+    padding: 16px;
+  }
+
+  #customerDialog > form > label {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  #customerDialog .dialog-actions {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
