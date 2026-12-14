@@ -2819,3 +2819,70 @@ html body dialog#customerDialog::backdrop {
   color: #dc2626 !important;
   background: #fee2e2 !important;
 }
+
+/* YENROWS - CARİ HESAP SEKME TASARIMI */
+.customer-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #d5dee8;
+  margin: 0 0 16px;
+  padding: 0 2px;
+}
+
+.customer-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 5px 5px 0 0;
+  transition: .2s;
+}
+
+.customer-tab span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+}
+
+.customer-tab.active {
+  color: #10243a;
+  background: #fff;
+  border-bottom-color: #c49a50;
+}
+
+.customer-tab.active span {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.customer-tab:hover:not(.active) {
+  color: #183653;
+  background: #f8fafc;
+}
+
+@media (max-width: 520px) {
+  .customer-tabs {
+    gap: 2px;
+  }
+
+  .customer-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+}
