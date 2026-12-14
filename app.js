@@ -993,9 +993,10 @@ async function exportCSV() {
       summarySheet.getCell(row, 11).value = null;
     }
 
-    // Sadece açık ve bize borcu olan cariler
+    // Sadece aktif ve bakiyesi sıfır olmayan cariler
 const customerList = (customers || []).filter(customer =>
-  !customer.is_closed
+  !customer.is_closed &&
+  Number(customer.balance || 0) !== 0
 );
 
 // Eski cari listesini temizle
