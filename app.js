@@ -1009,6 +1009,11 @@ summarySheet.getCell(customerTotalRow, 10).value =
       total + Number(customer.balance || 0), 0
   );
 
+// Cari toplamını yıl sonu karşılaştırmasına ekle
+summarySheet.getCell("B14").value = {
+  formula: `SUM(J${customerTotalRow},B9)`
+};
+    
 // Sistem toplamını beyaz arka plan ve siyah kalın yazıyla göster
 [9, 10].forEach(col => {
   const cell = summarySheet.getCell(customerTotalRow, col);
