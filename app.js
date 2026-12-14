@@ -76,7 +76,7 @@ function go(page){
   if(page==="customers") renderCustomers();
   if(page==="reports") renderReports();
   if(page==="transactions") renderTransactions();
-  if(page==="excel-import") loadExcelArchive();
+  if(page==="excel-import") window.loadExcelArchive?.();
 }function yearTransactions(y){return transactions.filter(t=>Number(t.date.slice(0,4))===Number(y))}
 function sums(y){const list=yearTransactions(y);const income=list.filter(t=>t.type==="income").reduce((a,t)=>a+Number(t.amount),0);const expense=list.filter(t=>t.type==="expense").reduce((a,t)=>a+Number(t.amount),0);return {income,expense,net:income-expense,list}}
 async function loadAll(){const [tx,cus,set]=await Promise.all([
@@ -1459,7 +1459,7 @@ async function loadExcelArchive() {
     </div>
   `;
 }
-
+window.loadExcelArchive = loadExcelArchive;
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
     alert("Excel kütüphanesi yüklenemedi.");
