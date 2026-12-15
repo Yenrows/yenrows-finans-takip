@@ -1895,9 +1895,9 @@ async function start(){
     showLogin();
   }
 }
-
+console.log("YENROWS: START ÇAĞRILMADAN ÖNCE");
 start();
-
+console.log("YENROWS: START ÇAĞRILDI");
 // Sayfa açılışında oturum yoksa giriş ekranını göster
 window.addEventListener("DOMContentLoaded", () => {
   const login = document.getElementById("loginView");
