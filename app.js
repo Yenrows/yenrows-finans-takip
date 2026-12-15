@@ -1362,7 +1362,11 @@ const totalIncome = Number(annualSheet.getCell("B5").value || 0);
 const totalExpense = Number(annualSheet.getCell("B6").value || 0);
 const netBalance = Number(annualSheet.getCell("B7").value || 0);
 
+
 // Excel dosyasını tutarlarıyla birlikte yıllık arşive kaydet
+console.log("ARŞİV ÖNCESİ GELİR:", totalIncome);
+console.log("ARŞİV ÖNCESİ GİDER:", totalExpense);
+console.log("ARŞİV ÖNCESİ NET:", netBalance);
 await saveAnnualExcelArchive(
   excelBlob,
   fileName,
