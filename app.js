@@ -2173,7 +2173,8 @@ $("excelImportFile")?.addEventListener("change", async (event) => {
   event.target.value = "";
 });
 
-// Yıllık Excel dosyasını oku ve arşive kaydet
+
+// Yıllık Excel dosyasını oku ve tutarlarıyla arşive kaydet
 $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
 
@@ -2192,23 +2193,54 @@ $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
       throw new Error("Excel kütüphanesi yüklenemedi.");
     }
 
-    // Excel dosyasını doğrula
+    // Excel dosyasını oku
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(await file.arrayBuffer());
 
-    // Orijinal dosyayı yıllık arşive kaydet
+    // Yıllık özet sayfasını bul
+    const sheet = workbook.getWorksheet("Yıllık Özet");
+
+    if (!sheet) {
+      throw new Error("Yıllık Özet sayfası bulunamadı.");
+    }
+
+    // Excel hücrelerinden tutarları oku
+    const getAmount = (cell) => {
+      const value = cell.value;
+
+      if (value && typeof value === "object" && "result" in value) {
+        return Number(value.result || 0);
+      }
+
+      return Number(value || 0);
+    };
+
+    const totalIncome = getAmount(sheet.getCell("B5"));
+    const totalExpense = getAmount(sheet.getCell("B6"));
+    const netBalance = getAmount(sheet.getCell("B7"));
+
+    console.log("ARŞİVE KAYDEDİLECEK GELİR:", totalIncome);
+    console.log("ARŞİVE KAYDEDİLECEK GİDER:", totalExpense);
+    console.log("ARŞİVE KAYDEDİLECEK NET:", netBalance);
+
+    // Tutarlarıyla birlikte yıllık arşive kaydet
     await saveAnnualExcelArchive(
       file,
       file.name,
       year,
       "all",
-      "all"
+      "all",
+      {
+        totalIncome,
+        totalExpense,
+        netBalance
+      }
     );
 
     // Arşiv listesini yenile
     await loadAnnualExcelArchive();
 
-    toast(year + " yıllık Excel dosyası arşive kaydedildi.");
+    toast(year + " yıllık Excel dosyası tutarlarıyla arşive kaydedildi.");
 
   } catch (error) {
     console.error("Yıllık Excel aktarım hatası:", error);
@@ -2218,6 +2250,7 @@ $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
     event.target.value = "";
   }
 });
+
 
 
 
