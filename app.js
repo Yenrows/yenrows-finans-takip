@@ -2056,10 +2056,50 @@ $("excelImportFile")?.addEventListener("change", async (event) => {
   event.target.value = "";
 });
 
-// Yıllık dosya
+// Yıllık Excel dosyasını oku ve arşive kaydet
 $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
-  await readExcelFiles(event.target.files, "Yıllık");
-  event.target.value = "";
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  try {
+    const match = file.name.match(/20\d{2}/);
+
+    if (!match) {
+      throw new Error("Dosya adında 2026 gibi bir yıl bulunamadı.");
+    }
+
+    const year = Number(match[0]);
+
+    if (!window.ExcelJS) {
+      throw new Error("Excel kütüphanesi yüklenemedi.");
+    }
+
+    // Excel dosyasını doğrula
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(await file.arrayBuffer());
+
+    // Orijinal dosyayı yıllık arşive kaydet
+    await saveAnnualExcelArchive(
+      file,
+      file.name,
+      year,
+      "all",
+      "all"
+    );
+
+    // Arşiv listesini yenile
+    await loadAnnualExcelArchive();
+
+    toast(year + " yıllık Excel dosyası arşive kaydedildi.");
+
+  } catch (error) {
+    console.error("Yıllık Excel aktarım hatası:", error);
+    alert("Aktarım başarısız: " + error.message);
+
+  } finally {
+    event.target.value = "";
+  }
 });
 
 
