@@ -1,3 +1,6 @@
+window.onerror = function(message, source, line, column) {
+  alert("YENROWS HATASI:\n" + message + "\nSatır: " + line);
+};
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 console.log("YENROWS DOSYASI ÇALIŞMAYA BAŞLADI");
 
