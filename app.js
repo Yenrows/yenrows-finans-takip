@@ -781,6 +781,97 @@ async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFil
   return true;
 }
 
+async function loadAnnualExcelArchive() {
+  const list = $("yenrowsAnnualArchiveList");
+  if (!list) return;
+
+  list.innerHTML = `
+    <div class="yenrows-annual-empty">
+      <div>⏳</div>
+      <h3>Arşiv yükleniyor...</h3>
+      <p>Yıllık Excel dosyaları getiriliyor.</p>
+    </div>
+  `;
+
+  try {
+    const { data, error } = await supabase
+      .from("excel_annual_archive")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = `
+        <div class="yenrows-annual-empty">
+          <div>📁</div>
+          <h3>Henüz yıllık rapor yok</h3>
+          <p>Oluşturduğun yıllık Excel raporları burada listelenecek.</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = data.map(item => `
+      <div class="yenrows-archive-card">
+        <div>
+          <h3>${item.year} Yıllık Excel Raporu</h3>
+          <p>${item.file_name}</p>
+          <small>${new Date(item.created_at).toLocaleDateString("tr-TR")}</small>
+        </div>
+        <button
+          type="button"
+          class="yenrows-archive-action"
+          data-annual-download="${item.id}">
+          Excel'i İndir
+        </button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Yıllık arşiv yükleme hatası:", error);
+
+    list.innerHTML = `
+      <div class="yenrows-annual-empty">
+        <div>⚠️</div>
+        <h3>Arşiv yüklenemedi</h3>
+        <p>${error.message}</p>
+      </div>
+    `;
+  }
+}
+
+async function downloadAnnualExcelArchive(id) {
+  try {
+    const { data: record, error } = await supabase
+      .from("excel_annual_archive")
+      .select("file_name, storage_path")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    const { data, error: urlError } = await supabase.storage
+      .from("excel-annual-archive")
+      .createSignedUrl(record.storage_path, 60);
+
+    if (urlError) throw urlError;
+
+    const link = document.createElement("a");
+    link.href = data.signedUrl;
+    link.download = record.file_name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    toast("Yıllık Excel dosyası indiriliyor.");
+
+  } catch (error) {
+    console.error("Yıllık Excel indirme hatası:", error);
+    toast("Dosya indirilemedi: " + error.message);
+  }
+}
+
 async function exportCSV() {
   try {
     if (!window.ExcelJS) {
@@ -1882,9 +1973,19 @@ document.addEventListener("click", function(event) {
   }
 
   if (annual) {
-    monthlyContent.style.display = "none";
-    annualContent.style.display = "";
-  }
+  monthlyContent.style.display = "none";
+  annualContent.style.display = "";
+  loadAnnualExcelArchive();
+}
+});
+
+// Yıllık Excel arşivinden dosya indirme
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-annual-download]");
+  if (!button) return;
+
+  const id = button.dataset.annualDownload;
+  downloadAnnualExcelArchive(id);
 });
 
 const readExcelFiles = async (files, uploadType) => {
