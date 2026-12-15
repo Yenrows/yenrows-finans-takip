@@ -1,4 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+console.log("YENROWS DOSYASI ÇALIŞMAYA BAŞLADI");
 
 /* Supabase proje bilgilerini config.js dosyasına girin. */
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
