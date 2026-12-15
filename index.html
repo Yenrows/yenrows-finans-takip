@@ -329,23 +329,80 @@
   </div>
 
   <div class="panel">
-<div class="panel" id="excelPreviewPanel" style="display:none;">
-  <div class="panel-head">
-    <h3>Excel Dosyası Önizleme</h3>
+
+  <!-- EXCEL ÖNİZLEME -->
+  <div class="panel" id="excelPreviewPanel" style="display:none;">
+    <div class="panel-head">
+      <h3>Excel Dosyası Önizleme</h3>
+    </div>
+    <div id="excelPreviewContent">
+      <p class="muted">Excel analiz ediliyor...</p>
+    </div>
   </div>
-  <div id="excelPreviewContent">
-    <p class="muted">Excel analiz ediliyor...</p>
+
+  <!-- EXCEL ARŞİV YÖNETİMİ -->
+  <div id="yenrowsFinalArchivePreview">
+
+    <div class="yenrows-archive-heading">
+      <h2>Excel Arşiv Yönetimi</h2>
+      <p>Aylık Excel dosyalarınızı ve yıllık raporlarınızı yönetin.</p>
+    </div>
+
+    <div class="yenrows-archive-cards">
+
+      <button type="button"
+              class="yenrows-archive-card yenrows-monthly-card"
+              id="yenrowsMonthlyArchiveBtn">
+
+        <span class="yenrows-archive-icon">📅</span>
+        <strong>Aylık Excel Arşivi</strong>
+        <small>Yüklenen aylık Excel dosyalarını görüntüleyin.</small>
+        <span class="yenrows-archive-action">Aylık Arşivi Aç →</span>
+
+      </button>
+
+      <button type="button"
+              class="yenrows-archive-card yenrows-annual-card"
+              id="yenrowsAnnualArchiveBtn">
+
+        <span class="yenrows-archive-icon">📊</span>
+        <strong>Yıllık Excel Rapor Arşivi</strong>
+        <small>Oluşturulan yıllık raporlarınızı yönetin.</small>
+        <span class="yenrows-archive-action">Yıllık Arşivi Aç →</span>
+
+      </button>
+
+    </div>
+
+    <!-- AYLIK ARŞİV -->
+    <div id="yenrowsFinalMonthlyContent">
+
+      <div class="panel-head">
+        <h3>Yüklenen Excel Dosyaları</h3>
+      </div>
+
+      <div id="excelImportList">
+        <p class="muted">Henüz Excel dosyası yüklenmedi.</p>
+      </div>
+
+    </div>
+
+    <!-- YILLIK ARŞİV -->
+    <div id="yenrowsFinalAnnualContent" style="display:none;">
+
+      <div class="yenrows-annual-empty">
+        <div>📁</div>
+        <h3>Yıllık Excel Rapor Arşivi</h3>
+        <p>
+          Henüz yıllık Excel raporu arşivlenmedi.
+          Oluşturulan yıllık raporlar burada listelenecek.
+        </p>
+      </div>
+
+    </div>
+
   </div>
 </div>
-
-    <div class="panel-head">
-      <h3>Yüklenen Excel Dosyaları</h3>
-    </div>
-
-    <div id="excelImportList">
-      <p class="muted">Henüz Excel dosyası yüklenmedi.</p>
-    </div>
-  </div>
 
 </section>
      
