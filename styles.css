@@ -3050,3 +3050,254 @@ html body dialog#customerDialog::backdrop {
     justify-content: space-between;
   }
 }
+
+/* =========================================
+   YENROWS - PREMIUM EXCEL YÜKLEME ALANI
+========================================= */
+
+#excel-importPage > .panel {
+  background: #ffffff !important;
+  border: 1px solid #e5eaf0 !important;
+  border-radius: 22px !important;
+  padding: 28px !important;
+  box-shadow: 0 12px 35px rgba(16,36,58,.07) !important;
+}
+
+#excel-importPage > .panel > .panel-head h3 {
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  color: #10243a !important;
+}
+
+#excel-importPage .excel-upload-area {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 22px !important;
+  margin-top: 25px !important;
+  align-items: stretch !important;
+}
+
+#excel-importPage .excel-upload-area > .panel {
+  position: relative !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  min-height: 245px !important;
+  padding: 27px !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+
+#excel-importPage .excel-upload-area > .panel:first-child {
+  background: linear-gradient(145deg,#fff8f1,#ffead8) !important;
+  border: 1px solid #f5c9a5 !important;
+  box-shadow: 0 8px 25px rgba(223,92,18,.09) !important;
+}
+
+#excel-importPage .excel-upload-area > .panel:nth-child(2) {
+  background: linear-gradient(145deg,#f2f7ff,#e2edfc) !important;
+  border: 1px solid #c3d5ed !important;
+  box-shadow: 0 8px 25px rgba(24,54,83,.09) !important;
+}
+
+#excel-importPage .excel-upload-area > .panel h4 {
+  margin: 0 !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  color: #183653 !important;
+}
+
+#excel-importPage .excel-upload-area > .panel p {
+  line-height: 1.7 !important;
+  color: #526477 !important;
+  font-size: 13px !important;
+}
+
+#excel-importPage .excel-upload-area input[type="file"] {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-top: auto !important;
+  padding: 13px !important;
+  border: 1px dashed #c4ccd7 !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.88) !important;
+  color: #34465a !important;
+  font-size: 12px !important;
+}
+
+#excel-importPage .excel-upload-area input[type="file"]::file-selector-button {
+  border: 0 !important;
+  border-radius: 9px !important;
+  padding: 10px 15px !important;
+  margin-right: 12px !important;
+  background: #183653 !important;
+  color: white !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+#excel-importPage .excel-upload-area > .panel:first-child input[type="file"]::file-selector-button {
+  background: #e87535 !important;
+}
+
+#excel-importPage .excel-upload-area > p {
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 10px !important;
+  background: #f5f7fa !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+}
+
+/* =========================================
+   YENROWS - ELITE EXCEL ARŞİVİ
+========================================= */
+
+#excel-importPage .panel:has(#excelImportList) {
+  padding: 25px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,#ffffff,#f8fafc) !important;
+  box-shadow: 0 12px 32px rgba(16,36,58,.065) !important;
+}
+
+#excel-importPage .panel:has(#excelImportList) > .panel-head {
+  padding: 0 0 17px !important;
+  margin-bottom: 5px !important;
+  border-bottom: 1px solid #e8edf3 !important;
+}
+
+#excel-importPage .panel:has(#excelImportList) > .panel-head h3 {
+  color: #183653 !important;
+  font-size: 20px !important;
+  font-weight: 850 !important;
+}
+
+#excel-importPage #excelImportList {
+  margin-top: 20px !important;
+  overflow: hidden !important;
+  border: 1px solid #e5eaf0 !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 28px rgba(16,36,58,.055) !important;
+}
+
+#excel-importPage #excelImportList .table-wrap {
+  overflow-x: auto !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+}
+
+#excel-importPage #excelImportList table {
+  width: 100% !important;
+  min-width: 850px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: #fff !important;
+}
+
+#excel-importPage #excelImportList thead th {
+  padding: 19px 17px !important;
+  background: #183653 !important;
+  color: #fff !important;
+  border: 0 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .65px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody td {
+  padding: 21px 17px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #edf1f5 !important;
+  color: #34465a !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  vertical-align: middle !important;
+  transition: background .2s ease !important;
+}
+
+#excel-importPage #excelImportList tbody tr:hover td {
+  background: #fff8f2 !important;
+}
+
+#excel-importPage #excelImportList tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(1),
+#excel-importPage #excelImportList tbody td:nth-child(2) {
+  color: #183653 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(3) {
+  color: #183653 !important;
+  font-weight: 750 !important;
+  min-width: 170px !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(4) {
+  color: #168451 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(5) {
+  color: #d64c4c !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(6) {
+  color: #183653 !important;
+  font-weight: 850 !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody td:nth-child(7) {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+#excel-importPage #excelImportList tbody button {
+  min-height: 39px !important;
+  padding: 10px 17px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg,#f58a36,#df5c12) !important;
+  color: white !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(223,92,18,.20) !important;
+  cursor: pointer !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+#excel-importPage #excelImportList tbody button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 16px rgba(223,92,18,.28) !important;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media(max-width:700px) {
+  #excel-importPage .excel-upload-area {
+    grid-template-columns: 1fr !important;
+  }
+
+  #excel-importPage > .panel {
+    padding: 16px !important;
+  }
+
+  #excel-importPage .panel:has(#excelImportList) {
+    padding: 14px !important;
+  }
+}
