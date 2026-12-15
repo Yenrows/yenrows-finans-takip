@@ -1801,15 +1801,39 @@ async function openExcelArchiveDetail(id) {
   }
 }
 
+
 window.loadExcelArchive = loadExcelArchive;
- document.addEventListener("click", function(event) {
+
+// Excel arşiv detayını açma
+document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-excel-detail]");
   if (!button) return;
 
   const itemId = button.dataset.excelDetail;
-
   openExcelArchiveDetail(itemId);
 });
+
+// Aylık ve yıllık arşiv kartları
+document.addEventListener("click", function(event) {
+  const monthly = event.target.closest("#yenrowsMonthlyArchiveBtn");
+  const annual = event.target.closest("#yenrowsAnnualArchiveBtn");
+
+  const monthlyContent = document.getElementById("yenrowsFinalMonthlyContent");
+  const annualContent = document.getElementById("yenrowsFinalAnnualContent");
+
+  if (!monthlyContent || !annualContent) return;
+
+  if (monthly) {
+    monthlyContent.style.display = "";
+    annualContent.style.display = "none";
+  }
+
+  if (annual) {
+    monthlyContent.style.display = "none";
+    annualContent.style.display = "";
+  }
+});
+
 const readExcelFiles = async (files, uploadType) => {
   if (!window.ExcelJS) {
     alert("Excel kütüphanesi yüklenemedi.");
