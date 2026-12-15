@@ -1172,6 +1172,13 @@ await saveAnnualExcelArchive(
 download(excelBlob, fileName);
 
 toast("Excel dosyanız indirildi ve yıllık arşive kaydedildi.");
+    
+  } catch (error) {
+    console.error("Excel aktarım hatası:", error);
+    toast(error.message || "Excel oluşturulurken hata oluştu.");
+  }
+}
+
 
 
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
