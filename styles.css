@@ -3301,3 +3301,9 @@ html body dialog#customerDialog::backdrop {
     padding: 14px !important;
   }
 }
+
+/* Excel arşivinde bakiye rengini yeşile çevir */
+#excel-importPage #excelImportList tbody td:nth-child(6) {
+  color: #21945b !important;
+  font-weight: 850 !important;
+}
