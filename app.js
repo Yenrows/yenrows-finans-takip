@@ -1900,7 +1900,13 @@ async function start(){
   }
 }
   
-start();
+console.log("KONTROL A: START ÇAĞRISI BAŞLIYOR");
+
+start()
+  .then(() => console.log("KONTROL B: START TAMAMLANDI"))
+  .catch(error => console.error("START HATASI:", error));
+
+console.log("KONTROL C: START ÇAĞRISI YAPILDI");
   
 // Sayfa açılışında oturum yoksa giriş ekranını göster
 window.addEventListener("DOMContentLoaded", () => {
