@@ -1674,16 +1674,58 @@ async function openExcelArchiveDetail(id) {
         overflow: auto;
       }
 
-      #excelArchiveDetailDialog .yenrows-archive-totals {
-        margin-top: 18px;
-        padding: 14px;
-        border-radius: 10px;
-        background: #f1f4f8;
-      }
+      
+#excelArchiveDetailDialog .yenrows-archive-totals {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  padding: 0;
+  margin-top: 22px;
+  background: transparent;
+}
 
-      #excelArchiveDetailDialog .yenrows-archive-totals p {
-        margin: 7px 0;
-      }
+#excelArchiveDetailDialog .yenrows-archive-totals p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 105px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: white;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16,36,58,.06);
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(1) {
+  border-top: 4px solid #21945b;
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(2) {
+  border-top: 4px solid #e87535;
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(3) {
+  border-top: 4px solid #326db3;
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals strong {
+  color: #183653;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:560px) {
+  #excelArchiveDetailDialog .yenrows-archive-totals {
+    grid-template-columns: 1fr;
+  }
+}
+
 
       @media(max-width:560px) {
         #excelArchiveDetailDialog .yenrows-vertical-layout {
