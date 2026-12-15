@@ -781,12 +781,9 @@ async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFil
   return true;
 }
 
+
 async function loadAnnualExcelArchive() {
   const list = $("yenrowsAnnualArchiveList");
-
-console.log("1. YILLIK ARŞİV FONKSİYONU ÇALIŞTI");
-console.log("2. ARŞİV ALANI:", list);
-console.log("3. SUPABASE:", typeof supabase);
   if (!list) return;
 
   list.innerHTML = `
@@ -801,7 +798,7 @@ console.log("3. SUPABASE:", typeof supabase);
     const { data, error } = await supabase
       .from("excel_annual_archive")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("year", { ascending: false });
 
     if (error) throw error;
 
@@ -816,21 +813,104 @@ console.log("3. SUPABASE:", typeof supabase);
       return;
     }
 
-    list.innerHTML = data.map(item => `
-      <div class="yenrows-archive-card">
-        <div>
-          <h3>${item.year} Yıllık Excel Raporu</h3>
-          <p>${item.file_name}</p>
-          <small>${new Date(item.created_at).toLocaleDateString("tr-TR")}</small>
+    const money = value =>
+      Number(value || 0).toLocaleString("tr-TR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " ₺";
+
+    list.innerHTML = `
+      <div class="annual-preview">
+
+        <div class="annual-preview-head">
+          <div>
+            <h3>Yıllık Excel Arşivi</h3>
+            <p>Yıllık finansal raporların ve sonuçların.</p>
+          </div>
+
+          <input
+            class="annual-search"
+            id="yenrowsAnnualSearch"
+            placeholder="Dosya adı veya yıl ara..."
+          >
         </div>
-        <button
-          type="button"
-          class="yenrows-archive-action"
-          data-annual-download="${item.id}">
-          Excel'i İndir
-        </button>
+
+        <div class="annual-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>YIL</th>
+                <th>RAPOR DOSYASI</th>
+                <th>TOPLAM GELİR</th>
+                <th>TOPLAM GİDER</th>
+                <th>NET BAKİYE</th>
+                <th>İŞLEM</th>
+              </tr>
+            </thead>
+
+            <tbody id="yenrowsAnnualPreviewRows">
+              ${data.map(item => `
+                <tr>
+                  <td>
+                    <span class="annual-year">${item.year}</span>
+                  </td>
+
+                  <td>
+                    <div class="annual-file">${item.file_name}</div>
+                    <div class="annual-muted">
+                      ${new Date(item.created_at).toLocaleDateString("tr-TR")}
+                    </div>
+                  </td>
+
+                  <td style="color:#15945b;font-weight:700">
+                    ${money(item.total_income)}
+                  </td>
+
+                  <td style="color:#d9534f;font-weight:700">
+                    ${money(item.total_expense)}
+                  </td>
+
+                  <td style="font-weight:800">
+                    ${money(item.net_balance)}
+                  </td>
+
+                  <td>
+                    <div class="annual-actions">
+                      <button
+                        type="button"
+                        class="annual-download-btn"
+                        data-annual-download="${item.id}">
+                        Excel'i İndir
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="annual-preview-count">
+          ${data.length} yıllık rapor listeleniyor.
+        </div>
+
       </div>
-    `).join("");
+    `;
+
+    document.getElementById("yenrowsAnnualSearch")
+      ?.addEventListener("input", event => {
+
+        const query = event.target.value.toLocaleLowerCase("tr-TR");
+
+        document.querySelectorAll(
+          "#yenrowsAnnualPreviewRows tr"
+        ).forEach(row => {
+          row.style.display =
+            row.textContent.toLocaleLowerCase("tr-TR").includes(query)
+              ? ""
+              : "none";
+        });
+      });
 
   } catch (error) {
     console.error("Yıllık arşiv yükleme hatası:", error);
@@ -844,6 +924,7 @@ console.log("3. SUPABASE:", typeof supabase);
     `;
   }
 }
+
 window.saveAnnualExcelArchive = saveAnnualExcelArchive;
 window.loadAnnualExcelArchive = loadAnnualExcelArchive;
 async function downloadAnnualExcelArchive(id) {
@@ -1251,18 +1332,40 @@ summarySheet.getCell(oldTotalRow, 10).value = null;
       `yenrows-finans-${y}-${monthName}-${typeName}.xlsx`;
 
     
+
 const excelBlob = new Blob([output], {
   type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 });
 
-// Önce Excel dosyasını arşive kaydet
+// Oluşturulan Excel dosyasını tekrar oku
+const archiveWorkbook = new ExcelJS.Workbook();
+await archiveWorkbook.xlsx.load(await excelBlob.arrayBuffer());
+
+const annualSheet = archiveWorkbook.getWorksheet("Yıllık Özet");
+
+if (!annualSheet) {
+  throw new Error("Yıllık Özet sayfası bulunamadı.");
+}
+
+// Yıllık özet hücrelerinden gerçek tutarları al
+const totalIncome = Number(annualSheet.getCell("B5").value || 0);
+const totalExpense = Number(annualSheet.getCell("B6").value || 0);
+const netBalance = Number(annualSheet.getCell("B7").value || 0);
+
+// Excel dosyasını tutarlarıyla birlikte yıllık arşive kaydet
 await saveAnnualExcelArchive(
   excelBlob,
   fileName,
   y,
   selectedMonth,
-  selectedType
+  selectedType,
+  {
+    totalIncome,
+    totalExpense,
+    netBalance
+  }
 );
+
 
 // Ardından bilgisayara indir
 download(excelBlob, fileName);
