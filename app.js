@@ -1049,8 +1049,12 @@ async function exportCSV() {
     await workbook.xlsx.load(buffer);
     const summary = workbook.getWorksheet("Özet");
 
-for (let r = 1; r <= 7; r++) {
-  console.log("ÖZET SATIR " + r, summary.getRow(r).values);
+if (summary) {
+  for (let r = 1; r <= 7; r++) {
+    console.log("ÖZET SATIR " + r, summary.getRow(r).values);
+  }
+} else {
+  console.log("Şablonda Özet sayfası bulunamadı. Diğer sayfalarla devam ediliyor.");
 }
 
     const incomeSheet = workbook.getWorksheet("Aylık Gelir-Gider");
