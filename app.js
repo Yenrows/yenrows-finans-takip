@@ -740,7 +740,7 @@ async function saveSettings(e) {
   toast("Yıl ayarları kaydedildi");
 }
 
-sync function saveAnnualExcelArchive(
+async function saveAnnualExcelArchive(
   blob,
   fileName,
   year,
