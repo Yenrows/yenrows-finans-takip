@@ -1714,6 +1714,15 @@ async function openExcelArchiveDetail(id) {
   border-top: 4px solid #326db3;
 }
 
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(1) strong {
+  color: #21945b !important;
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(2) strong {
+  color: #dc3545 !important;
+}
+
 #excelArchiveDetailDialog .yenrows-positive {
   color: #21945b !important;
 }
@@ -1721,6 +1730,7 @@ async function openExcelArchiveDetail(id) {
 #excelArchiveDetailDialog .yenrows-negative {
   color: #dc3545 !important;
 }
+
 
 #excelArchiveDetailDialog .yenrows-archive-totals strong {
   color: #183653;
