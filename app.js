@@ -1455,7 +1455,9 @@ async function loadExcelArchive() {
             <td>${escapeExcelText(item.file_name)}</td>
             <td>${money(item.total_income)}</td>
             <td>${money(item.total_expense)}</td>
-            <td>${money(item.balance)}</td>
+            <td style="color:${Number(item.balance) > 0 ? '#21945b' : Number(item.balance) < 0 ? '#dc3545' : '#183653'} !important; font-weight:850;">
+  ${money(item.balance)}
+</td>
             <td>
               <button
                 type="button"
