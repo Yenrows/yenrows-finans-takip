@@ -1860,6 +1860,7 @@ if (detail) {
 }
 
 async function start(){
+  
   console.log("KONTROL 2: CONFIG", SUPABASE_URL, SUPABASE_ANON_KEY?.length, validConfig());
   if(!validConfig()){
     showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
@@ -1900,7 +1901,9 @@ async function start(){
     showLogin();
   }
 }
+  
 start();
+  
 // Sayfa açılışında oturum yoksa giriş ekranını göster
 window.addEventListener("DOMContentLoaded", () => {
   const login = document.getElementById("loginView");
