@@ -1472,6 +1472,7 @@ async function loadExcelArchive() {
 `;
 }
 
+
 async function openExcelArchiveDetail(id) {
   const { data, error } = await supabase
     .from("excel_monthly_archive")
@@ -1508,7 +1509,9 @@ async function openExcelArchiveDetail(id) {
     return items.map(item => `
       <tr>
         <td>${safeText(item.name)}</td>
-        <td style="text-align:right;">${money(item.amount)}</td>
+        <td style="text-align:right; white-space:nowrap;">
+          ${money(item.amount)}
+        </td>
       </tr>
     `).join("");
   };
@@ -1530,36 +1533,193 @@ async function openExcelArchiveDetail(id) {
 
     <p class="muted">${safeText(data.file_name)}</p>
 
-    <h4>Gelir Kalemleri</h4>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Açıklama</th><th style="text-align:right;">Tutar</th></tr>
-        </thead>
-        <tbody>${renderRows(data.income)}</tbody>
-      </table>
+    <div class="yenrows-vertical-layout">
+
+      <div class="yenrows-vertical-menu">
+        <button type="button"
+                data-section="income"
+                class="active">
+          <span>↗</span>
+          <strong>GELİRLER</strong>
+          <small>Gelir kalemleri</small>
+        </button>
+
+        <button type="button" data-section="expense">
+          <span>↘</span>
+          <strong>GİDERLER</strong>
+          <small>Gider kalemleri</small>
+        </button>
+      </div>
+
+      <div class="yenrows-vertical-content">
+
+        <div class="yenrows-vertical-section">
+          <h4>Gelir Kalemleri</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Açıklama</th>
+                  <th style="text-align:right;">Tutar</th>
+                </tr>
+              </thead>
+              <tbody>${renderRows(data.income)}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="yenrows-vertical-section" hidden>
+          <h4>Gider Kalemleri</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Açıklama</th>
+                  <th style="text-align:right;">Tutar</th>
+                </tr>
+              </thead>
+              <tbody>${renderRows(data.expenses)}</tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <h4>Gider Kalemleri</h4>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Açıklama</th><th style="text-align:right;">Tutar</th></tr>
-        </thead>
-        <tbody>${renderRows(data.expenses)}</tbody>
-      </table>
-    </div>
-
-    <div style="margin-top:18px; padding:14px; border-radius:10px; background:#f1f4f8;">
+    <div class="yenrows-archive-totals">
       <p>Toplam Gelir: <strong>${money(data.total_income)}</strong></p>
       <p>Toplam Gider: <strong>${money(data.total_expense)}</strong></p>
       <p>Bakiye: <strong>${money(data.balance)}</strong></p>
     </div>
 
     <div style="text-align:right; margin-top:16px;">
-      <button type="button" class="primary" data-excel-detail-close>Kapat</button>
+      <button type="button" class="primary" data-excel-detail-close>
+        Kapat
+      </button>
     </div>
   `;
+
+  if (!document.getElementById("yenrows-vertical-style")) {
+    const style = document.createElement("style");
+    style.id = "yenrows-vertical-style";
+
+    style.textContent = `
+      #excelArchiveDetailDialog .yenrows-vertical-layout {
+        display: grid;
+        grid-template-columns: 155px minmax(0, 1fr);
+        gap: 16px;
+        margin: 22px 0;
+        align-items: start;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu button {
+        width: 100%;
+        min-height: 100px;
+        padding: 14px 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #f5f7fa;
+        color: #183653;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        white-space: normal;
+        text-align: center;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu button span {
+        font-size: 24px;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu button strong {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu button small {
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-menu button.active {
+        background: linear-gradient(135deg,#f58a36,#df5c12);
+        color: white;
+        border-color: #df5c12;
+        box-shadow: 0 5px 14px rgba(223,92,18,.2);
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-content {
+        min-width: 0;
+        padding: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: white;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-content h4 {
+        margin-top: 0;
+      }
+
+      #excelArchiveDetailDialog .yenrows-vertical-content .table-wrap {
+        max-height: 390px;
+        overflow: auto;
+      }
+
+      #excelArchiveDetailDialog .yenrows-archive-totals {
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 10px;
+        background: #f1f4f8;
+      }
+
+      #excelArchiveDetailDialog .yenrows-archive-totals p {
+        margin: 7px 0;
+      }
+
+      @media(max-width:560px) {
+        #excelArchiveDetailDialog .yenrows-vertical-layout {
+          grid-template-columns: 112px minmax(0,1fr);
+          gap: 8px;
+        }
+
+        #excelArchiveDetailDialog .yenrows-vertical-menu button strong {
+          font-size: 13px;
+        }
+
+        #excelArchiveDetailDialog .yenrows-vertical-content {
+          padding: 8px;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  const sections = dialog.querySelectorAll(".yenrows-vertical-section");
+  const tabButtons = dialog.querySelectorAll(".yenrows-vertical-menu button");
+
+  tabButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedIndex = button.dataset.section === "income" ? 0 : 1;
+
+      sections.forEach((section, index) => {
+        section.hidden = index !== selectedIndex;
+      });
+
+      tabButtons.forEach(tab => {
+        tab.classList.toggle("active", tab === button);
+      });
+    });
+  });
 
   dialog.querySelectorAll("[data-excel-detail-close]").forEach(button => {
     button.addEventListener("click", () => dialog.close());
