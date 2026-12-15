@@ -3020,5 +3020,3 @@ if ($("settingsForm")) {
         saveSettings(e);
   };
 }
-
-}
