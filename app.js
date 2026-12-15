@@ -1860,8 +1860,6 @@ if (detail) {
 }
 
 async function start(){
-  alert("START FONKSİYONUNA GİRİLDİ");
-  console.log("KONTROL 1: START BAŞLADI");
   console.log("KONTROL 2: CONFIG", SUPABASE_URL, SUPABASE_ANON_KEY?.length, validConfig());
   if(!validConfig()){
     showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
@@ -1902,10 +1900,7 @@ async function start(){
     showLogin();
   }
 }
-alert("START ÇAĞRISINDAN HEMEN ÖNCE");
-console.log("YENROWS: START ÇAĞRILMADAN ÖNCE");
 start();
-console.log("YENROWS: START ÇAĞRILDI");
 // Sayfa açılışında oturum yoksa giriş ekranını göster
 window.addEventListener("DOMContentLoaded", () => {
   const login = document.getElementById("loginView");
