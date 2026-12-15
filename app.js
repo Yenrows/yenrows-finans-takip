@@ -1720,6 +1720,15 @@ async function openExcelArchiveDetail(id) {
   overflow-wrap: anywhere;
 }
 
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(1) strong {
+  color: #21945b;
+}
+
+#excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(2) strong {
+  color: #dc3545;
+}
+
+
 @media(max-width:560px) {
   #excelArchiveDetailDialog .yenrows-archive-totals {
     grid-template-columns: 1fr;
