@@ -1468,9 +1468,10 @@ async function loadExcelArchive() {
         `).join("")}
       </tbody>
     </table>
-  </div>
+    </div>
 `;
-  
+}
+
 async function openExcelArchiveDetail(id) {
   const { data, error } = await supabase
     .from("excel_monthly_archive")
