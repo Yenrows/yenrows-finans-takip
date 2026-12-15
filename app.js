@@ -1154,20 +1154,25 @@ summarySheet.getCell(oldTotalRow, 10).value = null;
     const fileName =
       `yenrows-finans-${y}-${monthName}-${typeName}.xlsx`;
 
-    download(
-      new Blob([output], {
-        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-      }),
-      fileName
-    );
+    
+const excelBlob = new Blob([output], {
+  type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+});
 
-    toast("Excel dosyanız hazırlandı.");
+// Önce Excel dosyasını arşive kaydet
+await saveAnnualExcelArchive(
+  excelBlob,
+  fileName,
+  y,
+  selectedMonth,
+  selectedType
+);
 
-  } catch (error) {
-    console.error("Excel aktarım hatası:", error);
-    toast(error.message || "Excel oluşturulurken hata oluştu.");
-  }
-}
+// Ardından bilgisayara indir
+download(excelBlob, fileName);
+
+toast("Excel dosyanız indirildi ve yıllık arşive kaydedildi.");
+
 
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 async function exportBackup(){const payload={exported_at:new Date().toISOString(),transactions,customers,settings};download(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),`yenrows-yedek-${new Date().toISOString().slice(0,10)}.json`)}
