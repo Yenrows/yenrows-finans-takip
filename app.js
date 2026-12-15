@@ -1410,44 +1410,10 @@ const excelBlob = new Blob([output], {
   type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 });
 
-// Oluşturulan Excel dosyasını tekrar oku
-const archiveWorkbook = new ExcelJS.Workbook();
-await archiveWorkbook.xlsx.load(await excelBlob.arrayBuffer());
-
-const annualSheet = archiveWorkbook.getWorksheet("Yıllık Özet");
-
-if (!annualSheet) {
-  throw new Error("Yıllık Özet sayfası bulunamadı.");
-}
-
-// Yıllık özet hücrelerinden gerçek tutarları al
-const totalIncome = Number(annualSheet.getCell("B5").value || 0);
-const totalExpense = Number(annualSheet.getCell("B6").value || 0);
-const netBalance = Number(annualSheet.getCell("B7").value || 0);
-
-
-// Excel dosyasını tutarlarıyla birlikte yıllık arşive kaydet
-console.log("ARŞİV ÖNCESİ GELİR:", totalIncome);
-console.log("ARŞİV ÖNCESİ GİDER:", totalExpense);
-console.log("ARŞİV ÖNCESİ NET:", netBalance);
-await saveAnnualExcelArchive(
-  excelBlob,
-  fileName,
-  y,
-  selectedMonth,
-  selectedType,
-  {
-    totalIncome,
-    totalExpense,
-    netBalance
-  }
-);
-
-
-// Ardından bilgisayara indir
+// Excel dosyasını sadece bilgisayara indir
 download(excelBlob, fileName);
 
-toast("Excel dosyanız indirildi ve yıllık arşive kaydedildi.");
+toast("Excel dosyanız indirildi.");
     
   } catch (error) {
     console.error("Excel aktarım hatası:", error);
