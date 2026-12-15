@@ -1855,6 +1855,7 @@ if (detail) {
 }
 
 async function start(){
+  console.log("KONTROL 1: START BAŞLADI");
   if(!validConfig()){
     showLogin("Kurulum tamamlanmadı. README dosyasındaki Supabase ayarlarını uygulayın.");
     return;
