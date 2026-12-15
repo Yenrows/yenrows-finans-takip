@@ -2286,19 +2286,10 @@ $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
     console.log("ARŞİVE KAYDEDİLECEK GİDER:", totalExpense);
     console.log("ARŞİVE KAYDEDİLECEK NET:", netBalance);
 
-    // Tutarlarıyla birlikte yıllık arşive kaydet
-    await saveAnnualExcelArchive(
-      file,
-      file.name,
-      year,
-      "all",
-      "all",
-      {
-        totalIncome,
-        totalExpense,
-        netBalance
-      }
-    );
+  // Excel dosyasını sadece bilgisayara indir
+download(excelBlob, fileName);
+
+toast("Excel dosyanız indirildi.");
 
     // Arşiv listesini yenile
     await loadAnnualExcelArchive();
