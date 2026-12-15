@@ -740,7 +740,14 @@ async function saveSettings(e) {
   toast("Yıl ayarları kaydedildi");
 }
 
-async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFilter) {
+sync function saveAnnualExcelArchive(
+  blob,
+  fileName,
+  year,
+  monthFilter,
+  typeFilter,
+  totals = {}
+) {
   const user = (await supabase.auth.getUser()).data.user;
 
   if (!user) {
@@ -767,7 +774,10 @@ async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFil
       file_name: fileName,
       storage_path: storagePath,
       file_size: blob.size,
-      created_by: user.id
+      created_by: user.id,
+      total_income: Number(totals.totalIncome || 0),
+      total_expense: Number(totals.totalExpense || 0),
+      net_balance: Number(totals.netBalance || 0)
     });
 
   if (insertError) {
