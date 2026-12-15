@@ -1902,7 +1902,7 @@ async function start(){
     showLogin();
   }
 }
-
+alert("START ÇAĞRISINDAN HEMEN ÖNCE");
 console.log("YENROWS: START ÇAĞRILMADAN ÖNCE");
 start();
 console.log("YENROWS: START ÇAĞRILDI");
