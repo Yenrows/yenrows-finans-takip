@@ -1587,10 +1587,10 @@ async function openExcelArchiveDetail(id) {
     </div>
 
     <div class="yenrows-archive-totals">
-      <p>Toplam Gelir: <strong>${money(data.total_income)}</strong></p>
-      <p>Toplam Gider: <strong>${money(data.total_expense)}</strong></p>
-      <p>Bakiye: <strong>${money(data.balance)}</strong></p>
-    </div>
+  <p>Toplam Gelir: <strong>${money(data.total_income)}</strong></p>
+  <p>Toplam Gider: <strong>${money(data.total_expense)}</strong></p>
+  <p>Bakiye: <strong class="${Number(data.balance) >= 0 ? 'yenrows-positive' : 'yenrows-negative'}">${money(data.balance)}</strong></p>
+</div>
 
     <div style="text-align:right; margin-top:16px;">
       <button type="button" class="primary" data-excel-detail-close>
@@ -1712,6 +1712,14 @@ async function openExcelArchiveDetail(id) {
 
 #excelArchiveDetailDialog .yenrows-archive-totals p:nth-child(3) {
   border-top: 4px solid #326db3;
+}
+
+#excelArchiveDetailDialog .yenrows-positive {
+  color: #21945b !important;
+}
+
+#excelArchiveDetailDialog .yenrows-negative {
+  color: #dc3545 !important;
 }
 
 #excelArchiveDetailDialog .yenrows-archive-totals strong {
