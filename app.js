@@ -844,7 +844,8 @@ console.log("3. SUPABASE:", typeof supabase);
     `;
   }
 }
-
+window.saveAnnualExcelArchive = saveAnnualExcelArchive;
+window.loadAnnualExcelArchive = loadAnnualExcelArchive;
 async function downloadAnnualExcelArchive(id) {
   try {
     const { data: record, error } = await supabase
