@@ -3020,7 +3020,6 @@ if ($("settingsForm")) {
       return;
     }
 
-        saveSettings(e);
+    saveSettings(e);
   };
-}
 }
