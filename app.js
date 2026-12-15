@@ -783,6 +783,10 @@ async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFil
 
 async function loadAnnualExcelArchive() {
   const list = $("yenrowsAnnualArchiveList");
+
+console.log("1. YILLIK ARŞİV FONKSİYONU ÇALIŞTI");
+console.log("2. ARŞİV ALANI:", list);
+console.log("3. SUPABASE:", typeof supabase);
   if (!list) return;
 
   list.innerHTML = `
