@@ -740,6 +740,47 @@ async function saveSettings(e) {
   toast("Yıl ayarları kaydedildi");
 }
 
+async function saveAnnualExcelArchive(blob, fileName, year, monthFilter, typeFilter) {
+  const user = (await supabase.auth.getUser()).data.user;
+
+  if (!user) {
+    throw new Error("Arşiv kaydı için oturum bulunamadı.");
+  }
+
+  const storagePath = `${user.id}/${year}/${Date.now()}-${fileName}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("excel-annual-archive")
+    .upload(storagePath, blob, {
+      contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      upsert: false
+    });
+
+  if (uploadError) throw uploadError;
+
+  const { error: insertError } = await supabase
+    .from("excel_annual_archive")
+    .insert({
+      year,
+      month_filter: monthFilter,
+      type_filter: typeFilter,
+      file_name: fileName,
+      storage_path: storagePath,
+      file_size: blob.size,
+      created_by: user.id
+    });
+
+  if (insertError) {
+    await supabase.storage
+      .from("excel-annual-archive")
+      .remove([storagePath]);
+
+    throw insertError;
+  }
+
+  return true;
+}
+
 async function exportCSV() {
   try {
     if (!window.ExcelJS) {
