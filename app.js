@@ -885,14 +885,23 @@ async function loadAnnualExcelArchive() {
                   </td>
 
                   <td>
-                    <div class="annual-actions">
-                      <button
-                        type="button"
-                        class="annual-download-btn"
-                        data-annual-download="${item.id}">
-                        Excel'i İndir
-                      </button>
-                    </div>
+                    
+<div class="annual-actions">
+  <button
+    type="button"
+    class="annual-download-btn"
+    data-annual-download="${item.id}">
+    Excel'i İndir
+  </button>
+
+  <button
+    type="button"
+    class="annual-delete-btn"
+    data-annual-delete="${item.id}">
+    Sil
+  </button>
+</div>
+
                   </td>
                 </tr>
               `).join("")}
@@ -967,6 +976,56 @@ async function downloadAnnualExcelArchive(id) {
     toast("Dosya indirilemedi: " + error.message);
   }
 }
+
+async function deleteAnnualExcelArchive(id) {
+  try {
+    const confirmed = confirm(
+      "Bu yıllık Excel dosyasını arşivden ve depolama alanından silmek istediğinize emin misiniz?"
+    );
+
+    if (!confirmed) return;
+
+    const { data: record, error: readError } = await supabase
+      .from("excel_annual_archive")
+      .select("storage_path, file_name")
+      .eq("id", id)
+      .single();
+
+    if (readError) throw readError;
+
+    // Önce depolamadaki Excel dosyasını sil
+    const { error: storageError } = await supabase.storage
+      .from("excel-annual-archive")
+      .remove([record.storage_path]);
+
+    if (storageError) throw storageError;
+
+    // Ardından arşiv kaydını sil
+    const { error: deleteError } = await supabase
+      .from("excel_annual_archive")
+      .delete()
+      .eq("id", id);
+
+    if (deleteError) throw deleteError;
+
+    await loadAnnualExcelArchive();
+
+    toast("Yıllık Excel dosyası silindi.");
+
+  } catch (error) {
+    console.error("Yıllık Excel silme hatası:", error);
+    toast("Silme işlemi başarısız: " + error.message);
+  }
+}
+
+// Yıllık arşiv silme butonu
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-annual-delete]");
+
+  if (!button) return;
+
+  deleteAnnualExcelArchive(button.dataset.annualDelete);
+});
 
 async function exportCSV() {
   try {
