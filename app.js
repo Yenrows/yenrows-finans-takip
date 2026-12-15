@@ -1860,6 +1860,7 @@ if (detail) {
 }
 
 async function start(){
+  alert("START FONKSİYONUNA GİRİLDİ");
   console.log("KONTROL 1: START BAŞLADI");
   console.log("KONTROL 2: CONFIG", SUPABASE_URL, SUPABASE_ANON_KEY?.length, validConfig());
   if(!validConfig()){
