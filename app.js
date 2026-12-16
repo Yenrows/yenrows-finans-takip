@@ -1107,6 +1107,20 @@ if (summary) {
 
     const normalize = value =>
       String(value || "").trim().toLocaleLowerCase("tr-TR");
+    const excludedNames = new Set([
+  ...monthNames.map(normalize),
+  "AYLIK GELİR",
+  "AYLIK GİDER",
+  "TOPLAM GELİR",
+  "TOPLAM GİDER",
+  "GİDERLER",
+  "GELİRLER",
+  "AYLIK NET SONUÇ",
+  "NET SONUÇ"
+]);
+
+const isValidCategory = name =>
+  name && !excludedNames.has(normalize(name));
 
     const sum = list =>
       list.reduce((total, item) =>
@@ -1846,6 +1860,18 @@ async function exportMonthlyArchiveRange() {
       expense: 0
     }));
 
+    const excludedArchiveNames = new Set([
+  ...monthNames.map(normalize),
+  "AYLIK GELİR",
+  "AYLIK GİDER",
+  "TOPLAM GELİR",
+  "TOPLAM GİDER",
+  "GELİRLER",
+  "GİDERLER",
+  "AYLIK NET SONUÇ",
+  "NET SONUÇ"
+].map(normalize));
+
     selectedRecords.forEach(item => {
       const m = monthIndex(item.month);
       if (m < 0) return;
@@ -1855,7 +1881,7 @@ async function exportMonthlyArchiveRange() {
 
       (Array.isArray(item.income) ? item.income : []).forEach(entry => {
         const name = String(entry.name || "").trim();
-        if (!name) return;
+        if (!name || excludedArchiveNames.has(normalize(name))) return;
 
         if (!incomeMap.has(name)) {
           incomeMap.set(name, Array(12).fill(0));
@@ -1866,7 +1892,7 @@ async function exportMonthlyArchiveRange() {
 
       (Array.isArray(item.expenses) ? item.expenses : []).forEach(entry => {
         const name = String(entry.name || "").trim();
-        if (!name) return;
+        if (!name || excludedArchiveNames.has(normalize(name))) return;
 
         if (!expenseMap.has(name)) {
           expenseMap.set(name, Array(12).fill(0));
