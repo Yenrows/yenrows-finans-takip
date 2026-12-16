@@ -303,28 +303,33 @@
     <button class="primary" id="addCustomerBtn">+ Yeni Cari Hesap</button>
   </div>
 
-  <div class="stats-grid compact customer-stats">
-    <article class="stat-card">
-      <span>Toplam Cari Hesap</span>
-      <strong id="customerCount">0</strong>
-      <small>Kayıtlı müşteri ve iş ortakları</small>
-    </article>
-    <article class="stat-card">
-      <span>Toplam Alacağımız</span>
-      <strong id="customerReceivables">₺0,00</strong>
-      <small>Bizim tahsil edeceğimiz tutar</small>
-    </article>
-    <article class="stat-card">
-      <span>Toplam Borcumuz</span>
-      <strong id="customerPayables">₺0,00</strong>
-      <small>Bizim ödeyeceğimiz tutar</small>
-    </article>
-    <article class="stat-card">
-      <span>Açık Cari Hesap</span>
-      <strong id="customerOpenCount">0</strong>
-      <small>İşlemleri devam eden hesaplar</small>
-    </article>
-  </div>
+  
+<div class="stats-grid compact customer-stats">
+  <article class="stat-card">
+    <span>Toplam Cari Hesap</span>
+    <strong id="customerCount">0</strong>
+    <small>Kayıtlı müşteri ve iş ortakları</small>
+  </article>
+
+  <article class="stat-card">
+    <span>Toplam Borç (+)</span>
+    <strong id="customerReceivables">₺0,00</strong>
+    <small>Cari hesaplardan tahsil edeceğimiz tutar</small>
+  </article>
+
+  <article class="stat-card">
+    <span>Toplam Alacak (-)</span>
+    <strong id="customerPayables">₺0,00</strong>
+    <small>Cari hesaplara ödeyeceğimiz tutar</small>
+  </article>
+
+  <article class="stat-card">
+    <span>Açık Cari Hesap</span>
+    <strong id="customerOpenCount">0</strong>
+    <small>İşlemleri devam eden hesaplar</small>
+  </article>
+</div>
+
 
  
 <div class="panel customer-main-panel">
