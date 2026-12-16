@@ -4365,3 +4365,28 @@ html body dialog#customerDialog::backdrop {
     padding: 13px;
   }
 }
+/* KATEGORİ PENCERESİ - KAPATMA TUŞU SON DÜZENLEME */
+
+#categoryManagerDialog .dialog-head button,
+#categoryManagerDialog .dialog-head .icon-btn {
+  position: absolute !important;
+  top: 22px !important;
+  right: 55px !important;
+  left: auto !important;
+  transform: none !important;
+
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+
+  padding: 0 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+
+  background: rgba(255,255,255,.18) !important;
+  color: #fff !important;
+  font-size: 19px !important;
+  line-height: 28px !important;
+  box-shadow: none !important;
+}
