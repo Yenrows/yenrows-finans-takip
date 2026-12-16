@@ -436,14 +436,22 @@ function renderCustomerMovements() {
   }).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
 }
 
+
 function toggleCustomerMovements() {
   customerMovementsExpanded = !customerMovementsExpanded;
   renderCustomerMovements();
 }
 
+document.addEventListener("click", function(event) {
+  if (event.target.closest("#customerMovementToggle")) {
+    toggleCustomerMovements();
+  }
+});
+
 
 async function saveCustomerMovement(e) {
   e.preventDefault();
+
 
   const customerId = $("customerDetailDialog").dataset.customerId;
 
