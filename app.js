@@ -917,6 +917,14 @@ async function loadAnnualExcelArchive() {
                   <td>
                     
 <div class="annual-actions">
+
+  <button
+    type="button"
+    class="annual-detail-btn"
+    data-annual-detail="${item.id}">
+    İçeriği Gör
+  </button>
+
   <button
     type="button"
     class="annual-download-btn"
@@ -930,6 +938,7 @@ async function loadAnnualExcelArchive() {
     data-annual-delete="${item.id}">
     Sil
   </button>
+
 </div>
 
                   </td>
