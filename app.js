@@ -782,8 +782,8 @@ async function addCustomer(e) {
         movement_type: "opening",
         amount: openingBalance,
         description: openingType === "payable"
-          ? "Açılış bakiyesi - Borcumuz"
-          : "Açılış bakiyesi - Alacağımız",
+  ? "Açılış bakiyesi - Alacak (-)"
+  : "Açılış bakiyesi - Borç (+)",
         movement_date: new Date().toLocaleDateString("en-CA"),
         created_by: currentUser.id
       });
