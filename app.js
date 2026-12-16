@@ -985,6 +985,677 @@ async function loadAnnualExcelArchive() {
 
 window.saveAnnualExcelArchive = saveAnnualExcelArchive;
 window.loadAnnualExcelArchive = loadAnnualExcelArchive;
+
+// YILLIK EXCEL ARŞİVİ - DETAY PENCERESİ
+async function openAnnualArchiveDetail(id) {
+  let dialog = document.getElementById("annualArchiveDetailDialog");
+
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "annualArchiveDetailDialog";
+    dialog.className = "app-dialog";
+    document.body.appendChild(dialog);
+  }
+
+  if (dialog.open) dialog.close();
+
+  dialog.innerHTML = `
+    <h3>Yıllık Excel raporu yükleniyor...</h3>
+    <p class="muted">Dosya okunuyor.</p>
+  `;
+
+  dialog.showModal();
+
+  // Detay penceresinin tasarımı
+  if (!document.getElementById("annualDetailPermanentStyle")) {
+    const style = document.createElement("style");
+    style.id = "annualDetailPermanentStyle";
+
+    style.textContent = `
+      #annualArchiveDetailDialog {
+        width:min(980px,calc(100% - 24px));
+        max-width:980px;
+        max-height:90vh;
+        padding:22px;
+        border:0;
+        border-radius:20px;
+        overflow:auto;
+        box-sizing:border-box;
+      }
+
+      #annualArchiveDetailDialog::backdrop {
+        background:rgba(16,36,58,.58);
+        backdrop-filter:blur(3px);
+      }
+
+      #annualArchiveDetailDialog .annual-detail-head {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        margin-bottom:8px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-head h3 {
+        margin:0;
+        color:#183653;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-close {
+        border:0;
+        border-radius:10px;
+        background:#fff0e5;
+        color:#df5c12;
+        padding:10px 14px;
+        cursor:pointer;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-year-summary {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+        margin:18px 0;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card {
+        min-width:0;
+        padding:14px;
+        border:1px solid #e2e8f0;
+        border-radius:13px;
+        background:white;
+        box-shadow:0 4px 14px rgba(16,36,58,.05);
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card span {
+        display:block;
+        color:#64748b;
+        font-size:12px;
+        font-weight:700;
+        margin-bottom:9px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card strong {
+        display:block;
+        font-size:17px;
+        overflow-wrap:anywhere;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card:nth-child(1) {
+        border-top:4px solid #21945b;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card:nth-child(2) {
+        border-top:4px solid #e87535;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-card:nth-child(3) {
+        border-top:4px solid #326db3;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-month-area {
+        margin:20px 0;
+        padding:16px;
+        border-radius:15px;
+        background:#f5f7fa;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-month-area h4 {
+        margin:0 0 12px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-months {
+        display:grid;
+        grid-template-columns:repeat(6,minmax(0,1fr));
+        gap:8px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-month {
+        min-width:0;
+        padding:10px 4px;
+        border:1px solid #e1e7ef;
+        border-radius:10px;
+        background:white;
+        color:#183653;
+        font-weight:700;
+        cursor:pointer;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-month.active {
+        background:linear-gradient(135deg,#f58a36,#df5c12);
+        color:white;
+        border-color:#df5c12;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-layout {
+        display:grid;
+        grid-template-columns:155px minmax(0,1fr);
+        gap:14px;
+        align-items:start;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-menu {
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-menu button {
+        min-height:100px;
+        padding:12px 6px;
+        border:1px solid #e2e8f0;
+        border-radius:14px;
+        background:#f5f7fa;
+        color:#183653;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:7px;
+        cursor:pointer;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-menu button.active {
+        background:linear-gradient(135deg,#f58a36,#df5c12);
+        color:white;
+        border-color:#df5c12;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-menu button span {
+        font-size:23px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-menu button small {
+        font-size:11px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-content {
+        min-width:0;
+        padding:14px;
+        border:1px solid #e2e8f0;
+        border-radius:14px;
+        background:white;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-content h4 {
+        margin-top:0;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-table {
+        max-height:390px;
+        overflow:auto;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-table table {
+        width:100%;
+        min-width:240px;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-month-summary {
+        margin-top:18px;
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+      }
+
+      #annualArchiveDetailDialog .annual-month-total {
+        padding:13px;
+        border:1px solid #e2e8f0;
+        border-radius:12px;
+        background:#fff;
+        min-width:0;
+      }
+
+      #annualArchiveDetailDialog .annual-month-total span {
+        display:block;
+        color:#64748b;
+        font-size:11px;
+        margin-bottom:7px;
+      }
+
+      #annualArchiveDetailDialog .annual-month-total strong {
+        display:block;
+        font-size:15px;
+        overflow-wrap:anywhere;
+      }
+
+      #annualArchiveDetailDialog .annual-detail-btn {
+        background:#fff0e5;
+        color:#bd5a16;
+        border:1px solid #f5c39f;
+        border-radius:9px;
+        padding:8px 11px;
+        cursor:pointer;
+        font-weight:700;
+      }
+
+      @media(max-width:560px) {
+        #annualArchiveDetailDialog {
+          padding:14px;
+          width:calc(100% - 16px);
+          max-height:92vh;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-months {
+          grid-template-columns:repeat(4,minmax(0,1fr));
+          gap:6px;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-layout {
+          grid-template-columns:100px minmax(0,1fr);
+          gap:8px;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-menu button {
+          min-height:90px;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-menu button strong {
+          font-size:12px;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-content {
+          padding:8px;
+        }
+
+        #annualArchiveDetailDialog .annual-detail-year-summary,
+        #annualArchiveDetailDialog .annual-detail-month-summary {
+          grid-template-columns:1fr;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  const safe = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const money = value =>
+    Number(value || 0).toLocaleString("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " ₺";
+
+  try {
+    const { data: record, error } = await supabase
+      .from("excel_annual_archive")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    const { data: signed, error: signedError } = await supabase.storage
+      .from("excel-annual-archive")
+      .createSignedUrl(record.storage_path, 60);
+
+    if (signedError) throw signedError;
+
+    const response = await fetch(signed.signedUrl);
+
+    if (!response.ok) {
+      throw new Error("Excel dosyası okunamadı.");
+    }
+
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(await response.arrayBuffer());
+
+    const sheet = workbook.getWorksheet("Aylık Gelir-Gider");
+
+    if (!sheet) {
+      throw new Error("Aylık Gelir-Gider sayfası bulunamadı.");
+    }
+
+    const months = [
+      "Ocak", "Şubat", "Mart", "Nisan",
+      "Mayıs", "Haziran", "Temmuz", "Ağustos",
+      "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+
+    const normalize = value =>
+      String(value || "").trim().toLocaleUpperCase("tr-TR");
+
+    const getLabel = row =>
+      String(
+        sheet.getCell(row, 1).text ||
+        sheet.getCell(row, 1).value ||
+        ""
+      ).trim();
+
+    const getAmount = (row, col) => {
+      const raw = sheet.getCell(row, col).value;
+
+      const value =
+        raw && typeof raw === "object" && "result" in raw
+          ? raw.result
+          : raw;
+
+      const number = Number(value || 0);
+
+      return Number.isFinite(number) ? number : 0;
+    };
+
+    let incomeHeader = 0;
+    let expenseHeader = 0;
+    let incomeTotalRow = 0;
+    let expenseTotalRow = 0;
+    let netTotalRow = 0;
+
+    for (let r = 1; r <= sheet.rowCount; r++) {
+      const label = normalize(getLabel(r));
+
+      if (label === "GELİRLER") incomeHeader = r;
+      if (label === "GİDERLER") expenseHeader = r;
+      if (label === "TOPLAM GELİR") incomeTotalRow = r;
+      if (label === "TOPLAM GİDER") expenseTotalRow = r;
+
+      if (
+        label === "AYLIK NET SONUÇ" ||
+        label === "NET SONUÇ"
+      ) {
+        netTotalRow = r;
+      }
+    }
+
+    if (!incomeHeader || !expenseHeader) {
+      throw new Error("Gelir veya gider bölümü bulunamadı.");
+    }
+
+    const incomeItems = [];
+
+    for (let r = incomeHeader + 1; r < expenseHeader; r++) {
+      const name = getLabel(r);
+
+      if (!name || normalize(name).includes("TOPLAM")) continue;
+
+      incomeItems.push({
+        name,
+        values: months.map((_, index) =>
+          getAmount(r, index + 2)
+        )
+      });
+    }
+
+    const expenseItems = [];
+
+    for (let r = expenseHeader + 1; r <= sheet.rowCount; r++) {
+      const name = getLabel(r);
+      const normalizedName = normalize(name);
+
+      if (
+        normalizedName.includes("TOPLAM GİDER") ||
+        normalizedName.includes("AYLIK NET") ||
+        normalizedName === "NET SONUÇ"
+      ) {
+        break;
+      }
+
+      if (!name) continue;
+
+      expenseItems.push({
+        name,
+        values: months.map((_, index) =>
+          getAmount(r, index + 2)
+        )
+      });
+    }
+
+    if (!incomeItems.length || !expenseItems.length) {
+      throw new Error("Gelir veya gider kalemleri okunamadı.");
+    }
+
+    const monthData = months.map((name, index) => {
+      const col = index + 2;
+
+      const income = incomeTotalRow
+        ? getAmount(incomeTotalRow, col)
+        : incomeItems.reduce(
+            (sum, item) => sum + item.values[index], 0
+          );
+
+      const expense = expenseTotalRow
+        ? getAmount(expenseTotalRow, col)
+        : expenseItems.reduce(
+            (sum, item) => sum + item.values[index], 0
+          );
+
+      const net = netTotalRow
+        ? getAmount(netTotalRow, col)
+        : income - expense;
+
+      return { name, income, expense, net };
+    });
+
+    let selectedMonth = monthData.findIndex(
+      month => month.income !== 0 || month.expense !== 0
+    );
+
+    if (selectedMonth < 0) selectedMonth = 0;
+
+    let selectedType = "income";
+
+    dialog.innerHTML = `
+      <div class="annual-detail-head">
+        <h3>${safe(record.year)} - Yıllık Excel İçeriği</h3>
+        <button type="button"
+                class="annual-detail-close"
+                data-annual-detail-close>✕</button>
+      </div>
+
+      <p class="muted">${safe(record.file_name)}</p>
+
+      <div>
+        <h4>Yıllık Genel Toplamlar</h4>
+
+        <div class="annual-detail-year-summary">
+          <div class="annual-detail-card">
+            <span>YILLIK TOPLAM GELİR</span>
+            <strong style="color:#21945b">
+              ${money(record.total_income)}
+            </strong>
+          </div>
+
+          <div class="annual-detail-card">
+            <span>YILLIK TOPLAM GİDER</span>
+            <strong style="color:#dc3545">
+              ${money(record.total_expense)}
+            </strong>
+          </div>
+
+          <div class="annual-detail-card">
+            <span>YILLIK NET BAKİYE</span>
+            <strong>${money(record.net_balance)}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="annual-detail-month-area">
+        <h4>İncelemek İstediğiniz Ayı Seçin</h4>
+
+        <div class="annual-detail-months">
+          ${months.map((month, index) => `
+            <button type="button"
+                    class="annual-detail-month"
+                    data-annual-month="${index}">
+              ${month}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="annual-detail-layout">
+        <div class="annual-detail-menu">
+          <button type="button"
+                  class="active"
+                  data-annual-section="income">
+            <span>↗</span>
+            <strong>GELİRLER</strong>
+            <small>Gelir kalemleri</small>
+          </button>
+
+          <button type="button"
+                  data-annual-section="expense">
+            <span>↘</span>
+            <strong>GİDERLER</strong>
+            <small>Gider kalemleri</small>
+          </button>
+        </div>
+
+        <div class="annual-detail-content">
+          <h4 id="annualDetailTableTitle"></h4>
+
+          <div class="annual-detail-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Açıklama</th>
+                  <th style="text-align:right">Tutar</th>
+                </tr>
+              </thead>
+
+              <tbody id="annualDetailRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="annual-detail-month-summary">
+        <div class="annual-month-total">
+          <span id="annualMonthIncomeLabel">AYLIK GELİR</span>
+          <strong id="annualMonthIncome" style="color:#21945b"></strong>
+        </div>
+
+        <div class="annual-month-total">
+          <span id="annualMonthExpenseLabel">AYLIK GİDER</span>
+          <strong id="annualMonthExpense" style="color:#dc3545"></strong>
+        </div>
+
+        <div class="annual-month-total">
+          <span id="annualMonthNetLabel">AYLIK NET SONUÇ</span>
+          <strong id="annualMonthNet"></strong>
+        </div>
+      </div>
+
+      <div style="text-align:right;margin-top:18px">
+        <button type="button"
+                class="primary"
+                data-annual-detail-close>
+          Kapat
+        </button>
+      </div>
+    `;
+
+    function updateDetail() {
+      const current = monthData[selectedMonth];
+
+      const items = selectedType === "income"
+        ? incomeItems
+        : expenseItems;
+
+      document.getElementById("annualDetailTableTitle").textContent =
+        current.name + " " + record.year +
+        (selectedType === "income"
+          ? " - Gelir Kalemleri"
+          : " - Gider Kalemleri");
+
+      document.getElementById("annualDetailRows").innerHTML =
+        items.length
+          ? items.map(item => `
+              <tr>
+                <td>${safe(item.name)}</td>
+                <td style="text-align:right;white-space:nowrap;">
+                  ${money(item.values[selectedMonth])}
+                </td>
+              </tr>
+            `).join("")
+          : '<tr><td colspan="2">Kayıt bulunamadı.</td></tr>';
+
+      document.getElementById("annualMonthIncomeLabel").textContent =
+        current.name.toLocaleUpperCase("tr-TR") + " GELİR";
+
+      document.getElementById("annualMonthExpenseLabel").textContent =
+        current.name.toLocaleUpperCase("tr-TR") + " GİDER";
+
+      document.getElementById("annualMonthNetLabel").textContent =
+        current.name.toLocaleUpperCase("tr-TR") + " NET SONUÇ";
+
+      document.getElementById("annualMonthIncome").textContent =
+        money(current.income);
+
+      document.getElementById("annualMonthExpense").textContent =
+        money(current.expense);
+
+      const netElement = document.getElementById("annualMonthNet");
+
+      netElement.textContent = money(current.net);
+      netElement.style.color =
+        current.net >= 0 ? "#21945b" : "#dc3545";
+
+      dialog.querySelectorAll("[data-annual-month]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          Number(button.dataset.annualMonth) === selectedMonth
+        );
+      });
+    }
+
+    dialog.querySelectorAll("[data-annual-month]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedMonth = Number(button.dataset.annualMonth);
+        updateDetail();
+      });
+    });
+
+    dialog.querySelectorAll("[data-annual-section]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedType = button.dataset.annualSection;
+
+        dialog.querySelectorAll("[data-annual-section]").forEach(tab => {
+          tab.classList.toggle("active", tab === button);
+        });
+
+        updateDetail();
+      });
+    });
+
+    dialog.querySelectorAll("[data-annual-detail-close]").forEach(button => {
+      button.addEventListener("click", () => dialog.close());
+    });
+
+    updateDetail();
+
+  } catch (error) {
+    console.error("Yıllık detay hatası:", error);
+
+    dialog.innerHTML = `
+      <h3>Yıllık rapor açılamadı</h3>
+      <p>${safe(error.message)}</p>
+      <button type="button"
+              class="primary"
+              data-annual-detail-close>Kapat</button>
+    `;
+
+    dialog.querySelector("[data-annual-detail-close]")
+      ?.addEventListener("click", () => dialog.close());
+  }
+}
+
+window.openAnnualArchiveDetail = openAnnualArchiveDetail;
+
+// Yıllık arşiv detay butonu
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-annual-detail]");
+  if (!button) return;
+
+  openAnnualArchiveDetail(button.dataset.annualDetail);
+});
+
 async function downloadAnnualExcelArchive(id) {
   try {
     const { data: record, error } = await supabase
