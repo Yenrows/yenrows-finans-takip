@@ -679,65 +679,6 @@ function openNewTransaction(){ $("transactionForm").reset();$("transactionId").v
 async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$("transactionId").value=t.id;$("transactionDialogTitle").textContent="Kaydı düzenle";$("txType").value=t.type;fillCategories(t.type,t.category);$("txDate").value=t.date;$("txMethod").value=t.payment_method||"Diğer";$("txAmount").value=t.amount;$("txDescription").value=t.description||"";fillCustomerOptions(t.customer_id||"");$("transactionDialog").showModal()}
 async function saveTransaction(e){e.preventDefault();const id=$("transactionId").value;const data={type:$("txType").value,date:$("txDate").value,category:$("txCategory").value,payment_method:$("txMethod").value,amount:Number($("txAmount").value),description:$("txDescription").value.trim()||null,customer_id:$("txCustomer").value||null,created_by:currentUser.id};const q=id?supabase.from("transactions").update(data).eq("id",id):supabase.from("transactions").insert(data);const {error}=await q;if(error){setMessage("transactionMessage",error.message,"error");return} $("transactionDialog").close();await loadAll();toast("Kayıt kaydedildi")}
 async function deleteTransaction(id){if(!confirm("Bu finans kaydı silinsin mi?"))return;const {error}=await supabase.from("transactions").delete().eq("id",id);if(error)return toast(error.message);await loadAll();toast("Kayıt silindi")}
-  
-// AYARLARDAN YENİ FİRMA OLUŞTURMA
-async function addCustomerDefinition(e) {
-  e.preventDefault();
-
-  const name = $("customerDefinitionName").value.trim();
-
-  if (!name) {
-    toast("Firma adı girin.");
-    return;
-  }
-
-  const exists = customers.some(
-    c => c.name.toLocaleLowerCase("tr-TR") === name.toLocaleLowerCase("tr-TR")
-  );
-
-  if (exists) {
-    toast("Bu firma zaten kayıtlı.");
-    return;
-  }
-
-  const { error } = await supabase
-    .from("customers")
-    .insert({
-      name,
-      balance: 0,
-      created_by: currentUser.id
-    });
-
-  if (error) {
-    toast(error.message);
-    return;
-  }
-
-  $("customerDefinitionForm").reset();
-
-  await loadAll();
-  renderCustomerDefinitions();
-
-  toast("Firma başarıyla oluşturuldu.");
-}
-
-
-// FİRMA TANIMLARINI LİSTELEME
-function renderCustomerDefinitions() {
-  const rows = $("customerDefinitionRows");
-
-  if (!customers.length) {
-    rows.innerHTML = "<p>Henüz firma bulunmuyor.</p>";
-    return;
-  }
-
-  rows.innerHTML = customers.map(c => `
-    <div class="customer-definition-item">
-      <strong>${esc(c.name)}</strong>
-      <span>${c.is_closed ? "Pasif" : "Aktif"}</span>
-    </div>
-  `).join("");
-}
 
 
 // MEVCUT CARİ EKLEME FONKSİYONU
