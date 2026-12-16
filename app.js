@@ -1979,7 +1979,7 @@ const expenseItems = [...expenseMap.values()]
 
       incomeSheet.getCell(row, 1).value = name;
 
-      values.forEach((amount, m) => {
+     values.forEach((amount, m) => {
         incomeSheet.getCell(row, m + 2).value = amount;
       });
 
