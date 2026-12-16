@@ -296,9 +296,9 @@ async function openCustomerDetail(customerId) {
   if (customer.is_closed) {
     status.textContent = "Kapalı Cari";
   } else if (balance > 0) {
-    status.textContent = "Alacağımız var";
-  } else if (balance < 0) {
-    status.textContent = "Borcumuz var";
+  status.textContent = "Borç (+)";
+} else if (balance < 0) {
+  status.textContent = "Alacak (-)";
   } else {
     status.textContent = "Dengede";
   }
