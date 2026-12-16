@@ -935,10 +935,12 @@
           <div class="preview-fields">
             <div class="preview-field">
               <label for="customerMovementType">İşlem Türü</label>
-              <select id="customerMovementType" required>
-                <option value="credit">Alınan</option>
-                <option value="debit">Ödenen</option>
-              </select>
+              
+<select id="customerMovementType" required>
+  <option value="debit">Borç (+)</option>
+  <option value="credit">Alacak (-)</option>
+</select>
+
             </div>
 
             <div class="preview-field">
