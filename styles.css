@@ -4612,3 +4612,24 @@ html body dialog#customerDialog::backdrop {
     width: calc(100% + 30px) !important;
   }
 }
+/* KAPATMA TUŞU - SON BOYUT VE KONUM */
+
+#categoryManagerDialog .dialog-head button,
+#categoryManagerDialog .dialog-head .icon-btn {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+
+  right: 42px !important;
+  top: 50% !important;
+  left: auto !important;
+  transform: translateY(-50%) !important;
+
+  padding: 0 !important;
+  border-radius: 8px !important;
+  font-size: 17px !important;
+  line-height: 26px !important;
+}
