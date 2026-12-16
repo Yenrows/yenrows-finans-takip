@@ -2866,13 +2866,9 @@ document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
     $("customerDialog").showModal();
   };
 
-  $("customerForm").onsubmit=addCustomer;
+  
+$("customerForm").onsubmit = addCustomer;
 $("customerMovementForm").onsubmit = saveCustomerMovement;
-$("customerDefinitionsBtn").onclick = () => {
-  $("customerDefinitionForm").reset();
-  renderCustomerDefinitions();
-  $("customerDefinitionsDialog").showModal();
-};
 
 $("customerDefinitionForm").onsubmit = addCustomerDefinition;
   
