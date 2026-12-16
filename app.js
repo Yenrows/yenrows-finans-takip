@@ -1701,14 +1701,7 @@ if (saveButton) {
     }
   };
 }
- // TARİH ARALIĞI EXCEL İNDİRME BUTONU
-document.addEventListener("click", function(event) {
-  const button = event.target.closest("#yenrowsRangeDownload");
 
-  if (!button) return;
-
-  exportMonthlyArchiveRange();
-}); 
 }
 async function loadExcelArchive() {
   const list = $("excelImportList");
@@ -2071,7 +2064,14 @@ async function exportMonthlyArchiveRange() {
     toast(error.message || "Excel oluşturulamadı.");
   }
 }
+  
+// TARİH ARALIĞI EXCEL İNDİRME BUTONU
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("#yenrowsRangeDownload");
+  if (!button) return;
 
+  exportMonthlyArchiveRange();
+});
 
 async function openExcelArchiveDetail(id) {
   const { data, error } = await supabase
