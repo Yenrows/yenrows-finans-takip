@@ -3564,3 +3564,27 @@ html body dialog#customerDialog::backdrop {
   background: #df5c12;
   border-color: #df5c12;
 }
+
+/* YENROWS - PASIF CARI SIL BUTONU */
+
+#customersPage td button.customer-delete-btn,
+#customersPage button.customer-delete-btn {
+  background: #f58a36 !important;
+  background-color: #f58a36 !important;
+  color: #ffffff !important;
+  border: 1px solid #f58a36 !important;
+  border-radius: 8px !important;
+  padding: 7px 13px !important;
+  margin-left: 6px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+#customersPage td button.customer-delete-btn:hover,
+#customersPage button.customer-delete-btn:hover {
+  background: #df5c12 !important;
+  background-color: #df5c12 !important;
+  color: #ffffff !important;
+  border-color: #df5c12 !important;
+}
