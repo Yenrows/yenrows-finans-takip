@@ -4633,3 +4633,223 @@ html body dialog#customerDialog::backdrop {
   font-size: 17px !important;
   line-height: 26px !important;
 }
+
+/* YENROWS - KULLANICI YÖNETİMİ PREMIUM TASARIM */
+
+#userManagerDialog {
+  width: min(680px, 94vw);
+  max-width: 680px;
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #f3f6fa;
+  color: #263e55;
+  box-shadow: 0 28px 90px rgba(16,36,58,.30);
+}
+
+#userManagerDialog::backdrop {
+  background: rgba(9,25,43,.68);
+  backdrop-filter: blur(6px);
+}
+
+#userManagerDialog > .dialog-head {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  margin: 0;
+  padding: 25px 65px;
+  box-sizing: border-box;
+  background: linear-gradient(120deg,#f59a45,#ed7628 48%,#d94d13);
+  border-radius: 0;
+  color: white;
+}
+
+#userManagerDialog > .dialog-head h2 {
+  margin: 0;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  text-align: center;
+}
+
+#userManagerDialog > .dialog-head button {
+  position: absolute;
+  top: 50%;
+  right: 35px;
+  left: auto;
+  transform: translateY(-50%);
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.45);
+  background: rgba(255,255,255,.18);
+  color: white;
+  font-size: 11px;
+}
+
+#userManagerDialog .admin-dialog-content {
+  padding: 25px 27px 30px;
+  max-height: calc(88vh - 120px);
+  overflow-y: auto;
+}
+
+#userManagerDialog .admin-dialog-content h3 {
+  margin: 0 0 17px;
+  color: #263e55;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+#userManagerDialog #createEmployeeForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 22px;
+  margin: 0 0 25px;
+  border-radius: 21px;
+  background: white;
+  border: 1px solid #e7edf4;
+  box-shadow: 0 6px 22px rgba(25,50,75,.045);
+}
+
+#userManagerDialog #createEmployeeForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #263e55;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#userManagerDialog #createEmployeeForm input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #e1e8f0;
+  border-radius: 12px;
+  background: #f6f8fb;
+  color: #263e55;
+  font-size: 13px;
+}
+
+#userManagerDialog #createEmployeeForm button {
+  grid-column: 1 / -1;
+  height: 48px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#f59a45,#e45d19);
+  color: white;
+  font-weight: 800;
+}
+
+#userManagerDialog hr {
+  border: 0;
+  border-top: 1px solid #e3eaf1;
+  margin: 23px 0;
+}
+
+#userManagerDialog #reloadAdminUsers {
+  width: 100%;
+  height: 43px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+#userManagerDialog #adminUserList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+#userManagerDialog #adminUserList > div {
+  padding: 16px;
+  margin: 0;
+  border: 1px solid #e7edf4;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(25,50,75,.035);
+}
+
+#userManagerDialog #adminUserList .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#userManagerDialog #adminUserList strong {
+  color: #263e55;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#userManagerDialog #adminUserList .muted {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #25845d;
+}
+
+#userManagerDialog #adminUserList button {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #fff0e4;
+  color: #d86620;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#userManagerDialog #adminPermissionEditor {
+  padding: 20px;
+  border: 1px solid #e7edf4;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 5px 18px rgba(25,50,75,.04);
+}
+
+#userManagerDialog #adminPermissionEditor label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  margin: 7px 0;
+  border: 1px solid #edf0f4;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+@media(max-width:560px) {
+  #userManagerDialog {
+    width: 94vw;
+  }
+
+  #userManagerDialog .admin-dialog-content {
+    padding: 18px 15px 22px;
+  }
+
+  #userManagerDialog #createEmployeeForm {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  #userManagerDialog #createEmployeeForm button {
+    grid-column: 1;
+  }
+
+  #userManagerDialog > .dialog-head button {
+    right: 16px;
+  }
+
+  #userManagerDialog #adminUserList .row {
+    align-items: flex-start;
+  }
+}
