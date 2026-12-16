@@ -358,13 +358,15 @@ async function loadCustomerMovements(customerId) {
 
   customerMovementData = data || [];
 
-  const totalReceived = customerMovementData
-    .filter(m => ["credit", "collection"].includes(m.movement_type))
-    .reduce((sum, m) => sum + Number(m.amount || 0), 0);
+ // BORÇ (+): Bizim alacağımız
+const totalReceived = customerMovementData
+  .filter(m => ["debit", "payment"].includes(m.movement_type))
+  .reduce((sum, m) => sum + Number(m.amount || 0), 0);
 
-  const totalPaid = customerMovementData
-    .filter(m => ["debit", "payment"].includes(m.movement_type))
-    .reduce((sum, m) => sum + Number(m.amount || 0), 0);
+// ALACAK (-): Bizim borcumuz
+const totalPaid = customerMovementData
+  .filter(m => ["credit", "collection"].includes(m.movement_type))
+  .reduce((sum, m) => sum + Number(m.amount || 0), 0);
 
   if ($("customerTotalReceived")) {
     $("customerTotalReceived").textContent = fmt(totalReceived);
@@ -382,12 +384,12 @@ function renderCustomerMovements() {
   const toggle = $("customerMovementToggle");
 
   const movementNames = {
-    opening: "Açılış Bakiyesi",
-    debit: "Ödenen",
-    credit: "Alınan",
-    collection: "Alınan",
-    payment: "Ödenen"
-  };
+  opening: "Açılış Bakiyesi",
+  debit: "Borç (+)",
+  payment: "Borç (+)",
+  credit: "Alacak (-)",
+  collection: "Alacak (-)"
+};
 
   const movementClass = {
     debit: "movement-debit",
@@ -414,10 +416,10 @@ function renderCustomerMovements() {
     const type = m.movement_type;
 
     const sign = ["debit", "payment"].includes(type)
-      ? "+ "
-      : ["credit", "collection"].includes(type)
-        ? "− "
-        : "";
+  ? "+ "
+  : ["credit", "collection"].includes(type)
+    ? "− "
+    : "";
 
     return `
       <tr>
