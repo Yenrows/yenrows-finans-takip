@@ -4097,3 +4097,12 @@ if ($("settingsForm")) {
     saveSettings(e);
   };
 }
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-delete-customer]");
+
+  if (!button) return;
+
+  const customerId = button.dataset.deleteCustomer;
+
+  deletePassiveCustomer(customerId);
+});
