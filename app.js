@@ -1097,6 +1097,8 @@ if (summary) {
       number: String(index + 1).padStart(2, "0")
     }));
 
+    
+
     // Seçilen ay dışındaki aylara veri yazılmaz.
     const activeMonths = months.filter(m =>
       selectedMonth === "all" ||
@@ -1180,6 +1182,7 @@ if (summary) {
         incomeSheet.getCell(row, col).value = null;
       }
     }
+    
 
     // Gelir satırları: 5-9.
     paymentMethods.forEach((method, index) => {
@@ -1698,8 +1701,15 @@ if (saveButton) {
     }
   };
 }
-  
-}
+ // TARİH ARALIĞI EXCEL İNDİRME BUTONU
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("#yenrowsRangeDownload");
+
+  if (!button) return;
+
+  exportMonthlyArchiveRange();
+}); 
+
 async function loadExcelArchive() {
   const list = $("excelImportList");
   if (!list) return;
