@@ -1855,14 +1855,39 @@ async function exportMonthlyArchiveRange() {
     const incomeMap = new Map();
     const expenseMap = new Map();
 
-    const cleanCategoryName = value =>
-  String(value || "")
+    
+const cleanCategoryName = value => {
+  let name = String(value || "")
     .normalize("NFKC")
     .replace(/\s+/g, " ")
     .trim();
 
+  // Kesin yazım hatalarını düzelt.
+  const corrections = [
+    [/\bhusur\b/giu, "Huzur"],
+    [/\bkomisayon\b/giu, "Komisyon"],
+    [/\bkiredi\b/giu, "Kredi"],
+    [/\bkatmadeğer\b/giu, "Katma Değer"],
+    [/\bcihazi\b/giu, "cihazı"]
+  ];
+
+  corrections.forEach(([pattern, replacement]) => {
+    name = name.replace(pattern, replacement);
+  });
+
+  // Parantez ve noktalama çevresindeki gereksiz boşlukları düzenle.
+  name = name
+    .replace(/\s*\(\s*/g, " (")
+    .replace(/\s*\)\s*/g, ") ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return name;
+};
+
 const categoryKey = value =>
   cleanCategoryName(value).toLocaleLowerCase("tr-TR");
+
 
     const monthlyTotals = Array.from({ length: 12 }, () => ({
       income: 0,
