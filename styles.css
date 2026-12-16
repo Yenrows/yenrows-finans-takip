@@ -3885,3 +3885,31 @@ html body dialog#customerDialog::backdrop {
     font-size: 18px;
   }
 }
+
+#customerDetailDialog .preview-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+#customerDetailDialog .preview-history-head h3 {
+  margin: 0;
+}
+
+#customerDetailDialog .preview-history-toggle {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #183653;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#customerDetailDialog .preview-history-toggle:hover {
+  background: #e87525;
+}
