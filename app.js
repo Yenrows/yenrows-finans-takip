@@ -276,11 +276,11 @@ function renderCustomers() {
         <td class="right">
   <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
   ${selectedTab === "passive" ? `
-    <button
-      class="customer-delete-btn"
-      onclick="deletePassiveCustomer('${c.id}')"
-      type="button"
-    >Sil</button>
+   <button
+  class="customer-delete-btn"
+  data-delete-customer="${c.id}"
+  type="button"
+>Sil</button>
   ` : ""}
 </td>
       </tr>
