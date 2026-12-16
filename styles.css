@@ -4975,4 +4975,124 @@ html body dialog#customerDialog::backdrop {
   content: "AKTİF HESAPLAR";
   color: #7658aa;
 }
-#dashboardPage .panel:has(#monthlyChart) {
+#dashboardPage .panel:has(#monthlyChart) {}
+
+/* =========================================
+   YENROWS - MOBİL EKRAN SON DÜZENLEMELER
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Üst alanda logo */
+  #appView .topbar {
+    position: relative !important;
+    padding-left: 105px !important;
+    min-height: 78px !important;
+    height: 78px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #appView .topbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 95px;
+    height: 42px;
+    background-image: url("https://raw.githubusercontent.com/Yenrows/yenrows-finans-takip/main/yenrows-logo-transparent.png");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: contain;
+  }
+
+  #appView .sidebar .brand {
+    display: none !important;
+  }
+
+  /* Alt menü */
+  #appView .sidebar {
+    height: 72px !important;
+    padding: 7px 5px 9px !important;
+    display: flex !important;
+    flex-direction: row !important;
+  }
+
+  #appView .sidebar nav {
+    display: flex !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    justify-content: space-between !important;
+    gap: 5px !important;
+  }
+
+  #appView .sidebar .nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 5px 1px !important;
+    gap: 5px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  #appView .sidebar .nav-item span {
+    display: block !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    text-align: center !important;
+    letter-spacing: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Sayfa içi yazı boyutları */
+  #appView .page h2 {
+    font-size: 20px !important;
+  }
+
+  #appView .page h3 {
+    font-size: 17px !important;
+  }
+
+  #appView .page h4 {
+    font-size: 15px !important;
+  }
+
+  #appView .page p,
+  #appView .page label,
+  #appView .page .muted {
+    font-size: 13px !important;
+  }
+
+  #appView .page .stat-card span {
+    font-size: 11px !important;
+  }
+
+  #appView .page .stat-card strong {
+    font-size: 18px !important;
+  }
+
+  #appView .page table th,
+  #appView .page table td {
+    font-size: 12px !important;
+  }
+
+  #appView .page button {
+    font-size: 13px !important;
+  }
+
+  #appView .topbar h2 {
+    font-size: 19px !important;
+  }
+
+  #appView .main {
+    padding-bottom: 90px !important;
+  }
+}
+
