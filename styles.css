@@ -3479,3 +3479,56 @@ html body dialog#customerDialog::backdrop {
     width: 100% !important;
   }
 }
+
+/* YENROWS - CARI HESAPLAR OZET KARTLARI */
+
+#customersPage .stats-grid.customer-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+#customersPage .stats-grid.customer-stats > .stat-card {
+  min-width: 0 !important;
+  border-radius: 17px !important;
+  box-shadow: 0 5px 18px rgba(25,42,62,.045) !important;
+}
+
+#customersPage .stats-grid.customer-stats > .stat-card:nth-child(1) {
+  background: #edf5ff !important;
+  border: 1px solid #d6e6f8 !important;
+}
+
+#customersPage .stats-grid.customer-stats > .stat-card:nth-child(2) {
+  background: #eaf8f0 !important;
+  border: 1px solid #d0ebdc !important;
+}
+
+#customersPage .stats-grid.customer-stats > .stat-card:nth-child(3) {
+  background: #fff0ed !important;
+  border: 1px solid #f5dcd5 !important;
+}
+
+#customersPage .stats-grid.customer-stats > .stat-card:nth-child(4) {
+  background: #fff6e7 !important;
+  border: 1px solid #f0e2c3 !important;
+}
+
+#customersPage .stats-grid.customer-stats .stat-card span,
+#customersPage .stats-grid.customer-stats .stat-card strong,
+#customersPage .stats-grid.customer-stats .stat-card small {
+  color: #172b43 !important;
+}
+
+@media (max-width: 850px) {
+  #customersPage .stats-grid.customer-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #customersPage .stats-grid.customer-stats {
+    grid-template-columns: 1fr !important;
+  }
+}
