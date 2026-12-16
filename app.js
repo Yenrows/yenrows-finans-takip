@@ -1709,7 +1709,7 @@ document.addEventListener("click", function(event) {
 
   exportMonthlyArchiveRange();
 }); 
-
+}
 async function loadExcelArchive() {
   const list = $("excelImportList");
   if (!list) return;
