@@ -1855,6 +1855,15 @@ async function exportMonthlyArchiveRange() {
     const incomeMap = new Map();
     const expenseMap = new Map();
 
+    const cleanCategoryName = value =>
+  String(value || "")
+    .normalize("NFKC")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const categoryKey = value =>
+  cleanCategoryName(value).toLocaleLowerCase("tr-TR");
+
     const monthlyTotals = Array.from({ length: 12 }, () => ({
       income: 0,
       expense: 0
@@ -1883,11 +1892,17 @@ async function exportMonthlyArchiveRange() {
         const name = String(entry.name || "").trim();
         if (!name || excludedArchiveNames.has(normalize(name))) return;
 
-        if (!incomeMap.has(name)) {
-          incomeMap.set(name, Array(12).fill(0));
-        }
+        const cleanName = cleanCategoryName(name);
+const key = categoryKey(name);
 
-        incomeMap.get(name)[m] += Number(entry.amount || 0);
+if (!incomeMap.has(key)) {
+  incomeMap.set(key, {
+    name: cleanName,
+    values: Array(12).fill(0)
+  });
+}
+
+incomeMap.get(key).values[m] += Number(entry.amount || 0);
       });
 
       (Array.isArray(item.expenses) ? item.expenses : []).forEach(entry => {
