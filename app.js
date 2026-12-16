@@ -192,7 +192,7 @@ async function deletePassiveCustomer(customerId) {
   toast("Pasif cari başarıyla silindi.");
 }
 
-
+window.deletePassiveCustomer = deletePassiveCustomer;
 
 function renderCustomers() {
   const totalReceivables = customers
