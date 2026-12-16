@@ -4853,3 +4853,125 @@ html body dialog#customerDialog::backdrop {
     align-items: flex-start;
   }
 }
+/* YENROWS - CARİ HESAPLAR ÖZET KARTLARI */
+
+#customersPage .stat-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 24px 23px !important;
+  min-height: 145px !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 9px 25px rgba(28,48,70,.07) !important;
+  transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+#customersPage .stat-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 15px 30px rgba(28,48,70,.12) !important;
+}
+
+#customersPage .stat-card:nth-child(1) {
+  background: linear-gradient(135deg,#fff8ef,#ffead7) !important;
+}
+
+#customersPage .stat-card:nth-child(2) {
+  background: linear-gradient(135deg,#f0fbf5,#dff4e8) !important;
+}
+
+#customersPage .stat-card:nth-child(3) {
+  background: linear-gradient(135deg,#f1f6ff,#e1ebfb) !important;
+}
+
+#customersPage .stat-card:nth-child(4) {
+  background: linear-gradient(135deg,#f7f3ff,#ece5fb) !important;
+}
+
+#customersPage .stat-card span {
+  display: block !important;
+  margin-bottom: 17px !important;
+  color: #52657a !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .2px !important;
+}
+
+#customersPage .stat-card strong {
+  display: block !important;
+  color: #1d344c !important;
+  font-size: 29px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.8px !important;
+}
+
+#customersPage .stat-card small {
+  display: none !important;
+}
+
+#customersPage .stat-card::after {
+  position: absolute !important;
+  top: 17px !important;
+  right: 18px !important;
+  width: 43px !important;
+  height: 43px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 14px !important;
+  font-size: 21px !important;
+}
+
+#customersPage .stat-card:nth-child(1)::after {
+  content: "👥";
+  background: #ffe0c2;
+}
+
+#customersPage .stat-card:nth-child(2)::after {
+  content: "↗";
+  color: #258454;
+  background: #d5f0df;
+  font-weight: 900;
+}
+
+#customersPage .stat-card:nth-child(3)::after {
+  content: "₺";
+  color: #426da4;
+  background: #dce8fa;
+  font-weight: 900;
+}
+
+#customersPage .stat-card:nth-child(4)::after {
+  content: "✓";
+  color: #7658aa;
+  background: #e6dcf8;
+  font-weight: 900;
+}
+
+#customersPage .stat-card::before {
+  position: absolute !important;
+  bottom: 17px !important;
+  right: 20px !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px !important;
+  opacity: .65 !important;
+}
+
+#customersPage .stat-card:nth-child(1)::before {
+  content: "CARİ PORTFÖY";
+  color: #b96c2e;
+}
+
+#customersPage .stat-card:nth-child(2)::before {
+  content: "TAHSİLAT";
+  color: #258454;
+}
+
+#customersPage .stat-card:nth-child(3)::before {
+  content: "ÖDEME";
+  color: #426da4;
+}
+
+#customersPage .stat-card:nth-child(4)::before {
+  content: "AKTİF HESAPLAR";
+  color: #7658aa;
+}
