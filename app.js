@@ -211,8 +211,15 @@ function renderCustomers() {
         <td><span class="customer-status ${statusClass}">${status}</span></td>
         <td class="right amount">${fmt(Math.abs(balance))}</td>
         <td class="right">
-          <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
-        </td>
+  <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
+  ${selectedTab === "passive" ? `
+    <button
+      class="customer-delete-btn"
+      onclick="deletePassiveCustomer('${c.id}')"
+      type="button"
+    >Sil</button>
+  ` : ""}
+</td>
       </tr>
     `;
   }).join("") || emptyRow(4,
