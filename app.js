@@ -2064,6 +2064,8 @@ async function exportMonthlyArchiveRange() {
     toast(error.message || "Excel oluşturulamadı.");
   }
 }
+
+window.exportMonthlyArchiveRange = exportMonthlyArchiveRange;
   
 // TARİH ARALIĞI EXCEL İNDİRME BUTONU
 document.addEventListener("click", function(event) {
