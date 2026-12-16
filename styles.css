@@ -3307,3 +3307,130 @@ html body dialog#customerDialog::backdrop {
   color: #21945b !important;
   font-weight: 850 !important;
 }
+
+/* YENROWS - AYLIK EXCEL TARİH ARALIĞI DIŞA AKTARMA */
+
+#yenrowsExcelRangePanel.yenrows-range-export {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e4eaf0;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(16, 36, 58, 0.06);
+  box-sizing: border-box;
+}
+
+.yenrows-range-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.yenrows-range-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f58a36, #df5c12);
+  font-size: 23px;
+}
+
+.yenrows-range-heading h3 {
+  margin: 0 0 5px;
+  color: #183653;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.yenrows-range-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.yenrows-range-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr)) auto;
+  gap: 13px;
+  align-items: end;
+}
+
+.yenrows-range-field {
+  min-width: 0;
+}
+
+.yenrows-range-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #183653;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.yenrows-range-field select {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #dce3eb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #183653;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.yenrows-range-field select:focus {
+  border-color: #f58a36;
+  box-shadow: 0 0 0 3px rgba(245, 138, 54, 0.12);
+}
+
+.yenrows-range-download {
+  min-height: 45px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f58a36, #df5c12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.yenrows-range-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(223, 92, 18, .22);
+}
+
+@media (max-width: 800px) {
+  .yenrows-range-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yenrows-range-download {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  #yenrowsExcelRangePanel.yenrows-range-export {
+    padding: 16px;
+  }
+
+  .yenrows-range-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .yenrows-range-download {
+    grid-column: auto;
+  }
+}
