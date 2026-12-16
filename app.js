@@ -321,12 +321,18 @@ async function openCustomerDetail(customerId) {
     customer.is_closed ? "Bu cari hesap kapalı olduğu için yeni hareket eklenemez." :
     !canEdit ? "Cari hareket ekleme yetkiniz bulunmuyor." : "";
 
-  dialog.showModal();
+  customerMovementsExpanded = false;
 
-  await loadCustomerMovements(customerId);
+dialog.showModal();
+
+await loadCustomerMovements(customerId);
 }
 
 
+
+
+let customerMovementData = [];
+let customerMovementsExpanded = false;
 
 async function loadCustomerMovements(customerId) {
   const rows = $("customerMovementRows");
@@ -350,26 +356,66 @@ async function loadCustomerMovements(customerId) {
     return;
   }
 
+  customerMovementData = data || [];
+
+  const totalReceived = customerMovementData
+    .filter(m => ["credit", "collection"].includes(m.movement_type))
+    .reduce((sum, m) => sum + Number(m.amount || 0), 0);
+
+  const totalPaid = customerMovementData
+    .filter(m => ["debit", "payment"].includes(m.movement_type))
+    .reduce((sum, m) => sum + Number(m.amount || 0), 0);
+
+  if ($("customerTotalReceived")) {
+    $("customerTotalReceived").textContent = fmt(totalReceived);
+  }
+
+  if ($("customerTotalPaid")) {
+    $("customerTotalPaid").textContent = fmt(totalPaid);
+  }
+
+  renderCustomerMovements();
+}
+
+function renderCustomerMovements() {
+  const rows = $("customerMovementRows");
+  const toggle = $("customerMovementToggle");
+
   const movementNames = {
-  opening: "Açılış Bakiyesi",
-  debit: "Ödenen",
-  credit: "Alınan",
-  collection: "Alınan",
-  payment: "Ödenen"
-};
+    opening: "Açılış Bakiyesi",
+    debit: "Ödenen",
+    credit: "Alınan",
+    collection: "Alınan",
+    payment: "Ödenen"
+  };
 
-  rows.innerHTML = (data || []).map(m => {
-    const movementClass = {
-      debit: "movement-debit",
-      credit: "movement-credit",
-      collection: "movement-collection",
-      payment: "movement-payment",
-      opening: "movement-opening"
-    }[m.movement_type] || "";
+  const movementClass = {
+    debit: "movement-debit",
+    credit: "movement-credit",
+    collection: "movement-collection",
+    payment: "movement-payment",
+    opening: "movement-opening"
+  };
 
-    const sign = ["debit", "payment"].includes(m.movement_type)
+  const movementsToShow = customerMovementsExpanded
+    ? customerMovementData
+    : customerMovementData.slice(0, 3);
+
+  if (toggle) {
+    toggle.style.display =
+      customerMovementData.length > 3 ? "inline-flex" : "none";
+
+    toggle.textContent = customerMovementsExpanded
+      ? "Son 3 Hareket"
+      : "Tümünü Gör";
+  }
+
+  rows.innerHTML = movementsToShow.map(m => {
+    const type = m.movement_type;
+
+    const sign = ["debit", "payment"].includes(type)
       ? "+ "
-      : ["credit", "collection"].includes(m.movement_type)
+      : ["credit", "collection"].includes(type)
         ? "− "
         : "";
 
@@ -377,12 +423,12 @@ async function loadCustomerMovements(customerId) {
       <tr>
         <td>${new Date(m.movement_date + "T00:00:00").toLocaleDateString("tr-TR")}</td>
         <td>
-          <span class="movement-badge ${movementClass}">
-            ${movementNames[m.movement_type] || m.movement_type}
+          <span class="movement-badge ${movementClass[type] || ""}">
+            ${movementNames[type] || type}
           </span>
         </td>
         <td>${esc(m.description || "-")}</td>
-        <td class="right amount ${movementClass}">
+        <td class="right amount ${movementClass[type] || ""}">
           ${sign}${fmt(m.amount)}
         </td>
       </tr>
@@ -390,6 +436,10 @@ async function loadCustomerMovements(customerId) {
   }).join("") || emptyRow(4, "Henüz cari hareket kaydı bulunmuyor.");
 }
 
+function toggleCustomerMovements() {
+  customerMovementsExpanded = !customerMovementsExpanded;
+  renderCustomerMovements();
+}
 
 
 async function saveCustomerMovement(e) {
