@@ -129,6 +129,7 @@ function renderTransactions() {
 }
 
 
+
 async function deletePassiveCustomer(customerId) {
   if (!allowed("customers_edit")) {
     toast("Cari silme yetkiniz bulunmuyor.");
@@ -147,41 +148,16 @@ async function deletePassiveCustomer(customerId) {
     return;
   }
 
-  if (!confirm(`"${customer.name}" isimli pasif cari silinsin mi?`)) {
+  if (!confirm(
+    `"${customer.name}" isimli pasif cari ve ona bağlı cari hareketleri kalıcı olarak silinecek. Devam edilsin mi?`
+  )) {
     return;
   }
 
-  const { count: movementCount, error: movementError } = await supabase
-    .from("customer_movements")
-    .select("id", { count: "exact", head: true })
-    .eq("customer_id", customerId);
-
-  if (movementError) {
-    toast("Cari hareketleri kontrol edilemedi: " + movementError.message);
-    return;
-  }
-
-  const { count: transactionCount, error: transactionError } = await supabase
-    .from("transactions")
-    .select("id", { count: "exact", head: true })
-    .eq("customer_id", customerId);
-
-  if (transactionError) {
-    toast("Finans kayıtları kontrol edilemedi: " + transactionError.message);
-    return;
-  }
-
-  if (movementCount > 0 || transactionCount > 0) {
-    toast(
-      `Bu cariye bağlı ${movementCount} cari hareketi ve ${transactionCount} finans kaydı var. Silme işlemi engellendi.`
-    );
-    return;
-  }
-
-  const { error } = await supabase
-    .from("customers")
-    .delete()
-    .eq("id", customerId);
+  const { error } = await supabase.rpc(
+    "delete_customer_with_movements",
+    { p_customer_id: customerId }
+  );
 
   if (error) {
     toast("Cari silinemedi: " + error.message);
@@ -189,7 +165,8 @@ async function deletePassiveCustomer(customerId) {
   }
 
   await loadAll();
-  toast("Pasif cari başarıyla silindi.");
+
+  toast("Pasif cari ve bağlı hareketleri silindi.");
 }
 
 window.deletePassiveCustomer = deletePassiveCustomer;
