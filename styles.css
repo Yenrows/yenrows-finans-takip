@@ -4390,3 +4390,161 @@ html body dialog#customerDialog::backdrop {
   line-height: 28px !important;
   box-shadow: none !important;
 }
+
+/* YENROWS - KATEGORİ YÖNETİMİ SON TASARIM DÜZELTMESİ */
+
+/* Kapatma tuşu: kare kutunun içinde, düzgün hizalı */
+#categoryManagerDialog .dialog-head button,
+#categoryManagerDialog .dialog-head .icon-btn {
+  position: absolute !important;
+  top: 50% !important;
+  right: 28px !important;
+  left: auto !important;
+  transform: translateY(-50%) !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  box-sizing: border-box !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 11px !important;
+
+  color: white !important;
+  background: rgba(255,255,255,.18) !important;
+  font-size: 21px !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+/* Kategori ekleme alanı */
+#categoryManagerDialog #adminCategoryForm {
+  padding: 25px !important;
+  margin-bottom: 22px !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  border: 1px solid #e7edf4 !important;
+  box-shadow: 0 7px 22px rgba(25,50,75,.05) !important;
+}
+
+#categoryManagerDialog #adminCategoryForm label {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #263e55 !important;
+  margin-bottom: 14px !important;
+}
+
+#categoryManagerDialog #adminCategoryName {
+  height: 52px !important;
+  font-size: 14px !important;
+  border-radius: 14px !important;
+  padding: 0 16px !important;
+}
+
+#categoryManagerDialog #adminCategoryForm button {
+  height: 52px !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+}
+
+/* Kategori listesi */
+#categoryManagerDialog #adminCategoryList {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 13px !important;
+  padding: 21px !important;
+  margin: 0 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  border: 1px solid #e7edf4 !important;
+  box-shadow: 0 7px 22px rgba(25,50,75,.05) !important;
+}
+
+/* Liste başlığı */
+#categoryManagerDialog #adminCategoryList::before {
+  content: "Kayıtlı Kategoriler";
+  grid-column: 1 / -1;
+  color: #263e55;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 0 0 7px;
+  border-bottom: 1px solid #edf0f4;
+  margin-bottom: 3px;
+}
+
+/* Her kategori kartı */
+#categoryManagerDialog #adminCategoryList > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 66px !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+
+  border: 1px solid #e8edf3 !important;
+  border-radius: 16px !important;
+  background: #f8fafc !important;
+  transition: .2s ease !important;
+}
+
+#categoryManagerDialog #adminCategoryList > div:hover {
+  background: #fff7ef !important;
+  border-color: #f1bd91 !important;
+  transform: translateY(-2px);
+}
+
+#categoryManagerDialog #adminCategoryList span {
+  color: #263e55 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Sil butonu */
+#categoryManagerDialog #adminCategoryList button {
+  flex-shrink: 0 !important;
+  min-width: 48px !important;
+  padding: 9px 12px !important;
+  border: 1px solid #f5d9d5 !important;
+  border-radius: 10px !important;
+  background: #fff0ed !important;
+  color: #d64b3b !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+/* Küçük ekran */
+@media(max-width:520px) {
+  #categoryManagerDialog .dialog-head button,
+  #categoryManagerDialog .dialog-head .icon-btn {
+    right: 17px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  #categoryManagerDialog #adminCategoryList {
+    grid-template-columns: 1fr !important;
+    padding: 15px !important;
+  }
+
+  #categoryManagerDialog #adminCategoryForm {
+    padding: 17px !important;
+  }
+}
