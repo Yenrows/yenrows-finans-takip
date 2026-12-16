@@ -3434,3 +3434,48 @@ html body dialog#customerDialog::backdrop {
     grid-column: auto;
   }
 }
+
+/* EXCEL DIŞA AKTARMA - YAN YANA SABİT DÜZEN */
+
+#yenrowsExcelRangePanel .yenrows-range-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: end !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+#yenrowsExcelRangePanel .yenrows-range-field {
+  display: block !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+#yenrowsExcelRangePanel .yenrows-range-field select {
+  display: block !important;
+  width: 100% !important;
+}
+
+#yenrowsExcelRangePanel .yenrows-range-download {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 600px) {
+  #yenrowsExcelRangePanel .yenrows-range-controls {
+    flex-wrap: wrap !important;
+  }
+
+  #yenrowsExcelRangePanel .yenrows-range-field {
+    flex: 1 1 40% !important;
+  }
+
+  #yenrowsExcelRangePanel .yenrows-range-download {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}
