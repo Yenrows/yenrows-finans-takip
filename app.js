@@ -1909,20 +1909,28 @@ incomeMap.get(key).values[m] += Number(entry.amount || 0);
         const name = String(entry.name || "").trim();
         if (!name || excludedArchiveNames.has(normalize(name))) return;
 
-        if (!expenseMap.has(name)) {
-          expenseMap.set(name, Array(12).fill(0));
-        }
+        const cleanName = cleanCategoryName(name);
+const key = categoryKey(name);
 
-        expenseMap.get(name)[m] += Number(entry.amount || 0);
+if (!expenseMap.has(key)) {
+  expenseMap.set(key, {
+    name: cleanName,
+    values: Array(12).fill(0)
+  });
+}
+
+expenseMap.get(key).values[m] += Number(entry.amount || 0);
       });
     });
 
-    const incomeItems = [...incomeMap.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0], "tr"));
+    const incomeItems = [...incomeMap.values()]
+  .map(item => [item.name, item.values])
+  .sort((a, b) => a[0].localeCompare(b[0], "tr"));
 
-    const expenseItems = [...expenseMap.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0], "tr"));
-
+const expenseItems = [...expenseMap.values()]
+  .map(item => [item.name, item.values])
+  .sort((a, b) => a[0].localeCompare(b[0], "tr"));
+    
     // Şablondaki satır biçimlerini koru.
     const styleSources = {
       income: incomeSheet.getRow(5),
