@@ -4133,3 +4133,8 @@ document.addEventListener("click", function(event) {
 
   deletePassiveCustomer(customerId);
 });
+
+window.toggleCustomerMovements = function () {
+  customerMovementsExpanded = !customerMovementsExpanded;
+  renderCustomerMovements();
+};
