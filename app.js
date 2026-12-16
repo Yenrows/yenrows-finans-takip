@@ -487,8 +487,8 @@ if (updatedCustomer) {
 
   $("customerDetailStatus").textContent =
     updatedCustomer.is_closed ? "Kapalı Cari" :
-    balance > 0 ? "Alacağımız var" :
-    balance < 0 ? "Borcumuz var" : "Dengede";
+    balance > 0 ? "Borç (+)" :
+balance < 0 ? "Alacak (-)" : "Dengede";
 }
 
 await loadCustomerMovements(customerId);
