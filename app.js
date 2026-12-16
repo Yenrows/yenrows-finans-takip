@@ -358,24 +358,6 @@ async function loadCustomerMovements(customerId) {
 
   customerMovementData = data || [];
 
- // BORÇ (+): Bizim alacağımız
-const totalReceived = customerMovementData
-  .filter(m => ["debit", "payment"].includes(m.movement_type))
-  .reduce((sum, m) => sum + Number(m.amount || 0), 0);
-
-// ALACAK (-): Bizim borcumuz
-const totalPaid = customerMovementData
-  .filter(m => ["credit", "collection"].includes(m.movement_type))
-  .reduce((sum, m) => sum + Number(m.amount || 0), 0);
-
-  if ($("customerTotalReceived")) {
-    $("customerTotalReceived").textContent = fmt(totalReceived);
-  }
-
-  if ($("customerTotalPaid")) {
-    $("customerTotalPaid").textContent = fmt(totalPaid);
-  }
-
   renderCustomerMovements();
 }
 
