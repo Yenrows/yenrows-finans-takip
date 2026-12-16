@@ -4101,3 +4101,26 @@ html body dialog#customerDialog::backdrop {
     grid-column: 1;
   }
 }
+/* YENROWS - KATEGORİ YÖNETİMİ BAŞLIK HİZALAMASI */
+
+#categoryManagerDialog .dialog-head {
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#categoryManagerDialog .dialog-head > div {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+#categoryManagerDialog .dialog-head button,
+#categoryManagerDialog .dialog-head .icon-btn {
+  position: absolute !important;
+  top: 18px !important;
+  right: 40px !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 5 !important;
+}
