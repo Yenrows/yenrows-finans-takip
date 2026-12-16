@@ -2811,8 +2811,6 @@ document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
 $("customerForm").onsubmit = addCustomer;
 $("customerMovementForm").onsubmit = saveCustomerMovement;
 
-$("customerDefinitionForm").onsubmit = addCustomerDefinition;
-  
   // Yıl ve filtreler
   $("dashboardYear").onchange=async()=>{
     const {data,error}=await supabase
