@@ -232,12 +232,12 @@ function renderCustomers() {
       status = "Kapalı";
       statusClass = "closed";
     } else if (balance > 0) {
-      status = "Alacağımız var";
-      statusClass = "receivable";
-    } else if (balance < 0) {
-      status = "Borcumuz var";
-      statusClass = "payable";
-    }
+  status = "Borç (+)";
+  statusClass = "receivable";
+} else if (balance < 0) {
+  status = "Alacak (-)";
+  statusClass = "payable";
+}
 
     return `
       <tr>
