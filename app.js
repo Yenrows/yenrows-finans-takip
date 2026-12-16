@@ -1769,6 +1769,299 @@ async function loadExcelArchive() {
 `;
 }
 
+  
+async function exportMonthlyArchiveRange() {
+  try {
+    if (!window.ExcelJS) {
+      throw new Error("Excel kütüphanesi yüklenemedi.");
+    }
+
+    const year = Number($("yenrowsRangeYear")?.value);
+    const startMonth = Number($("yenrowsRangeStart")?.value);
+    const endMonth = Number($("yenrowsRangeEnd")?.value);
+
+    if (!year || startMonth > endMonth) {
+      throw new Error("Yıl veya ay aralığı geçersiz.");
+    }
+
+    const monthNames = [
+      "Ocak", "Şubat", "Mart", "Nisan",
+      "Mayıs", "Haziran", "Temmuz", "Ağustos",
+      "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+
+    const normalize = value =>
+      String(value || "").trim().toLocaleUpperCase("tr-TR");
+
+    const monthIndex = value =>
+      monthNames.findIndex(name => normalize(name) === normalize(value));
+
+    // Seçilen yılın aylık arşiv kayıtlarını getir.
+    const { data, error } = await supabase
+      .from("excel_monthly_archive")
+      .select("*")
+      .eq("year", year);
+
+    if (error) throw error;
+
+    const selectedRecords = (data || []).filter(item => {
+      const index = monthIndex(item.month);
+      return index >= startMonth && index <= endMonth;
+    });
+
+    if (!selectedRecords.length) {
+      throw new Error("Seçtiğin tarih aralığında arşiv kaydı bulunamadı.");
+    }
+
+    selectedRecords.sort(
+      (a, b) => monthIndex(a.month) - monthIndex(b.month)
+    );
+
+    // Mevcut Yenrows Excel şablonunu aç.
+    const response = await fetch("./yenrows-bilanco-sablon.xlsx");
+
+    if (!response.ok) {
+      throw new Error("Yenrows Excel şablonu bulunamadı.");
+    }
+
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(await response.arrayBuffer());
+
+    const incomeSheet = workbook.getWorksheet("Aylık Gelir-Gider");
+    const summarySheet = workbook.getWorksheet("Yıllık Özet");
+
+    if (!incomeSheet || !summarySheet) {
+      throw new Error("Excel şablonunun gerekli sayfaları bulunamadı.");
+    }
+
+    // Arşivdeki gelir ve gider kalemlerini aylara göre birleştir.
+    const incomeMap = new Map();
+    const expenseMap = new Map();
+
+    const monthlyTotals = Array.from({ length: 12 }, () => ({
+      income: 0,
+      expense: 0
+    }));
+
+    selectedRecords.forEach(item => {
+      const m = monthIndex(item.month);
+      if (m < 0) return;
+
+      monthlyTotals[m].income = Number(item.total_income || 0);
+      monthlyTotals[m].expense = Number(item.total_expense || 0);
+
+      (Array.isArray(item.income) ? item.income : []).forEach(entry => {
+        const name = String(entry.name || "").trim();
+        if (!name) return;
+
+        if (!incomeMap.has(name)) {
+          incomeMap.set(name, Array(12).fill(0));
+        }
+
+        incomeMap.get(name)[m] += Number(entry.amount || 0);
+      });
+
+      (Array.isArray(item.expenses) ? item.expenses : []).forEach(entry => {
+        const name = String(entry.name || "").trim();
+        if (!name) return;
+
+        if (!expenseMap.has(name)) {
+          expenseMap.set(name, Array(12).fill(0));
+        }
+
+        expenseMap.get(name)[m] += Number(entry.amount || 0);
+      });
+    });
+
+    const incomeItems = [...incomeMap.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0], "tr"));
+
+    const expenseItems = [...expenseMap.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0], "tr"));
+
+    // Şablondaki satır biçimlerini koru.
+    const styleSources = {
+      income: incomeSheet.getRow(5),
+      total: incomeSheet.getRow(8),
+      section: incomeSheet.getRow(9),
+      expense: incomeSheet.getRow(10),
+      expenseTotal: incomeSheet.getRow(39),
+      net: incomeSheet.getRow(40)
+    };
+
+    const savedStyles = {};
+
+    Object.keys(styleSources).forEach(key => {
+      savedStyles[key] = {
+        height: styleSources[key].height,
+        cells: Array.from({ length: 14 }, (_, i) => ({
+          ...styleSources[key].getCell(i + 1).style
+        }))
+      };
+    });
+
+    const applyStyle = (rowNumber, styleName) => {
+      const row = incomeSheet.getRow(rowNumber);
+      const saved = savedStyles[styleName];
+
+      row.height = saved.height;
+
+      saved.cells.forEach((style, index) => {
+        row.getCell(index + 1).style = { ...style };
+      });
+    };
+
+    // Eski örnek verileri temizle.
+    for (let row = 5; row <= Math.max(60, incomeSheet.rowCount); row++) {
+      for (let col = 1; col <= 14; col++) {
+        incomeSheet.getCell(row, col).value = null;
+      }
+    }
+
+    // GELİRLER
+    const incomeStart = 5;
+
+    incomeItems.forEach(([name, values], index) => {
+      const row = incomeStart + index;
+      applyStyle(row, "income");
+
+      incomeSheet.getCell(row, 1).value = name;
+
+      values.forEach((amount, m) => {
+        incomeSheet.getCell(row, m + 2).value = amount;
+      });
+
+      incomeSheet.getCell(row, 14).value =
+        values.reduce((a, b) => a + b, 0);
+    });
+
+    const incomeTotalRow = incomeStart + incomeItems.length;
+    applyStyle(incomeTotalRow, "total");
+
+    incomeSheet.getCell(incomeTotalRow, 1).value = "TOPLAM GELİR";
+
+    for (let m = 0; m < 12; m++) {
+      const total = incomeItems.reduce(
+        (sum, item) => sum + item[1][m], 0
+      );
+      incomeSheet.getCell(incomeTotalRow, m + 2).value = total;
+    }
+
+    incomeSheet.getCell(incomeTotalRow, 14).value =
+      incomeItems.reduce(
+        (sum, item) => sum + item[1].reduce((a, b) => a + b, 0), 0
+      );
+
+    // GİDERLER
+    const sectionRow = incomeTotalRow + 1;
+    applyStyle(sectionRow, "section");
+    incomeSheet.getCell(sectionRow, 1).value = "GİDERLER";
+
+    const expenseStart = sectionRow + 1;
+
+    expenseItems.forEach(([name, values], index) => {
+      const row = expenseStart + index;
+      applyStyle(row, "expense");
+
+      incomeSheet.getCell(row, 1).value = name;
+
+      values.forEach((amount, m) => {
+        incomeSheet.getCell(row, m + 2).value = amount;
+      });
+
+      incomeSheet.getCell(row, 14).value =
+        values.reduce((a, b) => a + b, 0);
+    });
+
+    const expenseTotalRow = expenseStart + expenseItems.length;
+    const netRow = expenseTotalRow + 1;
+
+    applyStyle(expenseTotalRow, "expenseTotal");
+    applyStyle(netRow, "net");
+
+    incomeSheet.getCell(expenseTotalRow, 1).value = "TOPLAM GİDER";
+    incomeSheet.getCell(netRow, 1).value = "AYLIK NET SONUÇ";
+
+    for (let m = 0; m < 12; m++) {
+      const income = incomeItems.reduce(
+        (sum, item) => sum + item[1][m], 0
+      );
+
+      const expense = expenseItems.reduce(
+        (sum, item) => sum + item[1][m], 0
+      );
+
+      incomeSheet.getCell(expenseTotalRow, m + 2).value = expense;
+      incomeSheet.getCell(netRow, m + 2).value = income - expense;
+    }
+
+    const totalIncome = monthlyTotals.reduce(
+      (sum, item) => sum + item.income, 0
+    );
+
+    const totalExpense = monthlyTotals.reduce(
+      (sum, item) => sum + item.expense, 0
+    );
+
+    incomeSheet.getCell(expenseTotalRow, 14).value = totalExpense;
+    incomeSheet.getCell(netRow, 14).value = totalIncome - totalExpense;
+
+    // YILLIK ÖZET SAYFASI
+    summarySheet.getCell("B3").value = year;
+    summarySheet.getCell("J3").value = year;
+
+    const openingBalance = Number(settings?.opening_balance || 0);
+    const assets = Number(settings?.assets || 0);
+    const liabilities = Number(settings?.liabilities || 0);
+
+    summarySheet.getCell("B5").value = totalIncome;
+    summarySheet.getCell("B6").value = totalExpense;
+    summarySheet.getCell("B7").value = totalIncome - totalExpense;
+    summarySheet.getCell("B8").value = openingBalance;
+    summarySheet.getCell("B9").value =
+      openingBalance + totalIncome - totalExpense;
+    summarySheet.getCell("B10").value = assets;
+    summarySheet.getCell("B11").value = liabilities;
+    summarySheet.getCell("B12").value = assets - liabilities;
+
+    monthNames.forEach((name, index) => {
+      const row = 11 + index;
+      const active = index >= startMonth && index <= endMonth;
+
+      const income = active ? monthlyTotals[index].income : 0;
+      const expense = active ? monthlyTotals[index].expense : 0;
+
+      summarySheet.getCell(row, 4).value = name;
+      summarySheet.getCell(row, 5).value = income;
+      summarySheet.getCell(row, 6).value = expense;
+      summarySheet.getCell(row, 7).value = income - expense;
+    });
+
+    workbook.calcProperties = {
+      fullCalcOnLoad: true,
+      forceFullCalc: true
+    };
+
+    const output = await workbook.xlsx.writeBuffer();
+
+    const fileName =
+      `yenrows-arsiv-${year}-${monthNames[startMonth]}-${monthNames[endMonth]}.xlsx`;
+
+    download(
+      new Blob([output], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }),
+      fileName
+    );
+
+    toast("Aylık arşiv Excel dosyanız indirildi.");
+
+  } catch (error) {
+    console.error("Aylık arşiv birleştirme hatası:", error);
+    toast(error.message || "Excel oluşturulamadı.");
+  }
+}
+
 
 async function openExcelArchiveDetail(id) {
   const { data, error } = await supabase
