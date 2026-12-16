@@ -514,18 +514,86 @@
 
     </div>
 
-    <!-- AYLIK ARŞİV -->
-    <div id="yenrowsFinalMonthlyContent">
+    
+<!-- AYLIK ARŞİV -->
+<div id="yenrowsFinalMonthlyContent">
 
-      <div class="panel-head">
-        <h3>Yüklenen Excel Dosyaları</h3>
+  <div class="panel-head">
+    <h3>Yüklenen Excel Dosyaları</h3>
+  </div>
+
+  <!-- EXCEL TARİH ARALIĞI DIŞA AKTARMA -->
+  <div id="yenrowsExcelRangePanel" class="yenrows-range-export">
+
+    <div class="yenrows-range-heading">
+      <div class="yenrows-range-icon">📊</div>
+      <div>
+        <h3>Excel Dışa Aktarma</h3>
+        <p>Aylık arşivdeki dosyaları seçtiğin tarih aralığında tek Excel dosyasında birleştir.</p>
+      </div>
+    </div>
+
+    <div class="yenrows-range-controls">
+
+      <div class="yenrows-range-field">
+        <label for="yenrowsRangeYear">Yıl</label>
+        <select id="yenrowsRangeYear">
+          <option value="2026">2026</option>
+        </select>
       </div>
 
-      <div id="excelImportList">
-        <p class="muted">Henüz Excel dosyası yüklenmedi.</p>
+      <div class="yenrows-range-field">
+        <label for="yenrowsRangeStart">Başlangıç Ayı</label>
+        <select id="yenrowsRangeStart">
+          <option value="0">Ocak</option>
+          <option value="1">Şubat</option>
+          <option value="2">Mart</option>
+          <option value="3">Nisan</option>
+          <option value="4">Mayıs</option>
+          <option value="5">Haziran</option>
+          <option value="6">Temmuz</option>
+          <option value="7">Ağustos</option>
+          <option value="8">Eylül</option>
+          <option value="9">Ekim</option>
+          <option value="10">Kasım</option>
+          <option value="11">Aralık</option>
+        </select>
       </div>
+
+      <div class="yenrows-range-field">
+        <label for="yenrowsRangeEnd">Bitiş Ayı</label>
+        <select id="yenrowsRangeEnd">
+          <option value="0">Ocak</option>
+          <option value="1">Şubat</option>
+          <option value="2">Mart</option>
+          <option value="3">Nisan</option>
+          <option value="4">Mayıs</option>
+          <option value="5">Haziran</option>
+          <option value="6">Temmuz</option>
+          <option value="7">Ağustos</option>
+          <option value="8">Eylül</option>
+          <option value="9">Ekim</option>
+          <option value="10">Kasım</option>
+          <option value="11" selected>Aralık</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        id="yenrowsRangeDownload"
+        class="yenrows-range-download">
+        Excel Olarak İndir
+      </button>
 
     </div>
+  </div>
+
+  <!-- MEVCUT AYLIK ARŞİV LİSTESİ -->
+  <div id="excelImportList">
+    <p class="muted">Henüz Excel dosyası yüklenmedi.</p>
+  </div>
+
+</div>
 
     <!-- YILLIK ARŞİV -->
    
