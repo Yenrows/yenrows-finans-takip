@@ -3913,3 +3913,191 @@ html body dialog#customerDialog::backdrop {
 #customerDetailDialog .preview-history-toggle:hover {
   background: #e87525;
 }
+
+/* YENROWS - ŞİRKET BİLGİLERİ MODAL TASARIMI */
+
+#companyDialog {
+  width: min(680px, calc(100% - 28px));
+  max-width: 680px;
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: auto;
+  background: #f5f7fb;
+  color: #172b40;
+  box-shadow: 0 28px 90px rgba(16,36,58,.35);
+}
+
+#companyDialog::backdrop {
+  background: rgba(9,25,43,.72);
+  backdrop-filter: blur(7px);
+}
+
+#companyForm {
+  padding: 0 30px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+#companyForm .dialog-head {
+  grid-column: 1 / -1;
+  margin: 0 -30px 5px;
+  padding: 28px 30px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  background: linear-gradient(120deg,#f59a45 0%,#ed7628 48%,#d94d13 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+#companyForm .dialog-head::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  right: 45px;
+  top: -115px;
+  background: rgba(255,255,255,.15);
+  box-shadow: 80px 100px 0 rgba(255,255,255,.09);
+}
+
+#companyForm .eyebrow {
+  color: #fff1df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+#companyForm .dialog-head h3 {
+  color: white;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0;
+}
+
+#companyForm .icon-btn {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 12px;
+  color: white;
+  background: rgba(255,255,255,.17);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#companyForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid #e7edf4;
+  border-radius: 16px;
+  background: white;
+  color: #263e55;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 13px rgba(25,50,75,.035);
+}
+
+#companyForm label::before {
+  content: "✦";
+  color: #ed792b;
+  font-size: 15px;
+  margin-bottom: -7px;
+}
+
+#companyForm input,
+#companyForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e1e8f0;
+  border-radius: 11px;
+  padding: 13px 14px;
+  background: #f5f8fc;
+  color: #172b40;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+#companyForm input:focus,
+#companyForm textarea:focus {
+  border-color: #ef873b;
+  background: #fffaf5;
+  box-shadow: 0 0 0 4px rgba(239,135,59,.13);
+}
+
+#companyForm label:nth-of-type(4),
+#companyForm #companyMessage,
+#companyForm .dialog-actions {
+  grid-column: 1 / -1;
+}
+
+#companyForm textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+#companyForm .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #e3eaf1;
+  margin-top: 3px;
+}
+
+#companyForm .dialog-actions button {
+  min-width: 125px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+#companyForm .dialog-actions .secondary {
+  background: white;
+  border: 1px solid #dce5ed;
+  color: #53677a;
+}
+
+#companyForm .dialog-actions .primary {
+  background: linear-gradient(135deg,#f59a45,#e45d19);
+  color: white;
+  border: 0;
+  box-shadow: 0 6px 16px rgba(228,93,25,.25);
+}
+
+#companyForm .dialog-actions .primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(228,93,25,.32);
+}
+
+@media(max-width:560px) {
+  #companyForm {
+    grid-template-columns: 1fr;
+    padding: 0 18px 22px;
+  }
+
+  #companyForm .dialog-head {
+    margin: 0 -18px 5px;
+    padding: 23px 20px;
+  }
+
+  #companyForm label,
+  #companyForm .dialog-head,
+  #companyForm #companyMessage,
+  #companyForm .dialog-actions {
+    grid-column: 1;
+  }
+}
