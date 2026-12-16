@@ -3588,3 +3588,300 @@ html body dialog#customerDialog::backdrop {
   color: #ffffff !important;
   border-color: #df5c12 !important;
 }
+
+/* YENROWS - CARI DETAY TASARIMI */
+
+#customerDetailDialog.yenrows-customer-dialog {
+  width: min(960px, 95vw);
+  max-width: 960px;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #f2f5f9;
+  color: #243449;
+  box-shadow: 0 24px 80px #10243a40;
+  overflow: auto;
+}
+
+#customerDetailDialog.yenrows-customer-dialog::backdrop {
+  background: #10243a99;
+  backdrop-filter: blur(4px);
+}
+
+#customerDetailDialog .customer-detail-form {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+#customerDetailDialog .preview-shell {
+  padding: 26px;
+}
+
+#customerDetailDialog .preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+#customerDetailDialog .preview-eyebrow {
+  color: #e87525;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 6px;
+}
+
+#customerDetailDialog .preview-head h2 {
+  margin: 0;
+  font-size: 25px;
+  color: #10243a;
+}
+
+#customerDetailDialog .preview-close {
+  border: 0;
+  background: #183653;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 25px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#customerDetailDialog .preview-summary {
+  background: linear-gradient(125deg, #f58a36, #df5c12);
+  border: 0;
+  border-radius: 18px;
+  padding: 23px;
+  margin-bottom: 17px;
+  box-shadow: 0 9px 22px #df5c1230;
+}
+
+#customerDetailDialog .preview-summary-label {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#customerDetailDialog .preview-summary h3 {
+  color: #fff;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+#customerDetailDialog .preview-status {
+  display: inline-block;
+  background: #fff;
+  color: #b94f0d;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#customerDetailDialog .preview-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+#customerDetailDialog .preview-stat {
+  background: #fff;
+  border: 1px solid #e8edf2;
+  border-top: 3px solid #f58a36;
+  border-radius: 16px;
+  padding: 17px;
+  box-shadow: 0 5px 16px #10243a0a;
+}
+
+#customerDetailDialog .preview-stat small {
+  display: block;
+  color: #718096;
+  margin-bottom: 8px;
+}
+
+#customerDetailDialog .preview-stat strong {
+  font-size: 21px;
+}
+
+#customerDetailDialog .preview-green {
+  color: #15945b;
+}
+
+#customerDetailDialog .preview-red {
+  color: #df681f;
+}
+
+#customerDetailDialog .preview-section {
+  background: #fff;
+  border: 1px solid #e8edf2;
+  border-top: 3px solid #183653;
+  border-radius: 17px;
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: 0 5px 16px #10243a0a;
+}
+
+#customerDetailDialog .preview-section h3 {
+  margin: 0 0 15px;
+  font-size: 17px;
+  color: #10243a;
+}
+
+#customerDetailDialog .preview-table-wrap {
+  overflow-x: auto;
+}
+
+#customerDetailDialog .preview-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 570px;
+}
+
+#customerDetailDialog .preview-table-wrap th {
+  background: #183653;
+  color: #fff;
+  font-size: 11px;
+  text-align: left;
+  padding: 13px 12px;
+}
+
+#customerDetailDialog .preview-table-wrap td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+  color: #33475b;
+}
+
+#customerDetailDialog .preview-right {
+  text-align: right;
+  font-weight: 800;
+}
+
+#customerDetailDialog .movement-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#customerDetailDialog .movement-credit,
+#customerDetailDialog .movement-collection {
+  color: #16804a !important;
+}
+
+#customerDetailDialog .movement-debit,
+#customerDetailDialog .movement-payment {
+  color: #d9661c !important;
+}
+
+#customerDetailDialog .movement-opening {
+  color: #183653 !important;
+}
+
+#customerDetailDialog .preview-add {
+  background: #fff7f0;
+  border: 1px solid #f3d4bc;
+  border-top: 3px solid #f58a36;
+  border-radius: 17px;
+  padding: 20px;
+  margin-top: 17px;
+}
+
+#customerDetailDialog .preview-add h3 {
+  margin: 0 0 15px;
+  color: #10243a;
+  font-size: 17px;
+}
+
+#customerDetailDialog .preview-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#customerDetailDialog .preview-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #183653;
+  margin-bottom: 6px;
+}
+
+#customerDetailDialog .preview-field input,
+#customerDetailDialog .preview-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid #e5cbb7;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  color: #10243a;
+}
+
+#customerDetailDialog .preview-field input:focus,
+#customerDetailDialog .preview-field select:focus {
+  outline: 2px solid #f58a36;
+  border-color: #f58a36;
+}
+
+#customerDetailDialog .preview-save {
+  width: 100%;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(100deg, #f58a36, #df5c12);
+  color: #fff;
+  font-weight: 800;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 13px #df5c1235;
+}
+
+#customerDetailDialog .message {
+  color: #b94f0d;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  #customerDetailDialog.yenrows-customer-dialog {
+    width: 96vw;
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  #customerDetailDialog .preview-shell {
+    padding: 16px;
+  }
+
+  #customerDetailDialog .preview-head h2 {
+    font-size: 20px;
+  }
+
+  #customerDetailDialog .preview-summary h3 {
+    font-size: 28px;
+  }
+
+  #customerDetailDialog .preview-fields {
+    grid-template-columns: 1fr;
+  }
+
+  #customerDetailDialog .preview-stat strong {
+    font-size: 18px;
+  }
+}
