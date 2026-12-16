@@ -4124,3 +4124,31 @@ html body dialog#customerDialog::backdrop {
   transform: none !important;
   z-index: 5 !important;
 }
+/* KATEGORİ YÖNETİMİ TURUNCU BAŞLIK */
+
+#categoryManagerDialog .dialog-head {
+  background: linear-gradient(120deg, #f59a45 0%, #ed7628 48%, #d94d13 100%) !important;
+  color: #fff !important;
+  padding: 30px 34px !important;
+  min-height: 105px;
+  box-sizing: border-box;
+}
+
+#categoryManagerDialog .dialog-head h3,
+#categoryManagerDialog .dialog-head p,
+#categoryManagerDialog .dialog-head .eyebrow {
+  color: #fff !important;
+}
+
+#categoryManagerDialog .dialog-head::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  right: 45px;
+  top: -115px;
+  background: rgba(255,255,255,.15);
+  box-shadow: 80px 100px 0 rgba(255,255,255,.09);
+  pointer-events: none;
+}
