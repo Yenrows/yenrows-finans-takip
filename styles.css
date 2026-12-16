@@ -4975,3 +4975,4 @@ html body dialog#customerDialog::backdrop {
   content: "AKTİF HESAPLAR";
   color: #7658aa;
 }
+#dashboardPage .panel:has(#monthlyChart) {
