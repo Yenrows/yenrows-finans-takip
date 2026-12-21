@@ -784,7 +784,20 @@ async function saveAnnualExcelArchive(
     throw new Error("Arşiv kaydı için oturum bulunamadı.");
   }
 
-  const storagePath = `${user.id}/${year}/${Date.now()}-${fileName}`;
+ // Supabase Storage için güvenli dosya adı oluştur
+const safeStorageFileName = (
+  String(fileName || "yillik-rapor.xlsx")
+    .replace(/[ıİ]/g, char => char === "ı" ? "i" : "I")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9._-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 180)
+) || "yillik-rapor.xlsx";
+
+const storagePath =
+  `${user.id}/${year}/${Date.now()}-${safeStorageFileName}`;
 
   const { error: uploadError } = await supabase.storage
     .from("excel-annual-archive")
