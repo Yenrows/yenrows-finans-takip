@@ -4445,13 +4445,17 @@ async function initYenrowsAdmin() {
   }
 
   if (!yenrowsIsOwner) {
-    [
-      incomeButton,
-      expenseButton,
-      userButton,
-    ].forEach(button => {
-      if (button) button.style.display = "none";
-    });
+  if (incomeButton) {
+    incomeButton.style.display = "none";
+  }
+
+  if (expenseButton) {
+    expenseButton.style.display =
+      allowed("expense_categories_add") ? "" : "none";
+  }
+
+  if (userButton) {
+    userButton.style.display = "none";
   }
 }
 
