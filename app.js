@@ -4080,11 +4080,13 @@ async function checkOwner() {
 /* KATEGORİ YÖNETİMİ */
 
 async function openCategoryManager(type) {
-  if (!yenrowsIsOwner) {
-    toast("Bu işlem yalnızca ana yönetici tarafından yapılabilir.");
+  if (
+    !yenrowsIsOwner &&
+    (type !== "expense" || !allowed("expense_categories_add"))
+  ) {
+    toast("Bu kategori işlemi için yetkiniz bulunmuyor.");
     return;
   }
-
   categoryType = type;
 
   const title = type === "income"
