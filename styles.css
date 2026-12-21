@@ -5119,3 +5119,15 @@ html body dialog#customerDialog::backdrop {
 #excel-importPage h3 {
   color: #111111 !important;
 }
+/* Excel Aktarım Merkezi başlıklarını siyah yap */
+#excel-importPage h1,
+#excel-importPage h2,
+#excel-importPage h3,
+#excel-importPage h4,
+#excel-importPage h5,
+#excel-importPage h6 {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+  background-image: none !important;
+}
