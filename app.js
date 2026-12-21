@@ -277,13 +277,13 @@ if (customerTabs) {
         <td class="right amount">${fmt(Math.abs(balance))}</td>
         <td class="right">
   <button class="mini-btn" data-customer-detail="${c.id}">Detayları Gör</button>
-  ${selectedTab === "passive" ? `
-   <button
-  class="customer-delete-btn"
-  data-delete-customer="${c.id}"
-  type="button"
->Sil</button>
-  ` : ""}
+ ${selectedTab === "passive" && allowed("customers_delete") ? `
+  <button
+    class="customer-delete-btn"
+    data-delete-customer="${c.id}"
+    type="button"
+  >Sil</button>
+` : ""}
 </td>
       </tr>
     `;
