@@ -315,34 +315,20 @@ async function exportActiveCustomersExcel() {
         String(a.name || "").localeCompare(String(b.name || ""), "tr")
       );
 
-    // Gerçek tahsilatları cari hareketlerinden oku
-    let movements = [];
+    // Borç (+) bakiyeler toplam ALACAK
+const totalAlacak = active.reduce(
+  (sum, c) => sum + Math.max(Number(c.balance || 0), 0),
+  0
+);
 
-    if (active.length) {
-      const { data, error } = await supabase
-        .from("customer_movements")
-        .select("customer_id, amount, movement_type")
-        .in("customer_id", active.map(c => c.id))
-        .eq("movement_type", "collection");
+// Alacak (-) bakiyeler toplam ALINAN
+const totalAlinan = active.reduce(
+  (sum, c) => sum + Math.max(-Number(c.balance || 0), 0),
+  0
+);
 
-      if (error) throw error;
-      movements = data || [];
-    }
-
-    const collectedByCustomer = new Map();
-
-    movements.forEach(m => {
-      const id = m.customer_id;
-      collectedByCustomer.set(
-        id,
-        (collectedByCustomer.get(id) || 0) + Number(m.amount || 0)
-      );
-    });
-
-    const totalAlacak = active.reduce(
-      (sum, c) => sum + Math.max(Number(c.balance || 0), 0),
-      0
-    );
+// Net cari bakiye
+const netBalance = totalAlacak - totalAlinan;
 
     const totalAlinan = movements.reduce(
       (sum, m) => sum + Number(m.amount || 0),
@@ -492,8 +478,8 @@ async function exportActiveCustomersExcel() {
         customer.name || "",
         status,
         Math.max(balance, 0),
-        collectedByCustomer.get(customer.id) || 0,
-        balance
+Math.max(-balance, 0),
+balance
       ]);
 
       row.height = 24;
