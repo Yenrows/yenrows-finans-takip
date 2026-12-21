@@ -4419,6 +4419,7 @@ async function saveAdminPermissions() {
 
 /* YÖNETİM BUTONLARINI BAĞLA */
 
+
 async function initYenrowsAdmin() {
   try {
     await checkOwner();
@@ -4430,7 +4431,6 @@ async function initYenrowsAdmin() {
   const incomeButton = $("incomeCategoriesBtn");
   const expenseButton = $("expenseCategoriesBtn");
   const userButton = $("userManagementBtn");
-  
 
   if (incomeButton) {
     incomeButton.onclick = () => openCategoryManager("income");
@@ -4445,17 +4445,18 @@ async function initYenrowsAdmin() {
   }
 
   if (!yenrowsIsOwner) {
-  if (incomeButton) {
-    incomeButton.style.display = "none";
-  }
+    if (incomeButton) {
+      incomeButton.style.display = "none";
+    }
 
-  if (expenseButton) {
-    expenseButton.style.display =
-      allowed("expense_categories_add") ? "" : "none";
-  }
+    if (expenseButton) {
+      expenseButton.style.display =
+        allowed("expense_categories_add") ? "" : "none";
+    }
 
-  if (userButton) {
-    userButton.style.display = "none";
+    if (userButton) {
+      userButton.style.display = "none";
+    }
   }
 }
 
@@ -4467,6 +4468,7 @@ showApp = function() {
   originalShowApp();
   initYenrowsAdmin();
 };
+
 
 /* =====================================================
    YENROWS - KULLANICI İZİNLERİ VE EKRAN KONTROLÜ
