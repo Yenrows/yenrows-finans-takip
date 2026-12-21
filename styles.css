@@ -5114,3 +5114,8 @@ html body dialog#customerDialog::backdrop {
 #yenrowsAnnualArchiveList .annual-preview-head p {
   color: #111111 !important;
 }
+/* Excel Aktarım Merkezi başlık renkleri */
+#excel-importPage h2,
+#excel-importPage h3 {
+  color: #111111 !important;
+}
