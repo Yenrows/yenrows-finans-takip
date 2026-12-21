@@ -330,16 +330,6 @@ const totalAlinan = active.reduce(
 // Net cari bakiye
 const netBalance = totalAlacak - totalAlinan;
 
-    const totalAlinan = movements.reduce(
-      (sum, m) => sum + Number(m.amount || 0),
-      0
-    );
-
-    const netBalance = active.reduce(
-      (sum, c) => sum + Number(c.balance || 0),
-      0
-    );
-
     const workbook = new ExcelJS.Workbook();
     workbook.creator = "Yenrows Finans Takip";
 
