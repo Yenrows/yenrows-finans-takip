@@ -4033,7 +4033,7 @@ const ADMIN_PERMISSIONS = [
   ["year_settings_edit", "Yıl ve bilanço ayarlarını düzenleme"],
   ["users_view", "Kullanıcıları görüntüleme"],
   ["users_create", "Kullanıcı oluşturma yetkisi"],
-  ["users_permissions_edit", "Kullanıcı izinlerini düzenleme"]
+  ["users_permissions_edit", "Kullanıcı izinlerini düzenleme"],
   ["expense_categories_add", "Gider kategorisi oluşturma"],
 ];
 
