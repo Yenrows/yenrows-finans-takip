@@ -3341,16 +3341,24 @@ $("excelImportAnnualFile")?.addEventListener("change", async (event) => {
     console.log("ARŞİVE KAYDEDİLECEK GİDER:", totalExpense);
     console.log("ARŞİVE KAYDEDİLECEK NET:", netBalance);
 
-  // Excel dosyasını sadece bilgisayara indir
-download(excelBlob, fileName);
+  // Yıllık Excel dosyasını Supabase arşivine kaydet
+await saveAnnualExcelArchive(
+  file,
+  file.name,
+  year,
+  "all",
+  "all",
+  {
+    totalIncome,
+    totalExpense,
+    netBalance
+  }
+);
 
-toast("Excel dosyanız indirildi.");
+// Arşiv listesini yenile
+await loadAnnualExcelArchive();
 
-    // Arşiv listesini yenile
-    await loadAnnualExcelArchive();
-
-    toast(year + " yıllık Excel dosyası tutarlarıyla arşive kaydedildi.");
-
+toast(year + " yıllık Excel dosyası arşive kaydedildi.");
   } catch (error) {
     console.error("Yıllık Excel aktarım hatası:", error);
     alert("Aktarım başarısız: " + error.message);
