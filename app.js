@@ -4034,6 +4034,7 @@ const ADMIN_PERMISSIONS = [
   ["users_view", "Kullanıcıları görüntüleme"],
   ["users_create", "Kullanıcı oluşturma yetkisi"],
   ["users_permissions_edit", "Kullanıcı izinlerini düzenleme"]
+  ["expense_categories_add", "Gider kategorisi oluşturma"],
 ];
 
 let yenrowsIsOwner = false;
@@ -4144,7 +4145,15 @@ async function renderAdminCategories() {
 }
 
 async function saveAdminCategory(e) {
-  e.preventDefault();
+    e.preventDefault();
+
+  if (
+    categoryType === "expense" &&
+    !allowed("expense_categories_add")
+  ) {
+    toast("Gider kategorisi ekleme yetkiniz bulunmuyor.");
+    return;
+  }
 
   const name = $("adminCategoryName").value.trim();
 
