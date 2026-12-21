@@ -4136,8 +4136,10 @@ async function renderAdminCategories() {
   list.innerHTML = data.map(item => `
     <div class="row" style="justify-content:space-between;margin:8px 0;padding:8px;border-bottom:1px solid #ddd">
       <span>${esc(item.name)}</span>
-      <button type="button" class="mini-btn"
-        data-category-delete="${esc(item.id)}">Sil</button>
+     ${yenrowsIsOwner ? `
+  <button type="button" class="mini-btn"
+    data-category-delete="${esc(item.id)}">Sil</button>
+` : ""}
     </div>
   `).join("") || '<p class="muted">Henüz kategori yok.</p>';
 
