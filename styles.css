@@ -5132,3 +5132,44 @@ html body dialog#customerDialog::backdrop {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+/* Cari Hesaplar - Excel dışa aktarma */
+.customer-main-panel .customer-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#customerExcelExportBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f58a36, #df5c12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(223, 92, 18, .2);
+}
+
+#customerExcelExportBtn:hover {
+  background: linear-gradient(135deg, #e97826, #c94e0d);
+}
+
+#customerExcelExportBtn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media(max-width:600px) {
+  #customerExcelExportBtn {
+    flex: 1 0 100%;
+    width: 100%;
+    margin-left: 0;
+  }
+}
