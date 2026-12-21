@@ -5095,4 +5095,22 @@ html body dialog#customerDialog::backdrop {
     padding-bottom: 90px !important;
   }
 }
-
+/* Excel Arşiv Yönetimi yazı renkleri */
+#yenrowsFinalArchivePreview h2,
+#yenrowsFinalArchivePreview h3,
+#yenrowsFinalArchivePreview p,
+#yenrowsFinalArchivePreview span,
+#yenrowsFinalArchivePreview strong,
+#yenrowsMonthlyArchiveBtn,
+#yenrowsMonthlyArchiveBtn *,
+#yenrowsAnnualArchiveBtn,
+#yenrowsAnnualArchiveBtn *,
+#yenrowsFinalAnnualContent h2,
+#yenrowsFinalAnnualContent h3,
+#yenrowsFinalAnnualContent p,
+#yenrowsFinalAnnualContent span,
+#yenrowsFinalAnnualContent strong,
+#yenrowsAnnualArchiveList .annual-preview-head h3,
+#yenrowsAnnualArchiveList .annual-preview-head p {
+  color: #111111 !important;
+}
