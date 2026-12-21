@@ -211,6 +211,31 @@ function renderCustomers() {
   const selectedTab =
     document.querySelector("[data-customer-tab].active")?.dataset.customerTab
     || "active";
+  // Aktif cari Excel dışa aktarma butonu
+const customerTabs = document.querySelector(
+  ".customer-main-panel .customer-tabs"
+);
+
+if (customerTabs) {
+  let exportButton = document.getElementById(
+    "customerExcelExportBtn"
+  );
+
+  if (!exportButton) {
+    exportButton = document.createElement("button");
+    exportButton.id = "customerExcelExportBtn";
+    exportButton.type = "button";
+    exportButton.className = "customer-excel-export-btn";
+    exportButton.innerHTML = "↓ Excel'e Aktar";
+
+    exportButton.onclick = exportActiveCustomersExcel;
+
+    customerTabs.appendChild(exportButton);
+  }
+
+  exportButton.style.display =
+    selectedTab === "active" ? "inline-flex" : "none";
+}
 
   const search = ($("customerSearch")?.value || "")
     .trim()
@@ -271,6 +296,334 @@ function renderCustomers() {
   );
 }
 
+
+async function exportActiveCustomersExcel() {
+  const button = $("customerExcelExportBtn");
+
+  try {
+    if (!window.ExcelJS) {
+      throw new Error("Excel kütüphanesi yüklenemedi.");
+    }
+
+    button.disabled = true;
+    button.textContent = "Hazırlanıyor...";
+
+    // Ekrandaki Aktif Cariler filtresiyle aynı
+    const active = customers
+      .filter(c => Number(c.balance || 0) !== 0)
+      .sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "tr")
+      );
+
+    // Gerçek tahsilatları cari hareketlerinden oku
+    let movements = [];
+
+    if (active.length) {
+      const { data, error } = await supabase
+        .from("customer_movements")
+        .select("customer_id, amount, movement_type")
+        .in("customer_id", active.map(c => c.id))
+        .eq("movement_type", "collection");
+
+      if (error) throw error;
+      movements = data || [];
+    }
+
+    const collectedByCustomer = new Map();
+
+    movements.forEach(m => {
+      const id = m.customer_id;
+      collectedByCustomer.set(
+        id,
+        (collectedByCustomer.get(id) || 0) + Number(m.amount || 0)
+      );
+    });
+
+    const totalAlacak = active.reduce(
+      (sum, c) => sum + Math.max(Number(c.balance || 0), 0),
+      0
+    );
+
+    const totalAlinan = movements.reduce(
+      (sum, m) => sum + Number(m.amount || 0),
+      0
+    );
+
+    const netBalance = active.reduce(
+      (sum, c) => sum + Number(c.balance || 0),
+      0
+    );
+
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "Yenrows Finans Takip";
+
+    const ws = workbook.addWorksheet("Aktif Cariler", {
+      views: [{ state: "frozen", ySplit: 7 }]
+    });
+
+    ws.columns = [
+      { width: 9 },
+      { width: 38 },
+      { width: 22 },
+      { width: 21 },
+      { width: 21 },
+      { width: 22 }
+    ];
+
+    // Ana başlık
+    ws.mergeCells("A1:F1");
+    ws.getCell("A1").value =
+      "YENROWS | AKTİF CARİ HESAP RAPORU";
+
+    ws.getRow(1).height = 38;
+
+    ws.getCell("A1").fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: "FF10243A" }
+    };
+
+    ws.getCell("A1").font = {
+      bold: true,
+      size: 18,
+      color: { argb: "FFFFFFFF" }
+    };
+
+    ws.getCell("A1").alignment = {
+      horizontal: "center",
+      vertical: "middle"
+    };
+
+    ws.mergeCells("A2:F2");
+    ws.getCell("A2").value =
+      "Rapor Tarihi: " + new Date().toLocaleDateString("tr-TR");
+
+    ws.getCell("A2").font = {
+      italic: true,
+      color: { argb: "FF64748B" }
+    };
+
+    // Özet kartları
+    ws.mergeCells("A4:B4");
+    ws.mergeCells("C4:D4");
+    ws.mergeCells("E4:F4");
+
+    ws.mergeCells("A5:B5");
+    ws.mergeCells("C5:D5");
+    ws.mergeCells("E5:F5");
+
+    ws.getCell("A4").value = "AKTİF CARİ SAYISI";
+    ws.getCell("C4").value = "TOPLAM ALACAK";
+    ws.getCell("E4").value = "TOPLAM ALINAN";
+
+    ws.getCell("A5").value = active.length;
+    ws.getCell("C5").value = totalAlacak;
+    ws.getCell("E5").value = totalAlinan;
+
+    ["A4", "C4", "E4"].forEach(address => {
+      const cell = ws.getCell(address);
+      cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FF183653" }
+      };
+      cell.font = {
+        bold: true,
+        color: { argb: "FFFFFFFF" }
+      };
+      cell.alignment = { horizontal: "center" };
+    });
+
+    ["A5", "C5", "E5"].forEach(address => {
+      ws.getCell(address).font = {
+        bold: true,
+        size: 16
+      };
+      ws.getCell(address).alignment = {
+        horizontal: "center"
+      };
+    });
+
+    ws.getCell("C5").font.color = { argb: "FF21945B" };
+    ws.getCell("E5").font.color = { argb: "FFDC3545" };
+
+    // Tablo başlıkları
+    ws.getRow(7).values = [
+      "SIRA",
+      "CARİ ÜNVANI",
+      "DURUM",
+      "ALACAK",
+      "ALINAN",
+      "NET BAKİYE"
+    ];
+
+    ws.getRow(7).height = 28;
+
+    ws.getRow(7).eachCell(cell => {
+      cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FF183653" }
+      };
+      cell.font = {
+        bold: true,
+        color: { argb: "FFFFFFFF" }
+      };
+      cell.alignment = {
+        horizontal: "center",
+        vertical: "middle"
+      };
+    });
+
+    // Cari satırları
+    active.forEach((customer, index) => {
+      const balance = Number(customer.balance || 0);
+
+      const status = customer.is_closed
+        ? "Kapalı"
+        : balance > 0
+          ? "Borç (+)"
+          : balance < 0
+            ? "Alacak (-)"
+            : "Dengede";
+
+      const row = ws.addRow([
+        index + 1,
+        customer.name || "",
+        status,
+        Math.max(balance, 0),
+        collectedByCustomer.get(customer.id) || 0,
+        balance
+      ]);
+
+      row.height = 24;
+
+      row.getCell(3).font = {
+        bold: true,
+        color: {
+          argb: customer.is_closed
+            ? "FF64748B"
+            : balance > 0
+              ? "FF21945B"
+              : "FFDC3545"
+        }
+      };
+
+      row.getCell(4).font = { color: { argb: "FF21945B" } };
+      row.getCell(5).font = { color: { argb: "FF326DB3" } };
+
+      row.eachCell(cell => {
+        cell.border = {
+          bottom: {
+            style: "thin",
+            color: { argb: "FFE2E8F0" }
+          }
+        };
+        cell.alignment = { vertical: "middle" };
+      });
+
+      if (index % 2 === 1) {
+        row.eachCell(cell => {
+          cell.fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FFF5F7FA" }
+          };
+        });
+      }
+    });
+
+    const lastRow = Math.max(8, 7 + active.length);
+
+    if (!active.length) {
+      ws.getCell("B8").value = "Aktif cari hesap bulunmuyor.";
+    }
+
+    for (let r = 8; r <= lastRow; r++) {
+      [4, 5, 6].forEach(col => {
+        ws.getCell(r, col).numFmt = '#,##0.00 "₺"';
+      });
+    }
+
+    ws.autoFilter = {
+      from: "A7",
+      to: `F${lastRow}`
+    };
+
+    // En alt toplam bölümü
+    const totalStart = lastRow + 2;
+
+    const totals = [
+      ["TOPLAM ALACAK", totalAlacak, "FF21945B"],
+      ["TOPLAM ALINAN", totalAlinan, "FF326DB3"],
+      ["NET CARİ BAKİYE", netBalance, "FF183653"]
+    ];
+
+    totals.forEach((item, index) => {
+      const r = totalStart + index;
+
+      ws.mergeCells(`A${r}:C${r}`);
+      ws.mergeCells(`D${r}:F${r}`);
+
+      ws.getCell(`A${r}`).value = item[0];
+      ws.getCell(`D${r}`).value = item[1];
+
+      ["A", "D"].forEach(col => {
+        const cell = ws.getCell(`${col}${r}`);
+
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFFFF3E8" }
+        };
+
+        cell.font = {
+          bold: true,
+          size: 13,
+          color: { argb: item[2] }
+        };
+      });
+
+      ws.getCell(`D${r}`).numFmt = '#,##0.00 "₺"';
+      ws.getCell(`D${r}`).alignment = {
+        horizontal: "right"
+      };
+
+      ws.getRow(r).height = 28;
+    });
+
+    ws.pageSetup = {
+      paperSize: 9,
+      orientation: "landscape",
+      fitToPage: true,
+      fitToWidth: 1,
+      fitToHeight: 0
+    };
+
+    const output = await workbook.xlsx.writeBuffer();
+
+    const blob = new Blob([output], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+
+    download(
+      blob,
+      `yenrows-aktif-cari-raporu-${new Date().toISOString().slice(0, 10)}.xlsx`
+    );
+
+    toast("Aktif cari Excel raporu hazırlandı.");
+
+  } catch (error) {
+    console.error("Cari Excel raporu hatası:", error);
+    toast("Excel oluşturulamadı: " + error.message);
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "↓ Excel'e Aktar";
+    }
+  }
+}
 
 
 
