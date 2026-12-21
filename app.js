@@ -131,7 +131,7 @@ function renderTransactions() {
 
 
 async function deletePassiveCustomer(customerId) {
-  if (!allowed("customers_edit")) {
+  if (!allowed("customers_delete")) {
     toast("Cari silme yetkiniz bulunmuyor.");
     return;
   }
