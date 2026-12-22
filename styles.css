@@ -6561,3 +6561,22 @@ html body dialog#customerDialog::backdrop {
   color: #7b8794;
   line-height: 1.4;
 }
+/* ÖDEME / TAHSİLAT BAŞLIK VE SEÇENEK DÜZENİ */
+
+#txMethodSection {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#txMethodSection .tx-section-heading {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+#txMethodSection .tx-section-heading strong {
+  display: block;
+  font-size: 14px;
+}
