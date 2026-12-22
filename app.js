@@ -1039,7 +1039,14 @@ renderTxCategoryCards();
   });
 }
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
+function getTodayLocalDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
 
+  return `${year}-${month}-${day}`;
+}
 function openNewTransaction() {
   $("transactionForm").reset();
   $("txCategorySearch").value = "";
@@ -1050,7 +1057,7 @@ function openNewTransaction() {
   $("txType").value = "income";
   document.querySelector('input[name="txTypeChoice"][value="income"]').checked = true;
 
-  $("txDate").value = new Date().toISOString().slice(0, 10);
+$("txDate").value = getTodayLocalDate();
 
  fillCategories("income");
 document.getElementById("txMethodSection")?.style.setProperty("display", "none", "important");
@@ -1141,7 +1148,7 @@ document.querySelector('input[name="txTypeChoice"][value="income"]').checked = t
 fillCategories("income");
 fillCustomerOptions();
 
-$("txDate").value = new Date().toISOString().slice(0, 10);
+$("txDate").value = getTodayLocalDate();
 
   await loadAll();
   toast("Kayıt kaydedildi");
