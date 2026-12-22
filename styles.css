@@ -7032,3 +7032,20 @@ html body #transactionsPage p.muted {
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
 }
+/* Finansal göstergeler - kesin siyah yazı */
+#dashboardPage .yd-insight-panel,
+#dashboardPage .yd-insight-panel *:not(.yd-insight-symbol) {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
+
+#dashboardPage .yd-insight-panel h3,
+#dashboardPage .yd-insight-panel p,
+#dashboardPage .yd-insight-panel strong,
+#dashboardPage .yd-insight-panel small,
+#dashboardPage .yd-insight-panel b,
+#dashboardPage .yd-insight-panel span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
