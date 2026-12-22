@@ -1044,6 +1044,7 @@ function openNewTransaction() {
   $("txDate").value = new Date().toISOString().slice(0, 10);
 
   fillCategories("income");
+  updateTxMethodVisibility();
 
 requestAnimationFrame(() => {
   renderTxCategoryCards();
