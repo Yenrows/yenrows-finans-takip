@@ -5704,20 +5704,52 @@ function setupQuickCategoryButton() {
 
   console.log("YENROWS: Yıllık Rapor kalıcı tasarımı yüklendi.");
 })();
-/* YENROWS - YILLIK RAPOR SİYAH YAZI GARANTİSİ */
+
+/* YENROWS - YILLIK RAPOR KALICI SİYAH YAZI VE AÇIKLAMA DÜZELTMESİ */
 (() => {
-  const id = "yenrows-annual-black-text";
-  document.getElementById(id)?.remove();
+  const pageSelector = "#reportsPage";
+  const description =
+    "Aylık gelir-gider, varlık, borç ve özkaynak görünümü.";
 
-  const style = document.createElement("style");
-  style.id = id;
-  style.textContent = `
-    #reportsPage,
-    #reportsPage *:not(svg):not(path) {
-      color: #000000 !important;
-      -webkit-text-fill-color: #000000 !important;
-    }
-  `;
+  function applyAnnualReportTextFix() {
+    const page = document.querySelector(pageSelector);
+    if (!page) return;
 
-  document.head.appendChild(style);
+    page.querySelectorAll("*").forEach(el => {
+      el.style.setProperty("color", "#000000", "important");
+      el.style.setProperty(
+        "-webkit-text-fill-color",
+        "#000000",
+        "important"
+      );
+
+      if (el.children.length === 0 &&
+          el.textContent.trim() === description) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  function startAnnualReportFix() {
+    const page = document.querySelector(pageSelector);
+    if (!page) return;
+
+    applyAnnualReportTextFix();
+
+    if (page.dataset.annualTextFixStarted === "true") return;
+    page.dataset.annualTextFixStarted = "true";
+
+    const observer = new MutationObserver(() => {
+      applyAnnualReportTextFix();
+    });
+
+    observer.observe(page, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
+
+  startAnnualReportFix();
+  document.addEventListener("DOMContentLoaded", startAnnualReportFix);
 })();
