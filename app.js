@@ -5209,3 +5209,37 @@ window.toggleCustomerMovements = function () {
   customerMovementsExpanded = !customerMovementsExpanded;
   renderCustomerMovements();
 };
+/* YENROWS - GELİR/GİDERDEN KATEGORİ YÖNETİMİNE GEÇİŞ */
+
+function setupQuickCategoryButton() {
+  const search = $("txCategorySearch");
+  if (!search) return;
+
+  const heading = search.closest(".tx-field-section")
+    ?.querySelector(".tx-section-heading");
+
+  if (!heading || document.getElementById("yenrowsQuickAddCategory")) return;
+
+  const button = document.createElement("button");
+  button.id = "yenrowsQuickAddCategory";
+  button.type = "button";
+  button.textContent = "+ Kategori Ekle";
+
+  button.style.cssText = `
+    border:0;
+    border-radius:9px;
+    padding:9px 13px;
+    background:linear-gradient(135deg,#f58a36,#df5c12);
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  `;
+
+  button.onclick = () => {
+    openCategoryManager($("txType").value);
+  };
+
+  heading.appendChild(button);
+}
