@@ -6592,3 +6592,14 @@ html body dialog#customerDialog::backdrop {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+/* GELİR / GİDER SAYFA BAŞLIĞI */
+#transactionsPage h3 {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* GELİR / GİDER AÇIKLAMA */
+#transactionsPage p.muted {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
