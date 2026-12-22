@@ -992,24 +992,15 @@ if (!search) {
   `).join("");
 
   wrap.querySelectorAll("[data-tx-category]").forEach(button => {
-   button.addEventListener("click", () => {
-  console.log("Tıklanan kategori:", button.dataset.txCategory);
-  console.log("İşlem türü:", $("txType").value);
+  button.addEventListener("click", () => {
+    const category = button.dataset.txCategory;
 
-  $("txCategory").value = button.dataset.txCategory;
-  $("txCategorySearch").value = button.dataset.txCategory;
+    $("txCategory").value = category;
+    $("txCategorySearch").value = category;
 
-  console.log("Select değeri:", $("txCategory").value);
-  console.log("Select seçenek sayısı:", $("txCategory").options.length);
-
-  renderTxCategoryCards();
-});
-      $("txCategory").value = button.dataset.txCategory;
-$("txCategorySearch").value = button.dataset.txCategory;
-
-renderTxCategoryCards();
-    });
+    renderTxCategoryCards();
   });
+});
 }
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
 
