@@ -5219,3 +5219,86 @@ html body dialog#customerDialog::backdrop {
   color: #17212b !important;
   border: 1px solid #df9a62 !important;
 }
+
+/* YENROWS - GELİR / GİDER PREMIUM TASARIM */
+
+#transactionsPage .toolbar h3 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+#transactionsPage .toolbar p {
+  color: #d1dce8 !important;
+}
+
+/* Filtre alanı */
+#transactionsPage .filters {
+  background: linear-gradient(135deg, #fff0df, #f9d4b3) !important;
+  border: 1px solid #e9a66e;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.13);
+}
+
+#transactionsPage .filters input,
+#transactionsPage .filters select {
+  background: #ffffff !important;
+  color: #17212b !important;
+  border: 1px solid #df9a62 !important;
+  border-radius: 9px;
+}
+
+/* Kayıt tablosu alanı */
+#transactionsPage .panel {
+  background: linear-gradient(135deg, #fff0df, #f9d4b3) !important;
+  border: 1px solid #e9a66e !important;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.13);
+  overflow: hidden;
+}
+
+#transactionsPage table th {
+  background: #d96b22 !important;
+  color: #ffffff !important;
+  padding: 15px 12px;
+}
+
+#transactionsPage table td {
+  background: #fff4e9 !important;
+  color: #17212b !important;
+  border-color: #efc49f !important;
+  padding: 13px 12px;
+}
+
+#transactionsPage table tbody tr:nth-child(even) td {
+  background: #fbe4cf !important;
+}
+
+#transactionsPage table tbody tr:hover td {
+  background: #f6d3b3 !important;
+}
+
+/* Kayıt ekleme butonu */
+#transactionsPage #addTransactionBtn {
+  background: linear-gradient(135deg, #f07824, #d95b12) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Mobil uyum */
+@media (max-width: 700px) {
+  #transactionsPage .filters {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  #transactionsPage .panel {
+    border-radius: 11px;
+  }
+
+  #transactionsPage .table-wrap {
+    overflow-x: auto;
+  }
+}
