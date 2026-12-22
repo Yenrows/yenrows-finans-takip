@@ -2764,26 +2764,6 @@ function analyzeMonthlyExcel(workbook, fileName) {
   };
 }
 
-function updateTxMethodVisibility() {
-  document.querySelectorAll("#txMethodSection").forEach(section => {
-    const form = section.closest("form");
-    if (!form) return;
-
-    const selected = form.querySelector(
-      'input[name="txTypeChoice"]:checked'
-    );
-
-    const typeSelect = form.querySelector("#txType");
-    const currentType = selected?.value || typeSelect?.value || "income";
-
-    section.style.setProperty(
-      "display",
-      currentType === "expense" ? "flex" : "none",
-      "important"
-    );
-  });
-}
-
 function bind(){
 
   document.querySelectorAll(".nav-item").forEach(b=>{
