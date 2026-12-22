@@ -5565,3 +5565,349 @@ html body dialog#customerDialog::backdrop {
     gap: 8px;
   }
 }
+
+/* YENROWS - GELİR / GİDER PREMIUM TASARIM */
+
+#transactionsPage .toolbar h3 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+#transactionsPage .toolbar p {
+  color: #d1dce8 !important;
+}
+
+/* Filtre alanı */
+#transactionsPage .filters {
+  background: linear-gradient(135deg, #fff0df, #f9d4b3) !important;
+  border: 1px solid #e9a66e;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.13);
+}
+
+#transactionsPage .filters input,
+#transactionsPage .filters select {
+  background: #ffffff !important;
+  color: #17212b !important;
+  border: 1px solid #df9a62 !important;
+  border-radius: 9px;
+}
+
+/* Kayıt tablosu alanı */
+#transactionsPage .panel {
+  background: linear-gradient(135deg, #fff0df, #f9d4b3) !important;
+  border: 1px solid #e9a66e !important;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.13);
+  overflow: hidden;
+}
+
+#transactionsPage table th {
+  background: #d96b22 !important;
+  color: #ffffff !important;
+  padding: 15px 12px;
+}
+
+#transactionsPage table td {
+  background: #fff4e9 !important;
+  color: #17212b !important;
+  border-color: #efc49f !important;
+  padding: 13px 12px;
+}
+
+#transactionsPage table tbody tr:nth-child(even) td {
+  background: #fbe4cf !important;
+}
+
+#transactionsPage table tbody tr:hover td {
+  background: #f6d3b3 !important;
+}
+
+/* Kayıt ekleme butonu */
+#transactionsPage #addTransactionBtn {
+  background: linear-gradient(135deg, #f07824, #d95b12) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Mobil uyum */
+@media (max-width: 700px) {
+  #transactionsPage .filters {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  #transactionsPage .panel {
+    border-radius: 11px;
+  }
+
+  #transactionsPage .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* YENROWS - GELİR GİDER KAYIT PENCERESİ */
+
+#transactionDialog.tx-premium-dialog {
+  width: min(560px, calc(100% - 24px));
+  max-width: 560px;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid #e9a66e;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff0df, #f9d4b3);
+  color: #17212b;
+  box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+#transactionDialog::backdrop {
+  background: rgba(5, 17, 30, .78);
+  backdrop-filter: blur(5px);
+}
+
+#transactionDialog .tx-premium {
+  padding: 26px;
+  background: transparent;
+  color: #17212b;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* Başlık */
+#transactionDialog .tx-premium-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+#transactionDialog .tx-brand {
+  color: #c45b18;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+#transactionDialog .tx-premium-header h3 {
+  color: #10243a;
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+#transactionDialog .tx-premium-header p {
+  color: #665447;
+  margin: 0;
+}
+
+#transactionDialog .tx-close {
+  background: #f3c69f;
+  color: #17212b;
+  border: none;
+  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* Gelir - Gider seçimleri */
+#transactionDialog .tx-type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#transactionDialog .tx-type-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 10px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+#transactionDialog .income-option {
+  background: #d9f2e3;
+  color: #147344;
+}
+
+#transactionDialog .expense-option {
+  background: #f9dddd;
+  color: #bd3030;
+}
+
+#transactionDialog .income-option:has(input:checked) {
+  border-color: #16834e;
+  background: #bde9ce;
+}
+
+#transactionDialog .expense-option:has(input:checked) {
+  border-color: #cf3838;
+  background: #f4c5c5;
+}
+
+/* Tutar alanı */
+#transactionDialog .tx-amount-card {
+  background: linear-gradient(135deg, #f6d0ac, #efb47f);
+  border: 1px solid #e5a16a;
+  border-radius: 15px;
+  padding: 19px;
+  margin-bottom: 23px;
+}
+
+#transactionDialog .tx-field-caption {
+  color: #70401f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#transactionDialog .tx-amount-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+#transactionDialog .tx-amount-line > span {
+  color: #a84e13;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+#transactionDialog #txAmount {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #10243a;
+  font-size: 30px;
+  font-weight: 800;
+  outline: none;
+}
+
+#transactionDialog .tx-amount-card small {
+  color: #70401f;
+}
+
+/* Form bölümleri */
+#transactionDialog .tx-field-section {
+  margin-bottom: 19px;
+}
+
+#transactionDialog .tx-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 9px;
+}
+
+#transactionDialog .tx-section-heading strong {
+  color: #10243a;
+  font-size: 14px;
+}
+
+#transactionDialog .tx-section-heading span {
+  color: #755d4d;
+  font-size: 12px;
+}
+
+/* Giriş alanları */
+#transactionDialog .tx-input,
+#transactionDialog .tx-category-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #dfaa7e;
+  border-radius: 9px;
+  background: #fffaf5;
+  color: #17212b;
+  outline: none;
+}
+
+#transactionDialog .tx-input:focus,
+#transactionDialog .tx-category-search:focus {
+  border-color: #d96b22;
+  box-shadow: 0 0 0 3px rgba(217,107,34,.13);
+}
+
+#transactionDialog input::placeholder {
+  color: #8b796c;
+}
+
+/* Kategori kartları */
+#transactionDialog .tx-category-list {
+  margin-top: 10px;
+}
+
+#transactionDialog .tx-category-list > * {
+  color: #17212b;
+}
+
+/* Alt butonlar */
+#transactionDialog .tx-premium-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#transactionDialog .tx-cancel,
+#transactionDialog .tx-save {
+  flex: 1;
+  min-height: 47px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#transactionDialog .tx-cancel {
+  background: #f0d2b8;
+  color: #493323;
+  border: 1px solid #dca77e;
+}
+
+#transactionDialog .tx-save {
+  background: linear-gradient(135deg, #f07824, #d95b12);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 5px 13px rgba(217,91,18,.2);
+}
+
+#transactionDialog .tx-save:hover {
+  filter: brightness(1.06);
+}
+
+#transactionDialog .tx-footer-note {
+  text-align: center;
+  color: #8a6851;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+  #transactionDialog.tx-premium-dialog {
+    width: calc(100% - 18px);
+    max-height: 94vh;
+    border-radius: 15px;
+  }
+
+  #transactionDialog .tx-premium {
+    padding: 18px;
+  }
+
+  #transactionDialog .tx-premium-header h3 {
+    font-size: 22px;
+  }
+
+  #transactionDialog .tx-premium-actions {
+    gap: 8px;
+  }
+}
