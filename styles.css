@@ -6300,3 +6300,88 @@ html body dialog#customerDialog::backdrop {
     font-size: 23px !important;
   }
 }
+
+/* YENROWS - FORM SADELEŞTİRME */
+
+/* Gereksiz açıklama yazılarını kaldır */
+#transactionsPage .tx-amount-card small,
+#transactionsPage .tx-section-heading span,
+#transactionsPage .tx-footer-note {
+  display: none !important;
+}
+
+/* Alan başlıklarını küçült */
+#transactionsPage .tx-section-heading {
+  margin-bottom: 7px !important;
+}
+
+#transactionsPage .tx-section-heading strong {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #183653 !important;
+}
+
+/* Ödeme / tahsilat alanı */
+#transactionsPage #txMethodSection .tx-section-heading strong {
+  font-size: 13px !important;
+}
+
+/* Kategori arama alanı */
+#transactionsPage .tx-category-search {
+  margin-bottom: 10px !important;
+  min-height: 40px !important;
+}
+
+/* Kategori seçim kartları */
+#transactionsPage .tx-category-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+#transactionsPage .tx-category-list > * {
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 9px 8px !important;
+  border: 1px solid #e5d8cc !important;
+  border-radius: 8px !important;
+  background: #fffaf5 !important;
+  color: #344b60 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: .2s ease;
+}
+
+#transactionsPage .tx-category-list > *:hover {
+  background: #fff0df !important;
+  border-color: #e87522 !important;
+  color: #c65b13 !important;
+}
+
+/* Tutar alanındaki boşlukları azalt */
+#transactionsPage .tx-amount-card {
+  padding: 14px 16px !important;
+  margin: 14px 0 !important;
+}
+
+#transactionsPage .tx-field-section {
+  margin: 13px 0 !important;
+}
+
+/* Form genel yazı boyutları */
+#transactionsPage .tx-input,
+#transactionsPage .tx-category-search {
+  font-size: 13px !important;
+}
+
+/* Mobil kategori kartları */
+@media(max-width:600px) {
+  #transactionsPage .tx-category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
