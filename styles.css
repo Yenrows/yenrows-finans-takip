@@ -6491,3 +6491,22 @@ html body dialog#customerDialog::backdrop {
 #transactionsPage .tx-category-dot {
   flex: 0 0 22px !important;
 }
+#transactionsPage .tx-category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#transactionsPage #yenrowsQuickAddCategory {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: linear-gradient(135deg, #f58a36, #df5c12);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
