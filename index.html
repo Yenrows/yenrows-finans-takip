@@ -320,10 +320,17 @@
         </div>
 
         <div class="tx-field-section">
-          <div class="tx-section-heading">
-            <strong>Kategori</strong>
-            <span>İşlem kategorisini seçin</span>
-          </div>
+         <div class="tx-section-heading tx-category-heading">
+  <div>
+    <strong>Kategori</strong>
+    <span>İşlem kategorisini seçin</span>
+  </div>
+
+  <button type="button" id="yenrowsQuickAddCategory"
+    onclick="openCategoryManager(document.getElementById('txType').value)">
+    + Kategori Ekle
+  </button>
+</div>
 
           <select id="txCategory" required class="tx-hidden-control" aria-hidden="true" tabindex="-1"></select>
 
