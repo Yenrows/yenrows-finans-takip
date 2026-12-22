@@ -956,16 +956,16 @@ function renderTxCategoryCards() {
 
   const categories = CATEGORIES[$("txType").value] || [];
   const selected = $("txCategory").value;
-  console.log("Seçili kategori:", selected);
+
   const search = ($("txCategorySearch")?.value || "")
     .trim()
     .toLocaleLowerCase("tr-TR");
 
-if (!search) {
-  wrap.innerHTML = "";
-  return;
-}
-  
+  if (!search) {
+    wrap.innerHTML = "";
+    return;
+  }
+
   if (!categories.length) {
     wrap.innerHTML = '<p class="tx-no-category">Bu işlem türü için henüz kategori eklenmemiş.</p>';
     return;
@@ -983,8 +983,11 @@ if (!search) {
     wrap.innerHTML = '<p class="tx-no-category">Eşleşen kategori bulunamadı.</p>';
     return;
   }
-    wrap.innerHTML = filtered.map(name => `
-    <button type="button" class="tx-category-row ${name === selected ? "is-selected" : ""}" data-tx-category="${esc(name)}">
+
+  wrap.innerHTML = filtered.map(name => `
+    <button type="button"
+      class="tx-category-row ${name === selected ? "is-selected" : ""}"
+      data-tx-category="${esc(name)}">
       <span class="tx-category-dot">${name === selected ? "✓" : "•"}</span>
       <span class="tx-category-name">${esc(name)}</span>
       <span class="tx-category-selected">${name === selected ? "SEÇİLDİ" : "SEÇ"}</span>
@@ -992,15 +995,26 @@ if (!search) {
   `).join("");
 
   wrap.querySelectorAll("[data-tx-category]").forEach(button => {
-  button.addEventListener("click", () => {
-    const category = button.dataset.txCategory;
+    button.addEventListener("click", () => {
+      const category = button.dataset.txCategory;
 
-    $("txCategory").value = category;
-    $("txCategorySearch").value = category;
+     const select = $("txCategory");
 
-    renderTxCategoryCards();
+let option = [...select.options].find(o => o.value === category);
+
+if (!option) {
+  option = new Option(category, category);
+  select.add(option);
+}
+
+select.value = category;
+select.dispatchEvent(new Event("change", { bubbles: true }));
+
+$("txCategorySearch").value = category;
+
+renderTxCategoryCards();
+    });
   });
-});
 }
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
 
