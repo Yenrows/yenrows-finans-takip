@@ -4039,6 +4039,19 @@ $("filterYear").onchange = renderTransactions;
 $("filterMonth").onchange = renderTransactions;
 $("filterType").onchange = renderTransactions;
 $("filterSearch").oninput = renderTransactions;
+  // Finansal hareketler sekmeleri
+document.querySelectorAll("[data-transaction-filter]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-transaction-filter]").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
+    $("filterType").value = btn.dataset.transactionFilter;
+    renderTransactions();
+  };
+});
 
   // Pencereleri kapat
   document.querySelectorAll("[data-close]").forEach(b=>{
