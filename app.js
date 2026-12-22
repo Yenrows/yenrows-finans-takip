@@ -2776,15 +2776,20 @@ function bind(){
     updateTxMethodVisibility
   );
 });
-  document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
+ document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
   input.addEventListener("change", () => {
-    if (!input.checked) return;
+    const form = input.closest("form");
+    const typeSelect = form?.querySelector("#txType");
 
-    $("txType").value = input.value;
+    if (typeSelect) {
+      typeSelect.value = input.value;
+    }
+
     updateTxMethodVisibility();
   });
 });
-  $("customerSearch")?.addEventListener("input", renderCustomers);
+
+updateTxMethodVisibility();
 
 function escapeExcelText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
