@@ -6598,3 +6598,9 @@ html body dialog#customerDialog::backdrop {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+html body #transactionsPage h3,
+html body #transactionsPage p.muted {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
