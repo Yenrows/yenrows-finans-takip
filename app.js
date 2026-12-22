@@ -1001,6 +1001,7 @@ function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option val
 
 function openNewTransaction() {
   $("transactionForm").reset();
+  $("txCategorySearch").value = "";
 
   $("transactionId").value = "";
   $("transactionDialogTitle").textContent = "Yeni Finansal İşlem";
@@ -1011,6 +1012,7 @@ function openNewTransaction() {
   $("txDate").value = new Date().toISOString().slice(0, 10);
 
   fillCategories("income");
+  renderTxCategoryCards();
   fillCustomerOptions();
 
   $("transactionForm").scrollIntoView({
