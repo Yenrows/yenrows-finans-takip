@@ -7010,3 +7010,11 @@ html body #transactionsPage p.muted {
 #dashboardPage .yd-add-button {
   display: none !important;
 }
+/* Genel Bakış - Gelir ve gider tutar renkleri */
+#dashboardPage .yd-income strong {
+  color: #15966a !important;
+}
+
+#dashboardPage .yd-expense strong {
+  color: #d85d62 !important;
+}
