@@ -1015,8 +1015,12 @@ function openNewTransaction() {
   $("txDate").value = new Date().toISOString().slice(0, 10);
 
   fillCategories("income");
+
+requestAnimationFrame(() => {
   renderTxCategoryCards();
-  fillCustomerOptions();
+});
+
+fillCustomerOptions();
 
   $("transactionForm").scrollIntoView({
     behavior: "smooth",
