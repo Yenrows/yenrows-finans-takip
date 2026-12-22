@@ -954,6 +954,7 @@ function renderTxCategoryCards() {
 
   const categories = CATEGORIES[$("txType").value] || [];
   const selected = $("txCategory").value;
+  console.log("Seçili kategori:", selected);
   const search = ($("txCategorySearch")?.value || "")
     .trim()
     .toLocaleLowerCase("tr-TR");
@@ -991,9 +992,9 @@ if (!search) {
   wrap.querySelectorAll("[data-tx-category]").forEach(button => {
     button.addEventListener("click", () => {
       $("txCategory").value = button.dataset.txCategory;
-      $("txCategorySearch").value = button.dataset.txCategory;
-      $("customerSearch")?.addEventListener("input", renderCustomers);
-      renderTxCategoryCards();
+$("txCategorySearch").value = button.dataset.txCategory;
+
+renderTxCategoryCards();
     });
   });
 }
