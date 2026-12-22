@@ -4143,7 +4143,7 @@ async function checkOwner() {
 
 /* KATEGORİ YÖNETİMİ */
 
-async function openCategoryManager(type) {
+window.openCategoryManager = async function(type) {
   if (
     !yenrowsIsOwner &&
     (type !== "expense" || !allowed("expense_categories_add"))
