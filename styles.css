@@ -7057,17 +7057,3 @@ html body #transactionsPage p.muted {
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;
 }
-(() => {
-  const rows = document.querySelector("#recentRows");
-  console.log("TABLO SATIRLARI:", rows?.innerHTML);
-
-  const cells = rows?.querySelectorAll("td");
-  cells?.forEach((td, i) => {
-    console.log("HÜCRE " + i, {
-      metin: td.innerText,
-      renk: getComputedStyle(td).color,
-      stil: td.getAttribute("style"),
-      html: td.outerHTML
-    });
-  });
-})();
