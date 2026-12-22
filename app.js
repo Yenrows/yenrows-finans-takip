@@ -2761,7 +2761,12 @@ function bind(){
     b.onclick=()=>go(b.dataset.page);
   });
 
-  $("txType").addEventListener("change", updateTxMethodVisibility);
+  document.querySelectorAll("form").forEach(form => {
+  form.querySelector("#txType")?.addEventListener(
+    "change",
+    updateTxMethodVisibility
+  );
+});
   document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
   input.addEventListener("change", () => {
     if (!input.checked) return;
