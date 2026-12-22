@@ -7057,3 +7057,11 @@ html body #transactionsPage p.muted {
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;
 }
+/* Son finansal işlemler - tüm hücre yazıları siyah */
+#dashboardPage table tbody#recentRows > tr > td,
+#dashboardPage table tbody#recentRows > tr > td * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
