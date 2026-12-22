@@ -5396,3 +5396,311 @@ function setupQuickCategoryButton() {
   applyFixedMovements();
   document.addEventListener("DOMContentLoaded", applyFixedMovements);
 })();
+/* ==========================================
+   YENROWS - YILLIK RAPOR PREMIUM TASARIM
+   KALICI SÜRÜM
+========================================== */
+
+(() => {
+  const styleId = "yenrows-annual-report-permanent";
+
+  function applyAnnualReportDesign() {
+    if (!document.getElementById("reportsPage")) return;
+
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+
+      style.textContent = `
+
+      /* ANA EKRAN */
+      #reportsPage {
+        background: #fff8f1 !important;
+        padding: 24px !important;
+        border-radius: 22px !important;
+        color: #000 !important;
+        min-height: 100% !important;
+      }
+
+      #reportsPage,
+      #reportsPage * {
+        box-sizing: border-box !important;
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+      }
+
+      /* ÜST BAŞLIK */
+      #reportsPage .toolbar {
+        background: linear-gradient(115deg,#f6b477,#f9c99e,#fbe0c5) !important;
+        border: 1px solid #f2c49c !important;
+        border-radius: 20px !important;
+        padding: 30px 32px !important;
+        min-height: 125px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 22px !important;
+        margin-bottom: 23px !important;
+        box-shadow: 0 8px 24px rgba(183,105,42,.10) !important;
+      }
+
+      #reportsPage .toolbar h3 {
+        font-size: 27px !important;
+        font-weight: 900 !important;
+        letter-spacing: -.7px !important;
+        margin: 0 0 9px !important;
+      }
+
+      #reportsPage .toolbar p {
+        display: none !important;
+      }
+
+      #reportsPage .year-picker {
+        font-size: 13px !important;
+        font-weight: 850 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+
+      #reportsPage #reportYear {
+        min-width: 145px !important;
+        height: 47px !important;
+        padding: 0 15px !important;
+        border: 1px solid #e9b27f !important;
+        border-radius: 11px !important;
+        background: #fff !important;
+        font-size: 16px !important;
+        font-weight: 850 !important;
+      }
+
+      /* FİLTRELER */
+      #reportsPage #reportFilters {
+        background: #fff !important;
+        border: 1px solid #f0dfce !important;
+        border-radius: 17px !important;
+        padding: 20px 22px !important;
+        margin-bottom: 23px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 14px !important;
+        box-shadow: 0 5px 18px rgba(91,59,32,.045) !important;
+      }
+
+      #reportsPage #reportFilters::before {
+        content: "RAPOR FİLTRELERİ";
+        display: block;
+        width: 100%;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1.2px;
+        margin-bottom: 3px;
+      }
+
+      #reportsPage #reportFilters select {
+        flex: 1 1 190px !important;
+        min-width: 150px !important;
+        height: 48px !important;
+        padding: 0 15px !important;
+        border: 1px solid #ead8c7 !important;
+        border-radius: 10px !important;
+        background: #fffaf5 !important;
+        font-size: 14px !important;
+        font-weight: 750 !important;
+      }
+
+      /* VARLIK - BORÇ - ÖZKAYNAK KARTLARINI KALDIR */
+      #reportsPage .stats-grid.compact {
+        display: none !important;
+      }
+
+      /* AYLIK ÖZET PANELİ */
+      #reportsPage .panel {
+        background: #fff !important;
+        border: 1px solid #efdfcf !important;
+        border-radius: 19px !important;
+        padding: 25px !important;
+        margin-top: 0 !important;
+        box-shadow: 0 7px 24px rgba(91,59,32,.055) !important;
+      }
+
+      #reportsPage .panel-head {
+        background: #fff1e4 !important;
+        border: 1px solid #f4dfca !important;
+        border-radius: 13px !important;
+        padding: 19px 22px !important;
+        margin-bottom: 22px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        flex-wrap: wrap !important;
+      }
+
+      #reportsPage .panel-head h3 {
+        font-size: 20px !important;
+        font-weight: 900 !important;
+        margin: 0 !important;
+      }
+
+      /* DIŞA AKTARMA BUTONLARI */
+      #reportsPage .export-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+
+      #reportsPage .export-actions button {
+        min-height: 43px !important;
+        padding: 0 18px !important;
+        border-radius: 10px !important;
+        font-size: 13px !important;
+        font-weight: 850 !important;
+        background: #e9823e !important;
+        border: 1px solid #e9823e !important;
+        cursor: pointer !important;
+        transition: .2s ease !important;
+      }
+
+      #reportsPage #csvBtn,
+      #reportsPage #printBtn {
+        background: #e9823e !important;
+        background-color: #e9823e !important;
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        border-color: #e9823e !important;
+      }
+
+      #reportsPage .export-actions button:hover {
+        background: #df7632 !important;
+        transform: translateY(-2px) !important;
+      }
+
+      /* AYLIK ÖZET TABLOSU */
+      #reportsPage .table-wrap {
+        width: 100% !important;
+        overflow-x: auto !important;
+        border: 1px solid #f0e3d7 !important;
+        border-radius: 13px !important;
+      }
+
+      #reportsPage table {
+        width: 100% !important;
+        min-width: 620px !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+      }
+
+      #reportsPage table thead th {
+        background: #f8e5d2 !important;
+        padding: 18px 20px !important;
+        font-size: 12px !important;
+        font-weight: 900 !important;
+        border-bottom: 2px solid #edc8a5 !important;
+        white-space: nowrap !important;
+      }
+
+      #reportsPage table tbody td {
+        padding: 19px 20px !important;
+        font-size: 14px !important;
+        border-bottom: 1px solid #f1e9e1 !important;
+        font-weight: 650 !important;
+        background: #fff !important;
+      }
+
+      #reportsPage table tbody tr:nth-child(even) td {
+        background: #fffbf7 !important;
+      }
+
+      #reportsPage table tbody tr:hover td {
+        background: #fff0e2 !important;
+      }
+
+      #reportsPage table tbody td:first-child {
+        font-weight: 850 !important;
+        white-space: nowrap !important;
+      }
+
+      #reportsPage table tbody td:not(:first-child) {
+        text-align: right !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+      #reportsPage #reportFoot th {
+        background: #f9e2cc !important;
+        padding: 19px 20px !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        border-top: 2px solid #e99a59 !important;
+      }
+
+      #reportsPage #reportFoot th:not(:first-child) {
+        text-align: right !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+      /* MOBİL UYUMLULUK */
+      @media(max-width:850px) {
+        #reportsPage {
+          padding: 13px !important;
+          border-radius: 14px !important;
+        }
+
+        #reportsPage .toolbar {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          padding: 23px !important;
+        }
+
+        #reportsPage .panel {
+          padding: 15px !important;
+        }
+
+        #reportsPage .panel-head {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+        }
+
+        #reportsPage .export-actions {
+          width: 100% !important;
+        }
+
+        #reportsPage .export-actions button {
+          flex: 1 1 130px !important;
+        }
+      }
+
+      `;
+
+      document.head.appendChild(style);
+    }
+
+    /* AÇIKLAMA YAZISINI KALDIR */
+    document.querySelectorAll("#reportsPage p").forEach(el => {
+      if (
+        el.textContent.trim() ===
+        "Aylık gelir-gider, varlık, borç ve özkaynak görünümü."
+      ) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  applyAnnualReportDesign();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyAnnualReportDesign);
+  }
+
+  const observer = new MutationObserver(() => {
+    applyAnnualReportDesign();
+  });
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+
+  console.log("YENROWS: Yıllık Rapor kalıcı tasarımı yüklendi.");
+})();
