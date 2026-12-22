@@ -26,6 +26,8 @@ async function loadCategories() {
     income: data.filter(item => item.type === "income").map(item => item.name),
     expense: data.filter(item => item.type === "expense").map(item => item.name)
   };
+
+  console.log("Yüklenen kategoriler:", CATEGORIES);
 }
 
 const fmt = (n) => new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(Number(n||0));
