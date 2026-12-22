@@ -911,13 +911,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
   const section = $("txMethodSection");
   if (!section) return;
 
-  const isIncome = $("txType").value === "income";
-
-  section.style.setProperty(
-    "display",
-    isIncome ? "none" : "flex",
-    "important"
-  );
+  section.style.setProperty("display", "flex", "important");
 }
 
 function fillCategories(type, selected = "") {
