@@ -244,21 +244,151 @@
         <div class="top-actions"><span id="userEmail" class="user-email"></span><button id="logoutBtn" class="ghost">Çıkış</button></div>
       </header>
 
-      <section id="dashboardPage" class="page">
-        <div class="welcome-row"><div><h3>Finansal durum</h3><p class="muted">Seçili yılın gelir, gider ve nakit görünümü.</p></div><label class="year-picker">Yıl<select id="dashboardYear"></select></label></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span>Toplam gelir</span><strong id="totalIncome">₺0,00</strong><small>Seçili yıl</small></article>
-          <article class="stat-card"><span>Toplam gider</span><strong id="totalExpense">₺0,00</strong><small>Seçili yıl</small></article>
-          <article class="stat-card"><span>Net sonuç</span><strong id="netResult">₺0,00</strong><small>Gelir − gider</small></article>
-          <article class="stat-card"><span>Yıl sonu kasa / banka</span><strong id="closingBalance">₺0,00</strong><small>Açılış bakiyesi + net sonuç</small></article>
+      
+<section id="dashboardPage" class="page">
+  <div class="yd-shell">
+
+    <!-- ÜST BAŞLIK -->
+    <header class="yd-header">
+      <div class="yd-header-brand">
+        <span class="yd-brand-label">YENROWS · FİNANS YÖNETİMİ</span>
+        <h1>Genel Bakış</h1>
+        <p>Şirketinizin finansal durumunu tek merkezden takip edin.</p>
+      </div>
+
+      <div class="yd-header-actions">
+        <label class="yd-year-picker">
+          Yıl
+          <select id="dashboardYear"></select>
+        </label>
+        <button type="button" class="yd-add-button" id="quickAddBtn">
+          + Yeni kayıt
+        </button>
+      </div>
+    </header>
+
+    <!-- FİNANSAL KARTLAR -->
+    <section class="yd-stats">
+      <article class="yd-stat yd-income">
+        <span>TOPLAM GELİR</span>
+        <strong id="totalIncome">₺0,00</strong>
+        <small>Seçili yılın toplam geliri</small>
+      </article>
+
+      <article class="yd-stat yd-expense">
+        <span>TOPLAM GİDER</span>
+        <strong id="totalExpense">₺0,00</strong>
+        <small>Seçili yılın toplam gideri</small>
+      </article>
+
+      <article class="yd-stat yd-net">
+        <span>NET SONUÇ</span>
+        <strong id="netResult">₺0,00</strong>
+        <small>Gelirlerden giderler çıkarıldı</small>
+      </article>
+
+      <article class="yd-stat yd-balance">
+        <span>YIL SONU KASA / BANKA</span>
+        <strong id="closingBalance">₺0,00</strong>
+        <small>Açılış bakiyesi + net sonuç</small>
+      </article>
+    </section>
+
+    <!-- GRAFİK VE FİNANSAL GÖSTERGELER -->
+    <section class="yd-analysis">
+
+      <article class="yd-panel yd-chart-panel">
+        <div class="yd-panel-head">
+          <div>
+            <span class="yd-kicker">YILLIK ANALİZ</span>
+            <h3>Aylık performans</h3>
+            <p>Ay bazında gelir ve gider toplamları</p>
+          </div>
         </div>
-        <div class="panel">
-          <div class="panel-head"><div><h3>Aylık performans</h3><p class="muted">Ay bazında gelir ve gider toplamları</p></div><button class="secondary" id="quickAddBtn">+ Yeni kayıt</button></div>
-          <div class="chart" id="monthlyChart"></div>
-          <div class="legend"><span><i class="income-dot"></i> Gelir</span><span><i class="expense-dot"></i> Gider</span></div>
+
+        <div class="yd-chart" id="monthlyChart"></div>
+
+        <div class="yd-legend">
+          <span><i class="yd-dot yd-income-dot"></i> Gelir</span>
+          <span><i class="yd-dot yd-expense-dot"></i> Gider</span>
         </div>
-        <div class="panel"><div class="panel-head"><div><h3>Son işlemler</h3><p class="muted">En son eklenen finans hareketleri</p></div><button class="text-btn" data-goto="transactions">Tümünü gör →</button></div><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Açıklama</th><th class="right">Tutar</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-      </section>
+      </article>
+
+      <article class="yd-panel yd-insight-panel">
+        <div class="yd-panel-head">
+          <div>
+            <span class="yd-kicker">FİNANSAL ANALİZ</span>
+            <h3>Finansal göstergeler</h3>
+            <p>Seçili yılın genel değerlendirmesi</p>
+          </div>
+          <span class="yd-icon">✦</span>
+        </div>
+
+        <div class="yd-insight-row">
+          <div class="yd-insight-symbol yd-green">↗</div>
+          <div>
+            <strong>Gelir performansı</strong>
+            <small>Yıl boyunca elde edilen toplam gelir</small>
+          </div>
+        </div>
+
+        <div class="yd-insight-row">
+          <div class="yd-insight-symbol yd-red">↘</div>
+          <div>
+            <strong>Gider yönetimi</strong>
+            <small>Yıl boyunca gerçekleşen toplam gider</small>
+          </div>
+        </div>
+
+        <div class="yd-insight-row">
+          <div class="yd-insight-symbol yd-blue">₺</div>
+          <div>
+            <strong>Net finansal sonuç</strong>
+            <small>Gelirlerden giderlerin çıkarılmasıyla oluşan tutar</small>
+          </div>
+        </div>
+
+        <div class="yd-insight-note">
+          <b>Finans notu</b>
+          <p>Göstergeler seçili yılın finansal hareketlerine göre güncellenir.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- SON İŞLEMLER -->
+    <section class="yd-panel yd-recent-panel">
+      <div class="yd-panel-head yd-recent-head">
+        <div>
+          <span class="yd-kicker">HESAP HAREKETLERİ</span>
+          <h3>Son finansal işlemler</h3>
+          <p>En son eklenen finans hareketleri</p>
+        </div>
+
+        <button type="button" class="yd-view-all" data-goto="transactions">
+          Tümünü gör →
+        </button>
+      </div>
+
+      <div class="yd-table-wrap">
+        <table class="yd-table">
+          <thead>
+            <tr>
+              <th>TARİH</th>
+              <th>İŞLEM TÜRÜ</th>
+              <th>KATEGORİ</th>
+              <th>AÇIKLAMA</th>
+              <th class="right">TUTAR</th>
+            </tr>
+          </thead>
+          <tbody id="recentRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</section>
+
 
       
 <section id="transactionsPage" class="page hidden">
