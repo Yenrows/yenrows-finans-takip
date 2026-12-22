@@ -7006,3 +7006,7 @@ html body #transactionsPage p.muted {
     font-size: 9px;
   }
 }
+/* Genel Bakış - Yeni kayıt butonunu gizle */
+#dashboardPage .yd-add-button {
+  display: none !important;
+}
