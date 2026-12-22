@@ -1057,7 +1057,11 @@ function openNewTransaction() {
   $("txType").value = "income";
   document.querySelector('input[name="txTypeChoice"][value="income"]').checked = true;
 
-$("txDate").value = getTodayLocalDate();
+document.querySelectorAll(
+  '#transactionForm input[type="date"]'
+).forEach(input => {
+  input.value = getTodayLocalDate();
+});
 
  fillCategories("income");
 document.getElementById("txMethodSection")?.style.setProperty("display", "none", "important");
