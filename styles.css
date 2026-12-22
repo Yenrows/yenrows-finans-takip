@@ -6510,3 +6510,28 @@ html body dialog#customerDialog::backdrop {
   white-space: nowrap;
   flex-shrink: 0;
 }
+/* ÖDEME / TAHSİLAT BAŞLIK DÜZENİ */
+.tx-method-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.tx-method-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tx-method-heading strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #10243a;
+}
+
+.tx-method-heading span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #7b8794;
+}
