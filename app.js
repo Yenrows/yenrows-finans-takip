@@ -62,6 +62,37 @@ function initYears(){
 }
 
 function go(page){
+    // Gelir / Gider sayfasından çıkarken boş form durumuna dön
+  const currentPage = document.querySelector(".page:not(.hidden)")?.id;
+
+  if (currentPage === "transactionsPage" && page !== "transactions") {
+    const form = document.querySelector("#transactionsPage #transactionForm");
+
+    if (form) {
+      form.reset();
+
+      const type = form.querySelector("#txType");
+      if (type) type.value = "income";
+
+      const incomeRadio = form.querySelector(
+        'input[name="txTypeChoice"][value="income"]'
+      );
+
+      if (incomeRadio) {
+        incomeRadio.checked = true;
+        incomeRadio.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      const date = form.querySelector("#txDate");
+      if (date) date.value = getTodayLocalDate();
+
+      const search = form.querySelector("#txCategorySearch");
+      if (search) search.value = "";
+
+      const id = form.querySelector("#transactionId");
+      if (id) id.value = "";
+    }
+  }
   document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
   $(page+"Page").classList.remove("hidden");
 
