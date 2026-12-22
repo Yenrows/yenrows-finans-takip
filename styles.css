@@ -6583,3 +6583,12 @@ html body dialog#customerDialog::backdrop {
 #transactionsPage p.muted {
   color: #000000 !important;
 }
+#transactionsPage h3 {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+#transactionsPage p.muted {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
