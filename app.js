@@ -910,13 +910,22 @@ function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function updateTxMethodVisibility() {
-  document.querySelectorAll("#txMethodSection").forEach(section => {
-    const form = section.closest("form");
-    const type = form?.querySelector("#txType")?.value;
+  document.querySelectorAll("form").forEach(form => {
+    const section = form.querySelector("#txMethodSection");
+    if (!section) return;
+
+    const selected = form.querySelector(
+      'input[name="txTypeChoice"]:checked'
+    );
+
+    const typeSelect = form.querySelector("#txType");
+    const currentType = selected?.value || typeSelect?.value || "income";
+
+    if (typeSelect) typeSelect.value = currentType;
 
     section.style.setProperty(
       "display",
-      type === "expense" ? "flex" : "none",
+      currentType === "expense" ? "flex" : "none",
       "important"
     );
   });
