@@ -6580,3 +6580,6 @@ html body dialog#customerDialog::backdrop {
   display: block;
   font-size: 14px;
 }
+#transactionsPage p.muted {
+  color: #000000 !important;
+}
