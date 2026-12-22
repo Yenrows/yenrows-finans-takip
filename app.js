@@ -913,7 +913,13 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
   const section = $("txMethodSection");
   if (!section) return;
 
-  section.style.setProperty("display", "flex", "important");
+  const currentType = $("txType").value;
+
+  section.style.setProperty(
+    "display",
+    currentType === "expense" ? "flex" : "none",
+    "important"
+  );
 }
 
 function fillCategories(type, selected = "") {
