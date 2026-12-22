@@ -260,37 +260,188 @@
         <div class="panel"><div class="panel-head"><div><h3>Son işlemler</h3><p class="muted">En son eklenen finans hareketleri</p></div><button class="text-btn" data-goto="transactions">Tümünü gör →</button></div><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Açıklama</th><th class="right">Tutar</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
       </section>
 
-      <section id="transactionsPage" class="page hidden">
-        <div class="toolbar"><div><h3>Gelir ve gider kayıtları</h3><p class="muted">Yeni hareket ekleyin, kayıtları düzenleyin veya silin.</p></div><button class="primary" id="addTransactionBtn">+ Kayıt ekle</button></div>
-        <div class="filters">
-  <select id="filterYear"></select>
+      
+<section id="transactionsPage" class="page hidden">
 
-  <select id="filterMonth">
-    <option value="all">Tüm Aylar</option>
-    <option value="01">Ocak</option>
-    <option value="02">Şubat</option>
-    <option value="03">Mart</option>
-    <option value="04">Nisan</option>
-    <option value="05">Mayıs</option>
-    <option value="06">Haziran</option>
-    <option value="07">Temmuz</option>
-    <option value="08">Ağustos</option>
-    <option value="09">Eylül</option>
-    <option value="10">Ekim</option>
-    <option value="11">Kasım</option>
-    <option value="12">Aralık</option>
-  </select>
+  <div class="toolbar yp-transactions-heading">
+    <div>
+      <h3>Gelir / Gider</h3>
+      <p class="muted">Finansal hareketlerinizi tek merkezden yönetin.</p>
+    </div>
+    <button class="primary" id="addTransactionBtn" type="button">
+      + Yeni İşlem
+    </button>
+  </div>
 
-  <select id="filterType">
-    <option value="all">Tüm hareketler</option>
-    <option value="income">Gelir</option>
-    <option value="expense">Gider</option>
-  </select>
+  <div class="yp-layout">
 
-  <input id="filterSearch" placeholder="Kategori veya açıklama ara">
-</div>
-        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Kategori</th><th>Ödeme / Tahsilat</th><th>Açıklama</th><th class="right">Tutar</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
-      </section>
+    <!-- SOL: YENİ İŞLEM FORMU -->
+    <div class="yp-panel yp-entry-panel">
+      <form id="transactionForm" class="yp-entry-form">
+
+        <div class="tx-premium-header">
+          <div>
+            <span class="tx-brand">YENROWS · FİNANS</span>
+            <h3 id="transactionDialogTitle">Yeni Finansal İşlem</h3>
+            <p>İşlem bilgilerini eksiksiz doldurun.</p>
+          </div>
+        </div>
+
+        <input type="hidden" id="transactionId">
+
+        <select id="txType" class="tx-hidden-control" aria-hidden="true" tabindex="-1">
+          <option value="income">Gelir</option>
+          <option value="expense">Gider</option>
+        </select>
+
+        <div class="tx-type-switch">
+          <label class="tx-type-option income-option">
+            <span class="tx-type-symbol">↗</span>
+            <span>GELİR</span>
+            <input type="radio" name="txTypeChoice" value="income" checked>
+            <span class="tx-radio-mark">✓</span>
+          </label>
+
+          <label class="tx-type-option expense-option">
+            <span class="tx-type-symbol">↘</span>
+            <span>GİDER</span>
+            <input type="radio" name="txTypeChoice" value="expense">
+            <span class="tx-radio-mark">✓</span>
+          </label>
+        </div>
+
+        <div class="tx-amount-card">
+          <span class="tx-field-caption">İŞLEM TUTARI</span>
+          <div class="tx-amount-line">
+            <span>₺</span>
+            <input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0,00">
+          </div>
+          <small>İşlem tutarını Türk lirası olarak girin</small>
+        </div>
+
+        <div class="tx-field-section">
+          <div class="tx-section-heading">
+            <strong>Kategori</strong>
+            <span>İşlem kategorisini seçin</span>
+          </div>
+
+          <select id="txCategory" required class="tx-hidden-control" aria-hidden="true" tabindex="-1"></select>
+
+          <input type="text" id="txCategorySearch" class="tx-category-search" placeholder="Kategori ara veya yaz..." autocomplete="off">
+
+          <div id="txCategoryCards" class="tx-category-list"></div>
+        </div>
+
+        <div class="tx-field-section" id="txMethodSection">
+          <div class="tx-section-heading">
+            <strong>Ödeme / Tahsilat</strong>
+            <span>İşlem yöntemi</span>
+          </div>
+
+          <select id="txMethod" class="tx-input">
+            <option>Cari</option>
+            <option>Nakit</option>
+            <option>Kredi Kartı</option>
+            <option>Banka</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+
+        <select id="txCustomer" class="tx-hidden-control" aria-hidden="true" tabindex="-1">
+          <option value="">Cari seçilmedi</option>
+        </select>
+
+        <div class="tx-field-section">
+          <div class="tx-section-heading">
+            <strong>Açıklama</strong>
+            <span>İşlem hakkında not</span>
+          </div>
+          <input id="txDescription" maxlength="250" placeholder="İşlem açıklaması..." class="tx-input">
+        </div>
+
+        <div class="tx-field-section">
+          <div class="tx-section-heading">
+            <strong>İşlem tarihi</strong>
+          </div>
+          <input id="txDate" type="date" required class="tx-input">
+        </div>
+
+        <p id="transactionMessage" class="message"></p>
+
+        <div class="tx-premium-actions">
+          <button type="button" class="tx-cancel" id="txResetBtn">Temizle</button>
+          <button type="submit" class="tx-save">Kaydı Tamamla <span>→</span></button>
+        </div>
+
+        <div class="tx-footer-note">
+          YENROWS FİNANS TAKİP · GÜVENLİ FİNANS YÖNETİMİ
+        </div>
+
+      </form>
+    </div>
+
+    <!-- SAĞ: FİNANSAL HAREKETLER -->
+    <div class="yp-panel yp-movements-panel">
+
+      <h3>Finansal Hareketler</h3>
+
+      <div class="yp-toolbar">
+        <div class="yp-tabs">
+          <button type="button" class="active" data-transaction-filter="all">Tümü</button>
+          <button type="button" data-transaction-filter="income">Gelir</button>
+          <button type="button" data-transaction-filter="expense">Gider</button>
+        </div>
+
+        <input id="filterSearch" class="yp-search" placeholder="İşlem ara...">
+      </div>
+
+      <div class="yp-filter-selects">
+        <select id="filterYear"></select>
+
+        <select id="filterMonth">
+          <option value="all">Tüm Aylar</option>
+          <option value="01">Ocak</option>
+          <option value="02">Şubat</option>
+          <option value="03">Mart</option>
+          <option value="04">Nisan</option>
+          <option value="05">Mayıs</option>
+          <option value="06">Haziran</option>
+          <option value="07">Temmuz</option>
+          <option value="08">Ağustos</option>
+          <option value="09">Eylül</option>
+          <option value="10">Ekim</option>
+          <option value="11">Kasım</option>
+          <option value="12">Aralık</option>
+        </select>
+
+        <select id="filterType" class="tx-hidden-control" aria-hidden="true" tabindex="-1">
+          <option value="all">Tüm hareketler</option>
+          <option value="income">Gelir</option>
+          <option value="expense">Gider</option>
+        </select>
+      </div>
+
+      <div class="yp-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>Tür</th>
+              <th>Kategori</th>
+              <th>Ödeme / Tahsilat</th>
+              <th>Açıklama</th>
+              <th class="right">Tutar</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transactionRows"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
       <section id="customersPage" class="page hidden">
 
