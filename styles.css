@@ -7018,3 +7018,11 @@ html body #transactionsPage p.muted {
 #dashboardPage .yd-expense strong {
   color: #d85d62 !important;
 }
+/* Genel Bakış - Grafik ve Son İşlemler yazıları siyah */
+#dashboardPage .yd-chart-panel,
+#dashboardPage .yd-chart-panel *,
+#dashboardPage .yd-recent-panel,
+#dashboardPage .yd-recent-panel * {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
