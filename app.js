@@ -1058,7 +1058,7 @@ async function editTransaction(id) {
 }
 
 async function saveTransaction(e) {
-
+  e.preventDefault();
 
   const id = $("transactionId").value;
 
