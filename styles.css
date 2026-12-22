@@ -6385,3 +6385,73 @@ html body dialog#customerDialog::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+/* YENROWS - KATEGORİ SEÇİMİ GÖRSEL DÜZENLEME */
+
+#transactionsPage .tx-category-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  margin-top: 10px !important;
+}
+
+#transactionsPage .tx-category-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  border: 1px solid #e1e6ec !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #26384b !important;
+  box-shadow: 0 2px 5px rgba(16,36,58,.04) !important;
+  transition: all .18s ease !important;
+}
+
+#transactionsPage .tx-category-row:hover {
+  border-color: #ed8b48 !important;
+  background: #fff7f0 !important;
+}
+
+#transactionsPage .tx-category-row.is-selected {
+  border: 2px solid #e87524 !important;
+  background: #fff0e3 !important;
+  color: #a94b0d !important;
+  box-shadow: 0 0 0 2px rgba(232,117,36,.10) !important;
+}
+
+#transactionsPage .tx-category-dot {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: #edf1f5 !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+#transactionsPage .tx-category-row.is-selected .tx-category-dot {
+  background: #e87524 !important;
+  color: #ffffff !important;
+}
+
+#transactionsPage .tx-category-name {
+  flex: 1 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+#transactionsPage .tx-category-selected {
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  color: #bd5a16 !important;
+}
+
+#transactionsPage .tx-category-row:not(.is-selected) .tx-category-selected {
+  color: #a0a8b2 !important;
+}
