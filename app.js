@@ -5704,3 +5704,20 @@ function setupQuickCategoryButton() {
 
   console.log("YENROWS: Yıllık Rapor kalıcı tasarımı yüklendi.");
 })();
+/* YENROWS - YILLIK RAPOR SİYAH YAZI GARANTİSİ */
+(() => {
+  const id = "yenrows-annual-black-text";
+  document.getElementById(id)?.remove();
+
+  const style = document.createElement("style");
+  style.id = id;
+  style.textContent = `
+    #reportsPage,
+    #reportsPage *:not(svg):not(path) {
+      color: #000000 !important;
+      -webkit-text-fill-color: #000000 !important;
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
