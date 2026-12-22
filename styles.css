@@ -5911,3 +5911,392 @@ html body dialog#customerDialog::backdrop {
     gap: 8px;
   }
 }
+
+/* =====================================================
+   YENROWS - GELİR / GİDER PREMIUM EKRAN
+   Yalnızca transactionsPage etkilenir.
+===================================================== */
+
+#transactionsPage {
+  padding: 18px !important;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top right, #ffe2c8 0%, transparent 42%),
+    linear-gradient(135deg, #fff4e9, #f8eee5 48%, #edf2f7) !important;
+  color: #26384b !important;
+}
+
+/* Sol form - sağ hareketler */
+#transactionsPage .yp-layout {
+  display: grid !important;
+  grid-template-columns: minmax(270px, .8fr) minmax(400px, 1.5fr) !important;
+  gap: 18px !important;
+  align-items: start !important;
+}
+
+/* Beyaz paneller */
+#transactionsPage .yp-panel {
+  min-width: 0;
+  padding: 22px !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #eee4dc !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgba(156, 85, 32, .08) !important;
+}
+
+/* Panel başlıkları */
+#transactionsPage .yp-panel h3,
+#transactionsPage .yp-panel .tx-premium-header h3 {
+  color: #183653 !important;
+  -webkit-text-fill-color: #183653 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  margin: 0 0 17px !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+#transactionsPage .yp-panel p,
+#transactionsPage .yp-panel small,
+#transactionsPage .yp-panel .tx-section-heading span {
+  color: #788695 !important;
+  -webkit-text-fill-color: #788695 !important;
+}
+
+/* Form başlığı */
+#transactionsPage .tx-premium-header {
+  margin-bottom: 18px;
+}
+
+#transactionsPage .tx-brand {
+  color: #c46b20 !important;
+  -webkit-text-fill-color: #c46b20 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px;
+}
+
+/* Gelir / gider seçimi */
+#transactionsPage .tx-type-switch {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 9px !important;
+  margin-bottom: 18px;
+}
+
+#transactionsPage .tx-type-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 9px !important;
+  margin: 0 !important;
+  border: 1px solid #e5e9ed !important;
+  border-radius: 9px !important;
+  background: #f8fafb !important;
+  color: #536273 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+#transactionsPage .income-option:has(input:checked) {
+  background: #16834e !important;
+  border-color: #16834e !important;
+  color: #ffffff !important;
+}
+
+#transactionsPage .expense-option:has(input:checked) {
+  background: #cf3838 !important;
+  border-color: #cf3838 !important;
+  color: #ffffff !important;
+}
+
+#transactionsPage .tx-type-option:has(input:checked) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+#transactionsPage .tx-type-option input {
+  width: auto !important;
+  margin: 0 !important;
+  accent-color: white;
+}
+
+/* Tutar alanı */
+#transactionsPage .tx-amount-card {
+  padding: 17px !important;
+  margin-bottom: 18px;
+  background: #fff8f1 !important;
+  border: 1px solid #f2ddca !important;
+  border-radius: 11px !important;
+}
+
+#transactionsPage .tx-field-caption {
+  color: #a45b2d !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+}
+
+#transactionsPage .tx-amount-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0;
+}
+
+#transactionsPage .tx-amount-line > span {
+  color: #e47b37 !important;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+#transactionsPage .tx-amount-line input {
+  min-width: 0;
+  padding: 5px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #183653 !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+}
+
+/* Form alanları */
+#transactionsPage .tx-field-section {
+  margin: 16px 0 !important;
+}
+
+#transactionsPage .tx-section-heading {
+  margin-bottom: 8px;
+}
+
+#transactionsPage .tx-section-heading strong {
+  color: #183653 !important;
+  font-size: 12px !important;
+}
+
+#transactionsPage .tx-input,
+#transactionsPage .tx-category-search,
+#transactionsPage .yp-search,
+#transactionsPage .yp-filter-selects select {
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 10px 12px !important;
+  border: 1px solid #dce2e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: #26384b !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+#transactionsPage .tx-input:focus,
+#transactionsPage .tx-category-search:focus,
+#transactionsPage .yp-search:focus,
+#transactionsPage .yp-filter-selects select:focus {
+  outline: none !important;
+  border-color: #ed8a3d !important;
+  box-shadow: 0 0 0 3px #ed8a3d20 !important;
+}
+
+/* Kategori kartları */
+#transactionsPage .tx-category-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px !important;
+  margin-top: 10px;
+}
+
+#transactionsPage .tx-category-list > * {
+  border-radius: 8px !important;
+  border: 1px solid #e5e9ed !important;
+  background: #f8fafb !important;
+  color: #536273 !important;
+  padding: 10px !important;
+  font-size: 11px !important;
+}
+
+/* Form butonları */
+#transactionsPage .tx-premium-actions {
+  display: flex !important;
+  gap: 9px !important;
+  margin-top: 18px;
+}
+
+#transactionsPage .tx-premium-actions button {
+  flex: 1;
+  min-height: 44px;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+#transactionsPage .tx-save {
+  background: linear-gradient(110deg, #f39a43, #df641e) !important;
+  color: #ffffff !important;
+}
+
+#transactionsPage .tx-cancel {
+  background: #183653 !important;
+  color: #ffffff !important;
+}
+
+#transactionsPage .tx-footer-note {
+  margin-top: 18px;
+  text-align: center;
+  color: #9aa8b5 !important;
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+/* Hareketler paneli */
+#transactionsPage .yp-toolbar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#transactionsPage .yp-tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+#transactionsPage .yp-tabs button {
+  padding: 9px 13px !important;
+  border: 1px solid #f2ddca !important;
+  border-radius: 8px !important;
+  background: #fff4e9 !important;
+  color: #a45c30 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+#transactionsPage .yp-tabs button.active {
+  background: #183653 !important;
+  color: #ffffff !important;
+  border-color: #183653 !important;
+}
+
+#transactionsPage .yp-search {
+  max-width: 210px;
+}
+
+#transactionsPage .yp-filter-selects {
+  display: flex !important;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+#transactionsPage .yp-filter-selects select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Finansal hareketler tablosu */
+#transactionsPage .yp-table-wrap {
+  width: 100%;
+  overflow-x: auto !important;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  background: #ffffff !important;
+}
+
+#transactionsPage .yp-table-wrap table {
+  width: 100% !important;
+  min-width: 650px;
+  border-collapse: collapse !important;
+  background: #ffffff !important;
+}
+
+#transactionsPage .yp-table-wrap thead th {
+  padding: 12px 10px !important;
+  background: #fff3e8 !important;
+  color: #a45b2d !important;
+  -webkit-text-fill-color: #a45b2d !important;
+  font-size: 10px !important;
+  text-align: left;
+  border-bottom: 1px solid #f0e1d4 !important;
+}
+
+#transactionsPage .yp-table-wrap tbody td {
+  padding: 13px 10px !important;
+  background: #ffffff !important;
+  color: #42566a !important;
+  -webkit-text-fill-color: #42566a !important;
+  font-size: 11px !important;
+  border-bottom: 1px solid #f0f1f3 !important;
+}
+
+#transactionsPage .yp-table-wrap tbody tr:hover td {
+  background: #fffaf5 !important;
+}
+
+/* Gelir / gider etiketleri */
+#transactionsPage .pill.income {
+  background: #e6f5ef !important;
+  color: #13825d !important;
+  -webkit-text-fill-color: #13825d !important;
+}
+
+#transactionsPage .pill.expense {
+  background: #fff0ef !important;
+  color: #c65359 !important;
+  -webkit-text-fill-color: #c65359 !important;
+}
+
+/* İşlem butonları */
+#transactionsPage .yp-table-wrap button {
+  border-radius: 7px !important;
+  padding: 6px 9px !important;
+}
+
+/* Gizli yardımcı alanlar */
+#transactionsPage .tx-hidden-control {
+  display: none !important;
+}
+
+/* Tablet ve mobil */
+@media (max-width: 950px) {
+  #transactionsPage .yp-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #transactionsPage {
+    padding: 10px !important;
+  }
+
+  #transactionsPage .yp-panel {
+    padding: 15px !important;
+  }
+
+  #transactionsPage .yp-toolbar {
+    align-items: stretch;
+  }
+
+  #transactionsPage .yp-search {
+    max-width: none;
+  }
+
+  #transactionsPage .yp-filter-selects {
+    flex-wrap: wrap;
+  }
+
+  #transactionsPage .yp-filter-selects select {
+    min-width: 120px;
+  }
+
+  #transactionsPage .tx-amount-line input {
+    font-size: 23px !important;
+  }
+}
