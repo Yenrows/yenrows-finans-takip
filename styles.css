@@ -6607,3 +6607,402 @@ html body #transactionsPage p.muted {
 #transactionsPage #addTransactionBtn {
   display: none !important;
 }
+
+/* =========================================
+   YENROWS - GENEL BAKIŞ PREMIUM TASARIM
+   ========================================= */
+
+#dashboardPage .yd-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  color: #10243a;
+}
+
+/* ÜST BAŞLIK */
+#dashboardPage .yd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 27px 30px;
+  border-radius: 18px;
+  background: #fff0df;
+  border: 1px solid #f2c99f;
+  box-shadow: 0 5px 18px rgba(16,36,58,.06);
+}
+
+#dashboardPage .yd-brand-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #a85c1c;
+}
+
+#dashboardPage .yd-header h1 {
+  margin: 9px 0 5px;
+  font-size: 29px;
+  font-weight: 800;
+  color: #000;
+}
+
+#dashboardPage .yd-header p {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+}
+
+#dashboardPage .yd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#dashboardPage .yd-year-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #10243a;
+}
+
+#dashboardPage .yd-year-picker select {
+  padding: 10px 13px;
+  border: 1px solid #e5c7a8;
+  border-radius: 9px;
+  background: #fff;
+  color: #10243a;
+}
+
+#dashboardPage .yd-add-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  background: #10243a;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* FİNANSAL KARTLAR */
+#dashboardPage .yd-stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+#dashboardPage .yd-stat {
+  min-width: 0;
+  padding: 21px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  box-shadow: 0 5px 18px rgba(16,36,58,.055);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#dashboardPage .yd-stat span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  color: #64748b;
+}
+
+#dashboardPage .yd-stat strong {
+  font-size: clamp(18px,2vw,25px);
+  overflow-wrap: anywhere;
+  color: #10243a;
+}
+
+#dashboardPage .yd-stat small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+#dashboardPage .yd-income { border-top: 4px solid #15966a; }
+#dashboardPage .yd-expense { border-top: 4px solid #d85d62; }
+#dashboardPage .yd-net { border-top: 4px solid #c49a50; }
+#dashboardPage .yd-balance { border-top: 4px solid #315f91; }
+
+/* GRAFİK VE GÖSTERGELER */
+#dashboardPage .yd-analysis {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(300px,1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+#dashboardPage .yd-panel {
+  min-width: 0;
+  padding: 23px;
+  border-radius: 17px;
+  background: #fff4e9;
+  border: 1px solid #f2d5bb;
+  box-shadow: 0 5px 18px rgba(16,36,58,.055);
+}
+
+#dashboardPage .yd-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#dashboardPage .yd-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #bd7738;
+}
+
+#dashboardPage .yd-panel-head h3 {
+  margin: 6px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #000;
+}
+
+#dashboardPage .yd-panel-head p {
+  margin: 0;
+  font-size: 12px;
+  color: #333;
+}
+
+#dashboardPage .yd-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffe4c8;
+  color: #a85c1c;
+}
+
+/* AYLIK GRAFİK */
+#dashboardPage .yd-chart {
+  height: 210px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 7px;
+  padding-top: 12px;
+}
+
+#dashboardPage .yd-chart .month-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+#dashboardPage .yd-chart .bar {
+  width: min(34%,19px);
+  min-height: 2px;
+  border-radius: 5px 5px 2px 2px;
+}
+
+#dashboardPage .yd-chart .bar.income { background: #15966a; }
+#dashboardPage .yd-chart .bar.expense { background: #e58a56; }
+
+#dashboardPage .yd-chart .month-label {
+  position: absolute;
+  bottom: 0;
+  font-size: 10px;
+  color: #222;
+}
+
+#dashboardPage .yd-legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 13px;
+  color: #222;
+  font-size: 12px;
+}
+
+#dashboardPage .yd-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#dashboardPage .yd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+#dashboardPage .yd-income-dot { background: #15966a; }
+#dashboardPage .yd-expense-dot { background: #e58a56; }
+
+/* FİNANSAL GÖSTERGELER */
+#dashboardPage .yd-insight-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0dfd0;
+}
+
+#dashboardPage .yd-insight-symbol {
+  flex: 0 0 37px;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+#dashboardPage .yd-green { background: #e1f4e9; color: #15966a; }
+#dashboardPage .yd-red { background: #fde8e7; color: #d85d62; }
+#dashboardPage .yd-blue { background: #e5edf8; color: #315f91; }
+
+#dashboardPage .yd-insight-row strong {
+  display: block;
+  font-size: 13px;
+  color: #000;
+}
+
+#dashboardPage .yd-insight-row small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #333;
+}
+
+#dashboardPage .yd-insight-note {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffe9d5;
+  color: #000;
+}
+
+#dashboardPage .yd-insight-note b {
+  font-size: 12px;
+  color: #000;
+}
+
+#dashboardPage .yd-insight-note p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #333;
+}
+
+/* SON FİNANSAL İŞLEMLER */
+#dashboardPage .yd-recent-panel {
+  padding: 23px;
+}
+
+#dashboardPage .yd-recent-head {
+  margin-bottom: 16px;
+}
+
+#dashboardPage .yd-view-all {
+  border: 0;
+  background: #e87524;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#dashboardPage .yd-table-wrap {
+  overflow-x: auto;
+}
+
+#dashboardPage .yd-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+}
+
+#dashboardPage .yd-table thead th {
+  padding: 13px 12px;
+  text-align: left;
+  background: #ffe8d2;
+  color: #000;
+  font-size: 10px;
+  letter-spacing: .6px;
+  border-bottom: 1px solid #f0d3b8;
+}
+
+#dashboardPage .yd-table tbody td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #f0dfd0;
+  font-size: 12px;
+  color: #000;
+}
+
+#dashboardPage .yd-table tbody td * {
+  color: #000;
+}
+
+#dashboardPage .yd-table .right {
+  text-align: right;
+}
+
+/* MOBİL UYUMLULUK */
+@media(max-width:900px) {
+  #dashboardPage .yd-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #dashboardPage .yd-analysis {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:520px) {
+  #dashboardPage .yd-header {
+    padding: 20px;
+  }
+
+  #dashboardPage .yd-header h1 {
+    font-size: 24px;
+  }
+
+  #dashboardPage .yd-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #dashboardPage .yd-stats {
+    gap: 10px;
+  }
+
+  #dashboardPage .yd-stat {
+    padding: 14px;
+  }
+
+  #dashboardPage .yd-stat strong {
+    font-size: 17px;
+  }
+
+  #dashboardPage .yd-panel {
+    padding: 16px;
+  }
+
+  #dashboardPage .yd-chart {
+    height: 175px;
+    gap: 3px;
+  }
+
+  #dashboardPage .yd-chart .month-label {
+    font-size: 9px;
+  }
+}
