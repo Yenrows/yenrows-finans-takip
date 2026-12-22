@@ -7089,3 +7089,7 @@ html body #transactionsPage p.muted {
   box-sizing: border-box !important;
 }
 ```
+#transactionsPage .yp-movements-panel {
+  height: 850px !important;
+  display: flex !important;
+}
