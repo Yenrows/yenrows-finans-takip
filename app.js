@@ -992,7 +992,18 @@ if (!search) {
   `).join("");
 
   wrap.querySelectorAll("[data-tx-category]").forEach(button => {
-    button.addEventListener("click", () => {
+   button.addEventListener("click", () => {
+  console.log("Tıklanan kategori:", button.dataset.txCategory);
+  console.log("İşlem türü:", $("txType").value);
+
+  $("txCategory").value = button.dataset.txCategory;
+  $("txCategorySearch").value = button.dataset.txCategory;
+
+  console.log("Select değeri:", $("txCategory").value);
+  console.log("Select seçenek sayısı:", $("txCategory").options.length);
+
+  renderTxCategoryCards();
+});
       $("txCategory").value = button.dataset.txCategory;
 $("txCategorySearch").value = button.dataset.txCategory;
 
