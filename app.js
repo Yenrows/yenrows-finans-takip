@@ -947,6 +947,13 @@ function updateTxTypeVisual() {
       input.value === currentType
     );
   });
+
+  const methodSection = $("txMethodSection");
+
+  if (methodSection) {
+    methodSection.style.display =
+      currentType === "expense" ? "" : "none";
+  }
 }
 
 
