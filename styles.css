@@ -7049,3 +7049,11 @@ html body #transactionsPage p.muted {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+/* Son finansal işlemler - tablo yazılarını siyah yap */
+#dashboardPage #recentRows tr td,
+#dashboardPage #recentRows tr td *,
+#dashboardPage .yd-recent-panel table tbody td {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
