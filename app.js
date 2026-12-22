@@ -1044,7 +1044,8 @@ function openNewTransaction() {
 
   $("txDate").value = new Date().toISOString().slice(0, 10);
 
-  fillCategories("income");
+ fillCategories("income");
+document.getElementById("txMethodSection")?.style.setProperty("display", "none", "important");
   updateTxMethodVisibility();
 
 requestAnimationFrame(() => {
@@ -2762,6 +2763,14 @@ function bind(){
   });
 
   $("txType").addEventListener("change", updateTxMethodVisibility);
+  document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
+  input.addEventListener("change", () => {
+    if (!input.checked) return;
+
+    $("txType").value = input.value;
+    updateTxMethodVisibility();
+  });
+});
   $("customerSearch")?.addEventListener("input", renderCustomers);
 
 function escapeExcelText(value) {
