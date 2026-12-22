@@ -5173,3 +5173,49 @@ html body dialog#customerDialog::backdrop {
     margin-left: 0;
   }
 }
+/* YENROWS - PREMIUM LACİVERT / TURUNCU TASARIM */
+
+#yenrows-ui-preview {
+  background: linear-gradient(135deg, #10243a, #183653 55%, #0b1b2b) !important;
+  color: #fff !important;
+}
+
+#yenrows-ui-preview .yp-main,
+#yenrows-ui-preview #yp-content,
+#yenrows-ui-preview .yp-layout {
+  background: transparent !important;
+}
+
+#yenrows-ui-preview .yp-card,
+#yenrows-ui-preview .yp-panel,
+#yenrows-ui-preview .yp-table-wrap {
+  background: linear-gradient(135deg, #fff0df, #f9d4b3) !important;
+  color: #17212b !important;
+  border: 1px solid #e9a66e !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.13) !important;
+}
+
+#yenrows-ui-preview .yp-card *,
+#yenrows-ui-preview .yp-panel *,
+#yenrows-ui-preview .yp-table-wrap * {
+  color: #17212b !important;
+}
+
+#yenrows-ui-preview table th {
+  background: #d96b22 !important;
+  color: #fff !important;
+}
+
+#yenrows-ui-preview table td {
+  background: #fff4e9 !important;
+  color: #17212b !important;
+  border-color: #efc49f !important;
+}
+
+#yenrows-ui-preview input,
+#yenrows-ui-preview select,
+#yenrows-ui-preview textarea {
+  background: #fff !important;
+  color: #17212b !important;
+  border: 1px solid #df9a62 !important;
+}
