@@ -909,18 +909,17 @@ function renderReports() {
 function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td></tr>`}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
- function updateTxMethodVisibility() {
-   console.log("Ödeme görünürlük fonksiyonu yüklendi");
-  const section = $("txMethodSection");
-  if (!section) return;
+function updateTxMethodVisibility() {
+  document.querySelectorAll("#txMethodSection").forEach(section => {
+    const form = section.closest("form");
+    const type = form?.querySelector("#txType")?.value;
 
-  const currentType = $("txType").value;
-
-  section.style.setProperty(
-    "display",
-    currentType === "expense" ? "flex" : "none",
-    "important"
-  );
+    section.style.setProperty(
+      "display",
+      type === "expense" ? "flex" : "none",
+      "important"
+    );
+  });
 }
 
 function fillCategories(type, selected = "") {
