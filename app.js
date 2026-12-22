@@ -5359,3 +5359,40 @@ function setupQuickCategoryButton() {
 
   heading.appendChild(button);
 }
+/* YENROWS - SABİT FİNANSAL HAREKETLER */
+(() => {
+  const styleId = "yenrows-fixed-movements";
+
+  function applyFixedMovements() {
+    if (document.getElementById(styleId)) return;
+
+    const style = document.createElement("style");
+    style.id = styleId;
+
+    style.textContent = `
+      #transactionsPage .yp-movements-panel {
+        height: 850px !important;
+        max-height: 850px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+
+      #transactionsPage .yp-movements-panel .yp-table-wrap {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: auto !important;
+        box-sizing: border-box !important;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  applyFixedMovements();
+  document.addEventListener("DOMContentLoaded", applyFixedMovements);
+})();
