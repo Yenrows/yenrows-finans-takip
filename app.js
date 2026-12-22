@@ -910,6 +910,7 @@ function emptyRow(n,msg){return `<tr><td colspan="${n}" class="muted">${msg}</td
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
  function updateTxMethodVisibility() {
+   console.log("Ödeme görünürlük fonksiyonu yüklendi");
   const section = $("txMethodSection");
   if (!section) return;
 
