@@ -1004,10 +1004,61 @@ if (!search) {
   });
 }
 function fillCustomerOptions(selected=""){$("txCustomer").innerHTML='<option value="">Cari seçilmedi</option>'+customers.map(c=>`<option value="${c.id}" ${c.id===selected?"selected":""}>${esc(c.name)}</option>`).join("")}
-function openNewTransaction(){ $("transactionForm").reset();$("transactionId").value="";$("transactionDialogTitle").textContent="Yeni kayıt";$("txDate").value=new Date().toISOString().slice(0,10);fillCategories("income");fillCustomerOptions();$("transactionDialog").showModal()}
-async function editTransaction(id){const t=transactions.find(x=>x.id===id);if(!t)return;$("transactionId").value=t.id;$("transactionDialogTitle").textContent="Kaydı düzenle";$("txType").value=t.type;fillCategories(t.type,t.category);$("txDate").value=t.date;$("txMethod").value=t.payment_method||"Diğer";$("txAmount").value=t.amount;$("txDescription").value=t.description||"";fillCustomerOptions(t.customer_id||"");$("transactionDialog").showModal()}
+
+function openNewTransaction() {
+  $("transactionForm").reset();
+
+  $("transactionId").value = "";
+  $("transactionDialogTitle").textContent = "Yeni Finansal İşlem";
+
+  $("txType").value = "income";
+  document.querySelector('input[name="txTypeChoice"][value="income"]').checked = true;
+
+  $("txDate").value = new Date().toISOString().slice(0, 10);
+
+  fillCategories("income");
+  fillCustomerOptions();
+
+  $("transactionForm").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  $("txAmount").focus();
+}
+
+async function editTransaction(id) {
+  const t = transactions.find(x => x.id === id);
+  if (!t) return;
+
+  $("transactionId").value = t.id;
+  $("transactionDialogTitle").textContent = "Kaydı düzenle";
+
+  $("txType").value = t.type;
+
+  document.querySelectorAll('input[name="txTypeChoice"]').forEach(input => {
+    input.checked = input.value === t.type;
+  });
+
+  fillCategories(t.type, t.category);
+
+  $("txDate").value = t.date;
+  $("txMethod").value = t.payment_method || "Diğer";
+  $("txAmount").value = t.amount;
+  $("txDescription").value = t.description || "";
+
+  fillCustomerOptions(t.customer_id || "");
+
+  $("transactionForm").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  $("txAmount").focus();
+}
+
 async function saveTransaction(e) {
-  e.preventDefault();
+
 
   const id = $("transactionId").value;
 
@@ -1035,7 +1086,20 @@ async function saveTransaction(e) {
     return;
   }
 
-  $("transactionDialog").close();
+ 
+$("transactionForm").reset();
+
+$("transactionId").value = "";
+$("transactionDialogTitle").textContent = "Yeni Finansal İşlem";
+
+$("txType").value = "income";
+document.querySelector('input[name="txTypeChoice"][value="income"]').checked = true;
+
+fillCategories("income");
+fillCustomerOptions();
+
+$("txDate").value = new Date().toISOString().slice(0, 10);
+
   await loadAll();
   toast("Kayıt kaydedildi");
 }async function deleteTransaction(id){if(!confirm("Bu finans kaydı silinsin mi?"))return;const {error}=await supabase.from("transactions").delete().eq("id",id);if(error)return toast(error.message);await loadAll();toast("Kayıt silindi")}
