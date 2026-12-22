@@ -7026,3 +7026,9 @@ html body #transactionsPage p.muted {
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
 }
+/* Genel Bakış - Finansal göstergeler tüm yazılar siyah */
+#dashboardPage .yd-insight-panel,
+#dashboardPage .yd-insight-panel * {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
