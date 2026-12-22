@@ -6604,3 +6604,6 @@ html body #transactionsPage p.muted {
   -webkit-text-fill-color: #000000 !important;
   opacity: 1 !important;
 }
+#transactionsPage #addTransactionBtn {
+  display: none !important;
+}
