@@ -5921,3 +5921,331 @@ function setupQuickCategoryButton() {
   startAnnualReportFix();
   document.addEventListener("DOMContentLoaded", startAnnualReportFix);
 })();
+
+/* YENROWS - KALICI GELİŞMİŞ KULLANICI YÖNETİMİ TASARIMI */
+(() => {
+  if (document.getElementById("yenrows-admin-premium-style")) return;
+
+  const style = document.createElement("style");
+  style.id = "yenrows-admin-premium-style";
+
+  style.textContent = `
+    #userManagerDialog {
+      width: min(1080px, 96vw) !important;
+      max-width: 1080px !important;
+      max-height: 92vh !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 20px !important;
+      background: #f3f6fa !important;
+      color: #10243a !important;
+      overflow: hidden !important;
+      box-shadow: 0 24px 80px #10243a35 !important;
+    }
+
+    #userManagerDialog::backdrop {
+      background: #10243a99 !important;
+      backdrop-filter: blur(4px);
+    }
+
+    #userManagerDialog .dialog-head {
+      padding: 22px 26px !important;
+      background: #10243a !important;
+      color: white !important;
+      border: 0 !important;
+      margin: 0 !important;
+    }
+
+    #userManagerDialog .dialog-head h2 {
+      color: white !important;
+      font-size: 21px !important;
+    }
+
+    #userManagerDialog .admin-dialog-content {
+      padding: 24px !important;
+      max-height: calc(92vh - 75px) !important;
+      overflow-y: auto !important;
+    }
+
+    #userManagerDialog .admin-dialog-content h3 {
+      color: #10243a !important;
+    }
+
+    #createEmployeeForm {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr auto !important;
+      align-items: end !important;
+      gap: 14px !important;
+      padding: 18px !important;
+      background: white !important;
+      border: 1px solid #e3e9ef !important;
+      border-radius: 14px !important;
+    }
+
+    #createEmployeeForm label {
+      display: grid !important;
+      gap: 7px !important;
+      color: #263b50 !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+    }
+
+    #createEmployeeForm input {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding: 11px !important;
+      border: 1px solid #d8e0e8 !important;
+      border-radius: 9px !important;
+      background: #fbfcfe !important;
+      color: #10243a !important;
+    }
+
+    #createEmployeeForm button,
+    #adminPermissionEditor #saveAdminPermissions {
+      background: #e9823e !important;
+      color: white !important;
+      border: 0 !important;
+      border-radius: 9px !important;
+      padding: 12px 17px !important;
+      font-weight: 700 !important;
+    }
+
+    #adminUserList {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit,minmax(245px,1fr)) !important;
+      gap: 12px !important;
+    }
+
+    #adminUserList > div {
+      padding: 15px !important;
+      background: white !important;
+      border: 1px solid #e0e7ef !important;
+      border-radius: 12px !important;
+      box-shadow: 0 3px 10px #10243a08 !important;
+    }
+
+    #adminUserList strong {
+      color: #10243a !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    #adminUserList .muted {
+      color: #15966a !important;
+      font-size: 12px !important;
+    }
+
+    #adminUserList button {
+      background: #fff0e4 !important;
+      color: #a84d17 !important;
+      border: 1px solid #f4d1b5 !important;
+      border-radius: 8px !important;
+      padding: 8px 11px !important;
+    }
+
+    #adminPermissionEditor {
+      margin-top: 20px !important;
+      padding: 21px !important;
+      background: white !important;
+      border: 1px solid #e0e7ef !important;
+      border-radius: 16px !important;
+      color: #10243a !important;
+    }
+
+    #adminPermissionEditor .yp-admin-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    #adminPermissionEditor .yp-admin-eyebrow {
+      display: block;
+      color: #bd713b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    #adminPermissionEditor h3 {
+      margin: 0 !important;
+      font-size: 19px !important;
+      overflow-wrap: anywhere;
+    }
+
+    #adminPermissionEditor .yp-admin-count {
+      padding: 8px 12px;
+      background: #fff0e4;
+      color: #a84d17;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    #adminPermissionEditor .yp-admin-active {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      padding: 14px !important;
+      margin-bottom: 17px !important;
+      background: #edf7f2 !important;
+      border: 1px solid #d4eadf !important;
+      border-radius: 10px !important;
+      color: #183653 !important;
+    }
+
+    #adminPermissionEditor .yp-admin-active input {
+      width: 18px !important;
+      height: 18px !important;
+      accent-color: #15966a;
+    }
+
+    #adminPermissionEditor .yp-admin-active span {
+      display: grid;
+      gap: 4px;
+    }
+
+    #adminPermissionEditor .yp-admin-active small {
+      color: #637b70;
+      font-size: 11px;
+    }
+
+    #adminPermissionEditor .yp-admin-tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    #adminPermissionEditor #ypPermissionSearch {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 13px;
+      border: 1px solid #dce3eb;
+      border-radius: 9px;
+      background: #fbfcfe;
+      color: #10243a;
+    }
+
+    #adminPermissionEditor #ypPermissionSelectAll {
+      border: 1px solid #e6b68f;
+      color: #a84d17;
+      background: #fff4eb;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #adminPermissionEditor .yp-admin-groups {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    #adminPermissionEditor .yp-admin-group {
+      border: 1px solid #e2e8ef;
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    #adminPermissionEditor .yp-admin-group-head {
+      padding: 13px 14px;
+      background: #f2f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #adminPermissionEditor .yp-admin-group-head strong {
+      color: #10243a;
+      font-size: 13px;
+    }
+
+    #adminPermissionEditor .yp-admin-group-head small {
+      display: block;
+      color: #718096;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    #adminPermissionEditor .yp-admin-group-head button {
+      border: 0;
+      border-radius: 7px;
+      padding: 7px 9px;
+      background: white;
+      color: #a84d17;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #adminPermissionEditor .yp-admin-group-body {
+      padding: 8px 13px;
+    }
+
+    #adminPermissionEditor .yp-admin-permission {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 11px 2px !important;
+      margin: 0 !important;
+      border-bottom: 1px solid #edf0f4;
+      color: #263b50 !important;
+      font-size: 13px !important;
+      cursor: pointer;
+    }
+
+    #adminPermissionEditor .yp-admin-permission:last-child {
+      border-bottom: 0;
+    }
+
+    #adminPermissionEditor .yp-admin-permission input {
+      width: 17px !important;
+      height: 17px !important;
+      accent-color: #e9823e;
+      flex-shrink: 0;
+    }
+
+    #adminPermissionEditor .yp-admin-save-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #e7ebf0;
+    }
+
+    #adminPermissionEditor #saveAdminPermissions {
+      width: auto !important;
+      min-width: 180px;
+      margin: 0 !important;
+    }
+
+    @media(max-width:700px) {
+      #createEmployeeForm {
+        grid-template-columns: 1fr !important;
+      }
+
+      #adminPermissionEditor .yp-admin-groups {
+        grid-template-columns: 1fr;
+      }
+
+      #userManagerDialog .admin-dialog-content {
+        padding: 14px !important;
+      }
+
+      #adminPermissionEditor #saveAdminPermissions {
+        width: 100% !important;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
