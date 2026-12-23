@@ -4523,52 +4523,220 @@ async function loadAdminUsers() {
   });
 }
 
+
 function renderPermissionEditor(user) {
   selectedAdminUser = user;
 
   const isSelf = user.id === currentUser.id;
   const permissions = user.permissions || {};
+  const editor = $("adminPermissionEditor");
 
-  $("adminPermissionEditor").innerHTML = `
-    <h3>${esc(user.email)}</h3>
-
-    ${isSelf ? `
-      <p class="muted">
+  if (isSelf) {
+    editor.innerHTML = `
+      <h3>${esc(user.email)}</h3>
+      <p class="yp-admin-note">
         Ana yönetici hesabının izinleri bu ekrandan değiştirilemez.
       </p>
-    ` : `
-      <label style="display:flex;gap:8px;align-items:center;margin:12px 0">
-        <input type="checkbox" id="adminUserActive"
-          ${user.is_active ? "checked" : ""}>
-        Kullanıcı aktif
-      </label>
+    `;
+    return;
+  }
 
-      <h4>Kullanıcı İzinleri</h4>
+  const groups = [
+    {
+      title: "Gelir / Gider Yönetimi",
+      subtitle: "Finansal işlem kayıtları",
+      keys: [
+        "transactions_view",
+        "transactions_add",
+        "transactions_edit",
+        "transactions_delete"
+      ]
+    },
+    {
+      title: "Cari Hesap Yönetimi",
+      subtitle: "Müşteri ve cari hesap işlemleri",
+      keys: [
+        "customers_view",
+        "customers_add",
+        "customers_edit",
+        "customers_delete"
+      ]
+    },
+    {
+      title: "Raporlama ve Excel",
+      subtitle: "Raporlar ve dışa aktarma",
+      keys: [
+        "reports_monthly_view",
+        "reports_annual_view",
+        "reports_export"
+      ]
+    },
+    {
+      title: "Sistem ve Kullanıcı Yönetimi",
+      subtitle: "Ayarlar ve çalışan yönetimi",
+      keys: [
+        "year_settings_edit",
+        "users_view",
+        "users_create",
+        "users_permissions_edit",
+        "expense_categories_add"
+      ]
+    }
+  ];
 
-      <div style="display:grid;gap:10px">
-        ${ADMIN_PERMISSIONS.map(([key, label]) => `
-          <label style="display:flex;gap:8px;align-items:center">
-            <input type="checkbox" class="admin-permission"
-              data-permission="${key}"
-              ${permissions[key] === true ? "checked" : ""}>
-            ${label}
-          </label>
-        `).join("")}
+  editor.innerHTML = `
+    <div class="yp-admin-editor-head">
+      <div>
+        <span class="yp-admin-eyebrow">ÇALIŞAN YETKİLERİ</span>
+        <h3>${esc(user.email)}</h3>
       </div>
+      <span class="yp-admin-count" id="ypPermissionCount">0 / 16 yetki</span>
+    </div>
 
-      <button type="button" class="primary" id="saveAdminPermissions"
-        style="margin-top:18px">
+    <label class="yp-admin-active">
+      <input type="checkbox" id="adminUserActive"
+        ${user.is_active ? "checked" : ""}>
+      <span>
+        <strong>Kullanıcı hesabı aktif</strong>
+        <small>Pasif hesap uygulamaya giriş yapamaz.</small>
+      </span>
+    </label>
+
+    <div class="yp-admin-tools">
+      <input
+        type="search"
+        id="ypPermissionSearch"
+        placeholder="Yetki ara..."
+      >
+      <button type="button" id="ypPermissionSelectAll">
+        Tümünü Seç
+      </button>
+    </div>
+
+    <div class="yp-admin-groups">
+      ${groups.map((group, index) => `
+        <section class="yp-admin-group" data-group="${index}">
+          <div class="yp-admin-group-head">
+            <div>
+              <strong>${group.title}</strong>
+              <small>${group.subtitle}</small>
+            </div>
+            <button type="button" data-group-toggle="${index}">
+              Tümünü Seç
+            </button>
+          </div>
+
+          <div class="yp-admin-group-body">
+            ${group.keys.map(key => {
+              const item = ADMIN_PERMISSIONS.find(p => p[0] === key);
+              if (!item) return "";
+
+              return `
+                <label class="yp-admin-permission">
+                  <input
+                    type="checkbox"
+                    class="admin-permission"
+                    data-permission="${key}"
+                    ${permissions[key] === true ? "checked" : ""}
+                  >
+                  <span>${item[1]}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("")}
+    </div>
+
+    <div class="yp-admin-save-area">
+      <span id="adminPermissionMessage" class="message"></span>
+      <button type="button" class="primary" id="saveAdminPermissions">
         İzinleri Kaydet
       </button>
-
-      <p id="adminPermissionMessage" class="message"></p>
-    `}
+    </div>
   `;
 
-  if (isSelf) return;
+  const inputs = [...editor.querySelectorAll(".admin-permission")];
+  const count = $("ypPermissionCount");
+  const selectAll = $("ypPermissionSelectAll");
+
+  function updatePermissionCount() {
+    const selected = inputs.filter(input => input.checked).length;
+    count.textContent = `${selected} / ${inputs.length} yetki`;
+
+    selectAll.textContent =
+      selected === inputs.length ? "Tümünü Kaldır" : "Tümünü Seç";
+
+    groups.forEach((group, index) => {
+      const groupInputs = inputs.filter(input =>
+        group.keys.includes(input.dataset.permission)
+      );
+
+      const button = editor.querySelector(
+        `[data-group-toggle="${index}"]`
+      );
+
+      if (button) {
+        button.textContent =
+          groupInputs.length &&
+          groupInputs.every(input => input.checked)
+            ? "Tümünü Kaldır"
+            : "Tümünü Seç";
+      }
+    });
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener("change", updatePermissionCount);
+  });
+
+  selectAll.addEventListener("click", () => {
+    const shouldCheck = inputs.some(input => !input.checked);
+    inputs.forEach(input => input.checked = shouldCheck);
+    updatePermissionCount();
+  });
+
+  groups.forEach((group, index) => {
+    const button = editor.querySelector(
+      `[data-group-toggle="${index}"]`
+    );
+
+    button.addEventListener("click", () => {
+      const groupInputs = inputs.filter(input =>
+        group.keys.includes(input.dataset.permission)
+      );
+
+      const shouldCheck = groupInputs.some(input => !input.checked);
+      groupInputs.forEach(input => input.checked = shouldCheck);
+
+      updatePermissionCount();
+    });
+  });
+
+  $("ypPermissionSearch").addEventListener("input", event => {
+    const term = event.target.value.toLocaleLowerCase("tr");
+
+    editor.querySelectorAll(".yp-admin-group").forEach(group => {
+      let visible = 0;
+
+      group.querySelectorAll(".yp-admin-permission").forEach(label => {
+        const match = label.textContent
+          .toLocaleLowerCase("tr")
+          .includes(term);
+
+        label.style.display = match ? "flex" : "none";
+        if (match) visible++;
+      });
+
+      group.style.display = visible ? "" : "none";
+    });
+  });
+
+  updatePermissionCount();
 
   $("saveAdminPermissions").onclick = saveAdminPermissions;
 }
+
 
 async function saveAdminPermissions() {
   if (!selectedAdminUser) return;
